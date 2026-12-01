@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TurbineH · Entrega 2</title>
+  <link rel="stylesheet" href="css/deck.css" />
+</head>
+<body class="dark">
+
+  <div class="top-progress"><div class="top-progress-fill" id="progressFill"></div></div>
+
+  <canvas id="bgfx" aria-hidden="true"></canvas>
+  <main class="deck">
+
+    <!-- 01 · PORTADA -->
+    <section class="slide active" data-block="Portada" data-title="TurbineH · Entrega 2">
+      <div class="cover-grid">
+        <div class="cover-top">
+          <span class="tag-entrega">Entrega 2</span>
+          <h1 class="cover-title">Diseño técnico del sistema de <span>facturación, contratos y cobros</span></h1>
+          <p class="lead cover-motto">Somos <span class="hl">elefantes</span>; nuestras <span class="hl">palabras</span> tienen <span class="hl">peso</span>.</p>
+        </div>
+
+        <div class="marquee">
+          <div class="marquee-track">
+            <span class="pill">Equipo Elefantitos</span>
+            <span class="pill mint">Fase Diseño</span>
+            <span class="pill amber">.puml</span>
+            <span class="pill violet">Base de datos</span>
+            <span class="pill">Entrega 2</span>
+            <span class="pill brand">Clases UML</span>
+            <span class="pill mint">Patrones</span>
+            <span class="pill amber">ER</span>
+            <span class="pill violet">Secuencias</span>
+            <span class="pill">Artefactos</span>
+            <span class="pill brand">TurbineH</span>
+            <span class="pill">Equipo Elefantitos</span>
+            <span class="pill mint">Fase Diseño</span>
+            <span class="pill amber">.puml</span>
+            <span class="pill violet">Base de datos</span>
+            <span class="pill">Entrega 2</span>
+            <span class="pill brand">Clases UML</span>
+            <span class="pill mint">Patrones</span>
+            <span class="pill amber">ER</span>
+            <span class="pill violet">Secuencias</span>
+            <span class="pill">Artefactos</span>
+            <span class="pill brand">TurbineH</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 02 · ALCANCE Y CAMBIOS ENT 1 -->
+    <section class="slide" data-block="Bloque 1 · Contexto" data-title="Del requisito al diseño">
+      <div class="s-head">
+        <h2 class="s-title">Del requisito al diseño</h2>
+      </div>
+      <div class="s-body">
+        <div class="rail-main">
+          <div class="seg-bar">
+            <button class="seg-btn active" data-target="s2-a">Mapa de los 4 Bloques (CU-01 a CU-31)</button>
+            <button class="seg-btn" data-target="s2-b">Ajustes Críticos Post-Entrega 1 (19 acuerdos)</button>
+          </div>
+
+          <div class="seg-panel active" id="s2-a">
+            <div class="grid-2 grid-fill" style="grid-template-rows: 1fr 1fr;">
+              <div class="panel brand-top">
+                <div class="idx-num">01 · CU-01 a CU-07</div>
+                <h3>Acceso, Empleados y Clientes</h3>
+                <ul class="spec">
+                  <li><strong>Control de acceso:</strong> 3 roles (<code>UO</code>, <code>AD</code>, <code>SAD</code>) con correo corporativo, sin autorregistro y cierre automático por inactividad.</li>
+                  <li><strong>Gestión de carteras:</strong> asignaciones históricas, migración masiva al desactivar empleados y <code>DelegacionTemporal</code> con caducidad.</li>
+                  <li><strong>Ciclo del cliente:</strong> alta con validación NIF/fiscal, múltiples contactos por canal consentido, etiquetas, carga CSV y baja lógica.</li>
+                </ul>
+                <div class="foot-tags">
+                  <span class="pill">USU-01..04</span><span class="pill">CLI-01..05</span><span class="pill">IMP-01</span>
+                </div>
+              </div>
+              <div class="panel mint-top">
+                <div class="idx-num" style="color:var(--mint);">02 · CU-08–11, 18–21</div>
+                <h3>Contratos, Tarifas y Cobros</h3>
+                <ul class="spec">
+                  <li><strong>Contratos mensuales:</strong> <code>Suscripcion</code> ligada 1:1 a <code>Cliente</code> con prorrateo inicial y <code>tarifa_acordada</code> inmutable.</li>
+                  <li><strong>Tarifas y excepciones:</strong> revisión anual por <code>TarifaRango</code> y excepciones comerciales sujetas a umbral y separación de funciones.</li>
+                  <li><strong>Recobro y conciliación:</strong> recordatorios respetando festivos, congelación por <code>DisputaDeuda</code> y conciliación Stripe/banco reversible.</li>
+                </ul>
+                <div class="foot-tags">
+                  <span class="pill">SUB-01..04</span><span class="pill">TAR-01..02</span><span class="pill">APR-01..02</span><span class="pill">PAG-01..03</span>
+                </div>
+              </div>
+              <div class="panel amber-top">
+                <div class="idx-num" style="color:var(--amber);">03 · CU-10 a CU-17</div>
+                <h3>Facturación, Rectificación y Envíos</h3>
+                <ul class="spec">
+                  <li><strong>Emisión controlada:</strong> borradores editables (<code>CU-12</code>) → validación fiscal/periodo y numeración atómica (<code>CU-13</code>).</li>
+                  <li><strong>Facturación recurrente:</strong> ejecución automática el día 1 (<code>CU-14</code>) sin duplicados por suscripción y mes.</li>
+                  <li><strong>Inmutabilidad y envío:</strong> rectificativas vinculadas (<code>CU-15</code>), PDF al vuelo (<code>CU-16</code>) y gestión de rebotes/reintentos (<code>CU-17</code>).</li>
+                </ul>
+                <div class="foot-tags">
+                  <span class="pill">FAC-01..07</span><span class="pill">GEN-01</span><span class="pill">PDF-01</span><span class="pill">ENV-01..03</span>
+                </div>
+              </div>
+              <div class="panel violet-top">
+                <div class="idx-num" style="color:var(--violet);">04 · CU-22 a CU-31</div>
+                <h3>Seguimiento, Auditoría, GDPR y API</h3>
+                <ul class="spec">
+                  <li><strong>Operativa diaria:</strong> bandeja única de tareas polimórficas (<code>CU-22</code>) e incidencias con comentarios y visibilidad (<code>CU-23</code>).</li>
+                  <li><strong>Explotación:</strong> dashboard financiero (<code>CU-24</code>), informes PDF/CSV programables (<code>CU-25</code>) y filtros guardados (<code>CU-26</code>).</li>
+                  <li><strong>Gobierno y cumplimiento:</strong> auditoría <em>append-only</em> (<code>CU-28</code>), cierre trimestral (<code>CU-29</code>), anonimización GDPR (<code>CU-30</code>) y API (<code>CU-31</code>).</li>
+                </ul>
+                <div class="foot-tags">
+                  <span class="pill">AUD-01</span><span class="pill">PRO-01..05</span><span class="pill">PRI-01</span><span class="pill">API-01</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="seg-panel" id="s2-b">
+            <div class="panel">
+              <table class="arch">
+                <thead><tr><th>Elemento revisado</th><th>Decisión acordada en Entrega 2</th><th>Impacto directo en los modelos</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Reloj del sistema</strong> (<code>CU-14</code>, <code>CU-18</code>)</td><td>De actor externo pasa a componente/disparador interno</td><td>Singleton en <code>turbine-app</code> e iniciador de secuencias automáticas</td></tr>
+                  <tr><td><strong>CU-31 y Stripe</strong></td><td>Conectar actor externo TurbineH en CU-31; mantener Stripe externo</td><td>Frontera de integración externa sin convertir la app en pasarela (req. 1.2)</td></tr>
+                  <tr><td><strong>Matriz Actor × Operación</strong></td><td>Permisos uniformes; el <code>UO</code> sí escribe dentro de su cartera</td><td>Centralizado en <code>AutenticadorValidador</code> y repositorios</td></tr>
+                  <tr><td><strong>Estados del dominio</strong></td><td>Separar baja comercial, pausa, borrador, aprobación, disputa y GDPR</td><td>Enumerados normalizados, <code>CHECK</code> en BD y <code>Factura.esEditable()</code></td></tr>
+                  <tr><td><strong>RNC-10 / RNG-14</strong></td><td>Preservar tarifas e importes históricos ante cambios de catálogo</td><td>Copia denormalizada en <code>factura_concepto</code> y <code>tarifa_acordada</code></td></tr>
+                  <tr><td><strong>Prorrateo y envíos</strong></td><td>Explicitar excepción sin prorrateo; fallo de envío como flujo alternativo</td><td><code>Suscripcion.calcularProrrateoPrimerMes()</code> y flujo <code>CU-17</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-3 grid-fill">
+              <div class="panel brand-top">
+                <span class="label">01 · Frontera Externa vs Núcleo</span>
+                <ul class="spec">
+                  <li>Se elimina el error conceptual de modelar un temporizador cron como actor humano.</li>
+                  <li>La app mantiene límites estrictos con pasarelas de pago externas (Stripe).</li>
+                </ul>
+                <div class="foot-tags"><span class="pill">Reloj &lt;&lt;singleton&gt;&gt;</span><span class="pill">CU-31 API</span></div>
+              </div>
+              <div class="panel mint-top">
+                <span class="label">02 · Blindaje Contable e Histórico</span>
+                <ul class="spec">
+                  <li>Los cambios futuros en catálogo o tarifas no alteran ni suscripciones pactadas ni facturas emitidas.</li>
+                  <li>Toda factura emitida congela emisor, receptor y líneas.</li>
+                </ul>
+                <div class="foot-tags"><span class="pill">RNC-10</span><span class="pill">RNG-14</span></div>
+              </div>
+              <div class="panel amber-top">
+                <span class="label">03 · Seguridad y Estados Limpios</span>
+                <ul class="spec">
+                  <li>Matriz homogénea de permisos evaluada por <code>AutenticadorValidador</code> y proxies de cartera.</li>
+                  <li>Ciclos de vida desacoplados: comercial, cobro, disputa y GDPR.</li>
+                </ul>
+                <div class="foot-tags"><span class="pill">APR-02</span><span class="pill">ANONIMIZADO_RGPD</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · CLASES GLOBAL: NÚCLEO DE MÓDULOS Y 6 BLOQUES -->
+    <section class="slide" data-block="Diagrama de Clases · Global" data-title="Clases: visión global">
+      <div class="s-head">
+        <h2 class="s-title">Clases: visión global</h2>
+      </div>
+      <div class="s-body">
+        <div class="s3-grid">
+          <div class="panel brand-top">
+              <span class="label">Filosofía de Diseño · Núcleo de Módulos</span>
+              <ul class="spec">
+                <li><strong>Módulos por elemento clave:</strong> núcleo formado por módulos interconectados (<code>clientes</code>, <code>facturas</code>, etc.) que gestionan todo lo relativo a su elemento.</li>
+                <li><strong>Acoplamiento y cohesión:</strong> abstraen al resto de clases de buscar en múltiples módulos para procesos de un único elemento y sirven de punto de referencia en procesos transversales.</li>
+              </ul>
+            </div>
+          <div class="s3-row">
+            <div class="panel mint-top">
+              <span class="label">División en 6 Bloques (Modelo Unificado)</span>
+              <ul class="spec">
+                <li><strong>3 diagramas entidad:</strong> alineados con el modelo ER (<code>cliente</code>, <code>factura</code>, <code>movimiento</code>, <code>tareas</code>, <code>ajustes del sistema</code>, subclases, asociación, composición y agregación).</li>
+                <li><strong>2 diagramas de gestores:</strong> lógica por elemento y <code>Repositorio</code> asociado (agregar, buscar y, según el caso, actualizar o eliminar en BD).</li>
+                <li><strong>1 diagrama de comunicación entre gestores:</strong> cierra el núcleo mostrando cómo cooperan los gestores entre sí junto con clases auxiliares (derecha).</li>
+              </ul>
+              <div class="foot-tags"><span class="pill brand">3 Entidad</span><span class="pill mint">2 Gestores + Repos</span><span class="pill amber">1 Comunicación</span></div>
+            </div>
+            <div class="diagram-frame" data-caption="diagrama clases.pdf (GitHub) · DeclaracionDeLosGestores y colaboraciones entre bloques">
+              <span class="diagram-title-tag">Bloque 6 · Comunicación entre Gestores y Auxiliares</span>
+              <img src="img/light/gestor-dependency-graph.png" data-light="img/light/gestor-dependency-graph.png" data-dark="img/dark/gestor-dependency-graph.png" alt="Grafo de dependencias entre los 12 gestores" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · CLASES · BLOQUE 1 -->
+    <section class="slide" data-block="Diagrama de Clases · Bloque 1" data-title="Clases: acceso y clientes">
+      <div class="s-head">
+        <h2 class="s-title">Clases: acceso y clientes</h2>
+        <span class="blk-badge blk-b1">Bloque 1 · CU-01 a CU-07</span>
+      </div>
+      <div class="s-body">
+        <div class="split-36-64">
+          <div class="col-stack">
+            <div class="panel brand-top">
+              <span class="label">Entidades de Acceso y Carteras</span>
+              <ul class="spec">
+                <li><strong><code>Usuario</code> (abstracta):</strong> <code>UsuarioOperativo</code> (cartera y permiso de alta), <code>Administrador</code> (<code>umbralAprobacion</code>) y <code>SuperAdministrador</code> (hereda de AD).</li>
+                <li><strong><code>AsignacionCliente</code>:</strong> conserva el histórico de responsables (<code>Alta</code>, <code>Reasignacion</code>, <code>MigracionMasiva</code>, <code>Delegacion</code>).</li>
+                <li><strong><code>DelegacionTemporal</code>:</strong> subclase de <code>Tarea</code> del sistema con <code>fechaFin</code> y estados <code>Activa | Caducada | Revocada</code>.</li>
+              </ul>
+            </div>
+
+            <div class="panel grow mint-top">
+              <span class="label">Clientes, Contactos e Importación</span>
+              <ul class="spec">
+                <li><strong><code>Cliente</code>:</strong> validación de datos fiscales (<code>tieneDatosFiscalesCompletos()</code>), baja lógica, agregación con <code>Contacto</code> (<code>canalesConsentidos</code>, roles Facturación/Contratación/Impagos) y <code>Etiqueta</code>.</li>
+                <li><strong><code>ImportacionCSV</code>:</strong> especialización de <code>Movimiento</code> que registra filas totales, correctas y con error.</li>
+                <li><strong>Control y Frontera separados:</strong> Vista 2 recoge <code>GestorAcceso</code> + <code>GestorClientes</code> + <code>AutenticadorValidador</code> + repos/filtros; Vista 3 detalla la jerarquía UI (<code>Interfaz*</code>, <code>Ventana*</code>, <code>Historial*</code>, <code>Ficha*</code>).</li>
+              </ul>
+              <div class="foot-tags"><span class="pill brand">Vista 1: Dominio</span><span class="pill">Vista 2: Gestores</span><span class="pill">Vista 3: UI</span></div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="seg-bar">
+              <button class="seg-btn active" data-target="s8-v1">Vista 1 · Modelo de Dominio</button>
+              <button class="seg-btn" data-target="s8-v2">Vista 2 · Gestores y Apoyo</button>
+              <button class="seg-btn" data-target="s8-v3">Vista 3 · Frontera Visual</button>
+            </div>
+            <div class="seg-panel active" id="s8-v1">
+              <div class="diagram-frame" data-caption="1. Diagrama de clases\...\imagen diagrama b1.pdf · Vista 1: Modelo de dominio Bloque 1">
+                <span class="diagram-title-tag">Bloque 1 · Vista 1 de 3 · Dominio</span>
+                <img src="img/light/class-block-1-view-1-domain.png" data-light="img/light/class-block-1-view-1-domain.png" data-dark="img/dark/class-block-1-view-1-domain.png" alt="Diagrama de clases Bloque 1 Vista 1 Dominio" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s8-v2">
+              <div class="diagram-frame" data-caption="1. Diagrama de clases\...\imagen diagrama b1.pdf · Vista 2: Gestores y apoyo Bloque 1">
+                <span class="diagram-title-tag">Bloque 1 · Vista 2 de 3 · Gestores y Persistencia</span>
+                <img src="img/light/class-block-1-view-2-managers.png" data-light="img/light/class-block-1-view-2-managers.png" data-dark="img/dark/class-block-1-view-2-managers.png" alt="Diagrama de clases Bloque 1 Vista 2 Gestores" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s8-v3">
+              <div class="diagram-frame" style="flex:0 0 370px;" data-caption="1. Diagrama de clases\...\imagen diagrama b1.pdf · Vista 3: Elementos visuales Bloque 1">
+                <span class="diagram-title-tag">Bloque 1 · Vista 3 de 3 · Frontera UI</span>
+                <img src="img/light/class-block-1-view-3-visual-elements.png" data-light="img/light/class-block-1-view-3-visual-elements.png" data-dark="img/dark/class-block-1-view-3-visual-elements.png" alt="Diagrama de clases Bloque 1 Vista 3 Elementos visuales" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+              <div class="panel brand-top">
+                <span class="label">Separación limpia de responsabilidades visuales en Bloque 1</span>
+                <p class="lead" style="font-size:13.2px;"><code>InterfazUsuario/Admin/Superadmin</code>, <code>VentanaLoginCierre/Importacion</code>, <code>HistorialAsignaciones/Clientes</code> y <code>FichaCliente/Asignacion</code> solo delegan en <code>GestorAcceso</code> y <code>GestorClientes</code>; las fichas muestran las entidades sin acceder jamás a repositorios.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · CLASES · BLOQUE 2 -->
+    <section class="slide" data-block="Diagrama de Clases · Bloque 2" data-title="Clases: contratos y cobros">
+      <div class="s-head">
+        <h2 class="s-title">Clases: contratos y cobros</h2>
+        <span class="blk-badge blk-b2">Bloque 2 · CU-08–11 y CU-18–21</span>
+      </div>
+      <div class="s-body">
+        <div class="split-42-58">
+          <div class="col-stack">
+            <div class="panel mint-top grow sub-panel is-on" data-for="s9b2-sub">
+              <span class="label">Suscripciones, Tarifas y Excepciones</span>
+              <ul class="spec">
+                <li><strong><code>Suscripcion</code> (1:1 con <code>Cliente</code>):</strong> guarda <code>tarifaAcordada</code> inmutable, <code>estado</code> (<code>ACTIVA | PAUSADA | PROGRAMADAFUTURA | CANCELADA</code>), <code>calcularProrrateoPrimerMes()</code> y <code>debeFacturarse(mes)</code>.</li>
+                <li><strong><code>TarifaRango</code> y <code>RevisionAnual</code>:</strong> <code>aplicaA(facturacion)</code> y <code>calcularTarifaPropuesta()</code> con estados <code>PENDIENTE | APROBADA | RECHAZADA | MANTENIDA</code>.</li>
+                <li><strong><code>ExcepcionComercial</code>:</strong> modela <code>PRIMERMESGRATIS</code>, <code>DESCUENTOTEMPORAL</code>, <code>PRECIOPACTADO</code> y <code>SINPRORRATEO</code> con vigencia temporal.</li>
+              </ul>
+            </div>
+
+            <div class="panel brand-top sub-panel" data-for="s9b2-cob">
+              <span class="label">Cobros, Conciliación y Disputas</span>
+              <ul class="spec">
+                <li><strong><code>MovimientoCobro</code>:</strong> registra abonos externos de <code>PasarelasPago</code> (<code>STRIPE | REVOLUT | BANCO</code>), con <code>esDuplicado()</code> por referencia y <code>coincideCon(Factura)</code>.</li>
+                <li><strong><code>Conciliacion</code>:</strong> vincula cobro y factura indicando <code>AUTOMATICA | MANUAL</code>, <code>discrepanciaImporte</code> y operación <code>revertir(motivo)</code> conservando traza (<code>CONCILIADO | REVERTIDO</code>).</li>
+              </ul>
+              <div class="foot-tags">
+                <span class="pill mint">ClasesSuscripcion</span>
+                <span class="pill brand">ClasesPaqueteConciliacion</span>
+                <span class="pill">RevisionAnual</span>
+              </div>
+            </div>
+            <div class="diagram-frame sub-frame" data-for="s9b2-cob" data-caption="diagrama_clases.puml / diagrama clases.pdf · ClasesPaqueteConciliacion">
+                  <span class="diagram-title-tag">Bloque 2 · Paquete Conciliación</span>
+                  <img src="img/light/class-block-2-conciliation-collections.png" data-light="img/light/class-block-2-conciliation-collections.png" data-dark="img/dark/class-block-2-conciliation-collections.png" alt="Diagrama de clases Bloque 2 Conciliacion y Cobros" />
+                  <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+                </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="seg-bar">
+              <button class="seg-btn active" data-target="s9b2-sub">Submódulo 1 · Suscripción, Tarifas y Excepciones</button>
+              <button class="seg-btn" data-target="s9b2-cob">Submódulo 2 · Paquete Conciliación y Cobros</button>
+            </div>
+            <div class="seg-panel active" id="s9b2-sub">
+              <div class="diagram-frame" data-caption="diagrama_clases.puml / diagrama clases.pdf · Suscripción, TarifaRango, RevisionAnual, ExcepcionComercial y Cliente">
+                <span class="diagram-title-tag">Bloque 2 · Contratos, Tarifas y Excepciones</span>
+                <img src="img/light/class-block-2-subscription-tariffs.png" data-light="img/light/class-block-2-subscription-tariffs.png" data-dark="img/dark/class-block-2-subscription-tariffs.png" alt="Diagrama de clases Bloque 2 Suscripcion y Tarifas" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s9b2-cob">
+              <div class="s5-cob-right">
+                <div class="col-stack">
+                  <pre class="code" style="flex:1;"><span class="cm">' diagrama_clases.puml · ClasesPaqueteConciliacion</span>
+<span class="kw">class</span> <span class="ty">MovimientoCobro</span> <span class="st">&lt;&lt;entity&gt;&gt;</span> {
+  - fuentePasarela : PasarelasPago
+  - referenciaTransaccion : Texto
+  - importeRecibido : double
+  + esDuplicado() : boolean
+  + coincideCon(Factura factura) : boolean
+}
+<span class="kw">class</span> <span class="ty">Conciliacion</span> <span class="st">&lt;&lt;entity&gt;&gt;</span> {
+  - tipo : AUTOMATICA | MANUAL
+  - discrepanciaImporte : double
+  - estadoConciliacion : CONCILIADO | REVERTIDO
+  + tieneDiscrepancia() : boolean
+  + revertir(String motivo) : void
+}</pre>
+                  <div class="panel mint-top">
+                    <p class="lead" style="font-size:13px;">Separar <code>MovimientoCobro</code> de <code>Conciliacion</code> permite guardar webhooks o ingresos bancarios dudosos aunque aún no cuadren con ninguna factura.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · CLASES · BLOQUE 3 -->
+    <section class="slide" data-block="Diagrama de Clases · Bloque 3" data-title="Clases: facturación">
+      <div class="s-head">
+        <h2 class="s-title">Clases: facturación</h2>
+        <span class="blk-badge blk-b3">Bloque 3 · CU-10 a CU-17, CU-25 y CU-29</span>
+      </div>
+      <div class="s-body">
+        <div class="s6-wrap">
+          <div class="s6-top">
+            <div class="panel amber-top">
+              <span class="label">Submódulo Facturación (Recuadro Azul en SVG)</span>
+              <ul class="spec">
+                <li><strong><code>Factura</code> (abstracta):</strong> 6 estados, <code>esEditable()</code> solo en borrador, <code>emitir()</code>, <code>desactivarNotificaciones()</code>.</li>
+                <li><strong>Especializaciones:</strong> <code>FacturaPuntual</code>, <code>FacturaRecurrente</code> (<code>mesServicio</code>) y <code>FacturaRectificativa</code> (origen + motivo).</li>
+                <li><strong>Detalle contable:</strong> <code>SerieFacturacion.reservarSiguiente()</code> y composición <code>1..*</code> sobre <code>LineaFactura</code> + <code>Concepto</code>.</li>
+              </ul>
+            </div>
+            <div class="panel mint-top">
+              <span class="label">Periodos (Naranja) e Informes (Verde)</span>
+              <ul class="spec">
+                <li><strong><code>PeriodoAdministrativo</code>:</strong> estados <code>ABIERTO | CERRADO | REABIERTOEXCEPCIONAL</code>; <code>permiteEmitir()</code> bloquea facturas en trimestres cerrados salvo reapertura autorizada.</li>
+                <li><strong><code>Informe</code> y <code>ProgramacionInforme</code>:</strong> filtrados por <code>FiltroInformes</code> y exportación al vuelo vía interfaz <code>ExportadorArchivos</code> (<code>ExportadorCSV</code> / <code>ExportadorPDF</code>).</li>
+              </ul>
+              <div class="foot-tags">
+                <span class="pill amber">Diagrama-Clases-BLOQUE3.svg</span>
+                <span class="pill">ExportadorCSV / PDF</span>
+              </div>
+            </div>
+          </div>
+          <div class="diagram-frame" data-caption="1. Diagrama de clases\Diagramas Basicos (documentar los de esta carpeta)\Diagrama-Clases-BLOQUE3.svg">
+              <span class="diagram-title-tag">Bloque 3 · Diagrama-Clases-BLOQUE3.svg</span>
+              <img src="img/light/class-block-3-full.svg" data-light="img/light/class-block-3-full.svg" data-dark="img/dark/class-block-3-full.svg" alt="Diagrama de clases Bloque 3 completo" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · CLASES · BLOQUE 4 -->
+    <section class="slide" data-block="Diagrama de Clases · Bloque 4" data-title="Clases: tareas y sistema">
+      <div class="s-head">
+        <h2 class="s-title">Clases: tareas y sistema</h2>
+        <span class="blk-badge blk-b4">Bloque 4 · CU-22 a CU-31</span>
+      </div>
+      <div class="s-body">
+        <div class="col-stack grow">
+          <div class="seg-bar">
+            <button class="seg-btn active" data-target="s11b4-uni">Vista Unificada B4</button>
+            <button class="seg-btn" data-target="s11b4-sys">Sistema, Ajustes, Informes y 7 Filtros</button>
+            <button class="seg-btn" data-target="s11b4-mov">Jerarquía Movimiento (14 subclases)</button>
+            <button class="seg-btn" data-target="s11b4-tar">Jerarquía Tarea (5) y Notificaciones</button>
+          </div>
+
+          <!-- Tab 1: Unified panoramic SVG + 2 breakdown panels -->
+          <div class="seg-panel active" id="s11b4-uni">
+            <div class="diagram-frame" style="flex:0 0 296px;" data-caption="1. Diagrama de clases\Diagrama_Clases_Bloque4.svg (Panorámica completa Bloque 4)">
+              <span class="diagram-title-tag">Bloque 4 · Diagrama_Clases_Bloque4.svg</span>
+              <img src="img/light/class-block-4-unified.svg" data-light="img/light/class-block-4-unified.svg" data-dark="img/dark/class-block-4-unified.svg" alt="Diagrama de clases Bloque 4 unificado" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+            </div>
+            <div class="grid-2 grid-fill">
+              <div class="panel violet-top">
+                <span class="label">Bandeja, Incidencias y Comunicaciones</span>
+                <ul class="spec">
+                  <li><strong><code>Tarea</code> (abstracta):</strong> unifica las 2 automáticas (<code>DelegacionTemporal</code>, <code>RevisionAnual</code>) y las 3 humanas (<code>DisputaDeuda</code>, <code>SolicitudAprobacion</code>, <code>IncidenciaFacturacion</code> con comentarios y visibilidad).</li>
+                  <li><strong><code>Notificacion</code> (3 canales):</strong> <code>CorreoElectronico</code>, <code>WhatsApp</code> y <code>NotificacionInterna</code> con control de lectura (<code>marcarLeida()</code>).</li>
+                </ul>
+              </div>
+              <div class="panel brand-top">
+                <span class="label">Auditoría Append-Only y Gobierno del Sistema</span>
+                <ul class="spec">
+                  <li><strong><code>Movimiento</code> (14 subclases):</strong> cubre <code>RegistrarAuditoria</code> (valor anterior/nuevo JSON), <code>EnvioComunicacion</code>, <code>ImportacionCSV</code>, cobros, cierres, excepciones, altas/bajas y tareas.</li>
+                  <li><strong><code>AjustesSistema</code> + <code>Reloj</code> + 7 <code>Filtro&lt;T&gt;</code>:</strong> parámetros globales, calendarios, exportaciones programadas e inspecciones <code>CU-28</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: System/Ajustes/Informes/Filtros clean panoramic crop from diagrama clases.pdf p3 -->
+          <div class="seg-panel" id="s11b4-sys">
+            <div class="diagram-frame" style="flex:1.42 1 0; min-height:0;" data-caption="diagrama clases.pdf (GitHub) · ClasesAjustesDelSistema, ClasesFiltros, ClasesInforme y AutenticadorValidador">
+              <span class="diagram-title-tag">Bloque 4 · Sistema, Informes, Filtros y Autenticador</span>
+              <img src="img/light/class-block-4-settings-filters-reports.png" data-light="img/light/class-block-4-settings-filters-reports.png" data-dark="img/dark/class-block-4-settings-filters-reports.png" alt="Diagrama de clases AjustesSistema, Filtros e Informes" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+            </div>
+            <div class="grid-2 grid-fill" style="flex:0.85 1 0; min-height:0;">
+              <div class="panel violet-top" style="display:flex; flex-direction:column;">
+                <span class="label">Núcleo Transversal del Bloque 4</span>
+                <ul class="spec">
+                  <li><strong><code>Reloj &lt;&lt;singleton&gt;&gt;</code>:</strong> dispara <code>resolverTareas()</code>, <code>resolverExportaciones()</code>, <code>enviarRecurrentes()</code> y revisiones límite de clientes/empleados.</li>
+                  <li><strong><code>AjustesSistema &lt;&lt;singleton&gt;&gt;</code>:</strong> mantiene parámetros puntuales (<code>AjusteSistemaPuntual</code> con flujo <code>VIGENTE | PENDIENTE | RECHAZADA</code>), festivos y 7 filtros favoritos.</li>
+                </ul>
+                <div class="foot-tags">
+                  <span class="pill violet">2 &lt;&lt;singleton&gt;&gt;</span>
+                  <span class="pill brand">Reloj de dominio</span>
+                </div>
+              </div>
+              <div class="panel mint-top" style="display:flex; flex-direction:column;">
+                <span class="label">Los 7 Filtros Concretos y Analítica (<code>Filtro&lt;T&gt;</code>)</span>
+                <ul class="spec">
+                  <li><code>FiltroClientes</code> · <code>FiltroFacturas</code> · <code>FiltroEmpleados</code> · <code>FiltroTareas</code> · <code>FiltroMovimientos</code> · <code>FiltroInformes</code> · <code>FiltroNotificacion</code>.</li>
+                  <li>Todos implementan <code>aplicarFiltro(T) : boolean</code> y colaboran con <code>AutenticadorValidador</code> y los servicios de <code>ClasesInforme</code>.</li>
+                </ul>
+                <div class="foot-tags">
+                  <span class="pill mint">7 implementaciones Filtro&lt;T&gt;</span>
+                  <span class="pill amber">Búsquedas + permisos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Movimiento hierarchy SVG -->
+          <div class="seg-panel" id="s11b4-mov">
+            <div class="diagram-frame" style="flex:1.25 1 0; min-height:0;" data-caption="1. Diagrama de clases\Diagramas Basicos (documentar los de esta carpeta)\Diagrama-Clases-BLOQUE4-2.svg">
+              <span class="diagram-title-tag">Bloque 4-2 · Jerarquía Movimiento (14 subclases)</span>
+              <img src="img/light/class-block-4-2-movements.svg" data-light="img/light/class-block-4-2-movements.svg" data-dark="img/dark/class-block-4-2-movements.svg" alt="Diagrama parcial Bloque 4-2 Movimientos" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+            </div>
+            <div class="grid-2 grid-fill" style="flex:0.95 1 0; min-height:0;">
+              <div class="panel brand-top" style="display:flex; flex-direction:column;">
+                <span class="label">Bloque Principal de Movimientos</span>
+                <ul class="spec">
+                  <li><strong><code>RegistroAuditoria</code>:</strong> guarda tabla afectada, acción realizada y snapshot JSON (estado anterior y posterior) sin sobrescritura.</li>
+                  <li><strong><code>EnvioComunicacion</code>:</strong> registra canal utilizado, intentos realizados y detección de rebotes (<code>CU-17</code>).</li>
+                  <li><strong><code>ImportacionCSV</code>:</strong> audita fichero procesado, filas totales, filas cargadas y filas con error (<code>CU-06</code>).</li>
+                </ul>
+                <div class="foot-tags">
+                  <span class="pill brand">Append-only</span>
+                  <span class="pill mint">Snapshots JSON</span>
+                </div>
+              </div>
+              <div class="panel amber-top" style="display:flex; flex-direction:column;">
+                <span class="label">Otros Eventos Contables y Operativos</span>
+                <ul class="spec">
+                  <li><strong>Financieros y fiscales:</strong> <code>RegistroCobro</code>, emisión/anulación de facturas y <code>CierrePeriodoAdministrativo</code>.</li>
+                  <li><strong>Organización y sistema:</strong> <code>AltaBajaCliente</code>, <code>AltaBajaEmpleado</code>, asignaciones de cliente/contacto, informes, excepciones y <code>RegistroTarea</code>.</li>
+                  <li><strong>Polimorfismo uniforme:</strong> las 14 subclases comparten entidad base <code>Movimiento</code> para su consulta unificada (<code>CU-28</code>).</li>
+                </ul>
+                <div class="foot-tags">
+                  <span class="pill amber">14 subclases concretas</span>
+                  <span class="pill violet">Trazabilidad CU-28</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Tarea + Notificacion hierarchy SVG -->
+          <div class="seg-panel" id="s11b4-tar">
+            <div class="diagram-frame" style="flex:1.25 1 0; min-height:0;" data-caption="1. Diagrama de clases\Diagramas Basicos (documentar los de esta carpeta)\Diagrama-Clases-BLOQUE4-3.svg">
+              <span class="diagram-title-tag">Bloque 4-3 · Jerarquía Tarea (5) y Notificaciones</span>
+              <img src="img/light/class-block-4-3-tasks-notifications.svg" data-light="img/light/class-block-4-3-tasks-notifications.svg" data-dark="img/dark/class-block-4-3-tasks-notifications.svg" alt="Diagrama parcial Bloque 4-3 Tareas y Notificaciones" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+            </div>
+            <div class="grid-2 grid-fill" style="flex:0.95 1 0; min-height:0;">
+              <div class="panel violet-top" style="display:flex; flex-direction:column;">
+                <span class="label">Diferenciación de Ejecutores en <code>Tarea</code></span>
+                <ul class="spec">
+                  <li><strong>Ejecutor <code>SISTEMA</code>:</strong> <code>DelegacionTemporal</code> y <code>RevisionAnual</code> son evaluadas y resueltas automáticamente al dispararse <code>Reloj</code>.</li>
+                  <li><strong>Ejecutor <code>USUARIO</code>:</strong> <code>DisputaDeuda</code>, <code>IncidenciaFacturacion</code> y <code>SolicitudAprobacion</code> alimentan la bandeja diaria humana (<code>CU-22</code>).</li>
+                </ul>
+                <div class="foot-tags">
+                  <span class="pill violet">5 subclases de Tarea</span>
+                  <span class="pill brand">SISTEMA vs USUARIO</span>
+                </div>
+              </div>
+              <div class="panel mint-top" style="display:flex; flex-direction:column;">
+                <span class="label">Composición de Incidencias y Notificaciones</span>
+                <ul class="spec">
+                  <li><strong><code>IncidenciaFacturacion</code>:</strong> agrega <code>1..* ComentarioIncidencia</code> con control explícito de visibilidad pública o interna (<code>CU-23</code>).</li>
+                  <li><strong><code>Notificacion</code>:</strong> separa mensaje, destinatario y estado de lectura respecto del evento de entrega en <code>EnvioComunicacion</code>.</li>
+                </ul>
+                <div class="foot-tags">
+                  <span class="pill mint">Comentarios público/interno</span>
+                  <span class="pill amber">Lectura desacoplada</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · JERARQUÍAS E INVARIANTES (3x2 FULL FILL GRID) -->
+    <section class="slide" data-block="Diagrama de Clases · Polimorfismo" data-title="Clases: jerarquías">
+      <div class="s-head">
+        <h2 class="s-title">Clases: jerarquías</h2>
+      </div>
+      <div class="s-body">
+        <div class="grid-3 grid-fill" style="grid-template-rows: 1fr 1fr;">
+          <div class="panel brand-top">
+            <div class="idx-num">01 · EMPLEADOS</div>
+            <h3><code>Usuario</code> (abstracta)</h3>
+            <ul class="spec">
+              <li><code>Usuario_Operativo</code>: cartera propia (<code>asignaciones</code>) y permiso <code>puedeDarAltaClientes</code>.</li>
+              <li><code>Administrador</code>: acceso global con tope <code>umbralAprobacion</code>.</li>
+              <li><code>SuperAdministrador</code>: aprobaciones ilimitadas y configuración global.</li>
+            </ul>
+            <div class="foot-tags"><span class="pill">EstadoCuenta</span><span class="pill">puedeAccederACliente()</span></div>
+          </div>
+
+          <div class="panel mint-top">
+            <div class="idx-num" style="color:var(--mint);">02 · FACTURACIÓN</div>
+            <h3><code>Factura</code> (abstracta)</h3>
+            <ul class="spec">
+              <li><code>Factura_Puntual</code>: originada en <code>CU-12</code> con <code>presupuestoOrigen</code>.</li>
+              <li><code>Factura_Recurrente</code>: <code>mesFacturado</code> y vínculo directo a <code>Suscripcion</code>.</li>
+              <li><code>Factura_Rectificada</code>: referencia <code>ifdFacturaOriginal</code>, motivo e importe ajustado.</li>
+            </ul>
+            <div class="foot-tags"><span class="pill">esEditable()</span><span class="pill">emitir()</span><span class="pill">6 estados</span></div>
+          </div>
+
+          <div class="panel amber-top">
+            <div class="idx-num" style="color:var(--amber);">03 · BANDEJA DIARIA (CU-22)</div>
+            <h3><code>Tarea</code> (abstracta)</h3>
+            <ul class="spec">
+              <li><strong>Ejecutor SISTEMA:</strong> <code>DelegacionTemporal</code> y <code>RevisionAnual</code>.</li>
+              <li><strong>Ejecutor USUARIO:</strong> <code>DisputaDeuda</code>, <code>IncidenciaFacturacion</code> y <code>SolicitudAprobacion</code>.</li>
+              <li>Contratos polimórficos: <code>resolver(usuario)</code> y <code>aplazar(fecha)</code>.</li>
+            </ul>
+            <div class="foot-tags"><span class="pill">Ejecutores</span><span class="pill">PENDIENTE / ATENDIDA</span></div>
+          </div>
+
+          <div class="panel violet-top">
+            <div class="idx-num" style="color:var(--violet);">04 · TRAZABILIDAD (AUD-01)</div>
+            <h3><code>Movimiento</code> (abstracta) → 14 subclases</h3>
+            <ul class="spec">
+              <li><code>RegistroAuditoria</code> (valor anterior/nuevo JSON), <code>EnvioComunicacion</code> e <code>ImportacionCSV</code>.</li>
+              <li>Altas/bajas (cliente, empleado), asignaciones (cliente, contacto), facturas, informes, excepciones, cobros, tareas y cierres.</li>
+            </ul>
+            <div class="foot-tags"><span class="pill">14 subclases</span><span class="pill">Append-only</span></div>
+          </div>
+
+          <div class="panel">
+            <div class="idx-num">05 · COMUNICACIONES</div>
+            <h3><code>Notificacion</code> (abstracta) → 3 canales</h3>
+            <ul class="spec">
+              <li><code>CorreoElectronico</code>, <code>WhatsApp</code> y <code>NotificacionInterna</code> (<code>leida</code>, <code>marcarLeida()</code>).</li>
+              <li>Separar el mensaje (<code>Notificacion</code>) del evento de envío (<code>EnvioComunicacion</code>) permite reintentar fallos en <code>CU-17</code>.</li>
+            </ul>
+            <div class="foot-tags"><span class="pill">CU-13</span><span class="pill">CU-17</span><span class="pill">CU-18</span></div>
+          </div>
+
+          <div class="panel brand-top">
+            <div class="idx-num">06 · RELACIONES E INVARIANTES</div>
+            <h3>Composición, Agregación y Reglas</h3>
+            <ul class="spec">
+              <li><strong>Composición (<code>*--</code>):</strong> <code>Cliente 1–1 Suscripcion</code>; <code>IncidenciaFacturacion 1–* ComentarioIncidencia</code>.</li>
+              <li><strong>Agregación (<code>o--</code>):</strong> <code>Cliente *–* Contacto/Etiqueta</code>; <code>Factura *–1..* Concepto</code>.</li>
+              <li><strong>Invariantes:</strong> <code>PeriodoAdministrativo.permiteEmitir()</code> y <code>Factura.desactivarNotificaciones()</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · MODELO ER VISTA GENERAL -->
+    <section class="slide" data-block="Modelo ER · Base de Datos" data-title="Modelo ER">
+      <div class="s-head">
+        <h2 class="s-title">Modelo ER</h2>
+      </div>
+      <div class="s-body">
+        <div class="er-bar">
+          <div class="er-seg" style="width:18.6%; background:#38bdf8;">Usr/Cli (8)</div>
+          <div class="er-seg" style="width:7%; background:#f59e0b;">Sub<br>(3)</div>
+          <div class="er-seg" style="width:11.6%; background:#fb7185;">Fact (5)</div>
+          <div class="er-seg" style="width:4.7%; background:#a78bfa;">Cob<br>(2)</div>
+          <div class="er-seg" style="width:16.3%; background:#10b981;">Tareas (7)</div>
+          <div class="er-seg" style="width:37.2%; background:#cbd5e1;">Notif + Movimientos (16)</div>
+          <div class="er-seg" style="width:4.6%; background:#fde047;">Sis<br>(2)</div>
+        </div>
+
+        <div class="diagram-frame" style="flex:0 0 336px;" data-caption="3. ER\diagramas\ER_Turbine_vista_general.png (43 tablas)">
+          <span class="diagram-title-tag">ER_Turbine_vista_general.png (43 tablas · panorámica completa)</span>
+          <img src="img/light/er-overview.svg" data-light="img/light/er-overview.svg" data-dark="img/dark/er-overview.svg" alt="ER Vista General 43 tablas" />
+          <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+        </div>
+
+        <div class="grid-3 grid-fill">
+          <div class="panel brand-top">
+            <span class="label">01 · Reglas de Mapeo (43 Tablas)</span>
+            <ul class="spec">
+              <li>No toda clase es tabla ni toda tabla viene de una clase.</li>
+              <li>Gestores, <code>Reloj</code> (solo comportamiento) y filtros no tienen tabla.</li>
+              <li>PDF y CSV no se almacenan: se generan al momento y queda la traza.</li>
+            </ul>
+            <div class="foot-tags"><span class="pill">43 tablas SQL</span><span class="pill">Sin BLOBs</span></div>
+          </div>
+          <div class="panel mint-top">
+            <span class="label">02 · Relaciones y Reutilización</span>
+            <ul class="spec">
+              <li><strong>N:M → puente:</strong> <code>cliente_contacto</code>, <code>cliente_etiqueta</code>, <code>factura_concepto</code>.</li>
+              <li><strong><code>excepcion_comercial</code>:</strong> no es composición, sino una configuración que las suscripciones referencian para su reutilización.</li>
+            </ul>
+            <div class="foot-tags"><span class="pill">Config. reutilizable</span><span class="pill">Tablas puente</span></div>
+          </div>
+          <div class="panel amber-top">
+            <span class="label">03 · Enfoque de Herencia en BD</span>
+            <ul class="spec">
+              <li><strong>Tabla única + <code>CHECK</code>:</strong> roles en <code>usuario</code> (columnas opcionales protegidas) y <code>notificacion</code>.</li>
+              <li><strong>Raíz + hijas (<code>PK=FK</code>):</strong> <code>tarea</code> (5) y <code>movimiento</code> (14).</li>
+              <li><strong>Híbrido en <code>factura</code>:</strong> tabla con tipo + tabla propia <code>factura_rectificativa</code> apuntando a la original.</li>
+            </ul>
+            <div class="foot-tags"><span class="pill">CHECK roles</span><span class="pill">PK = FK</span><span class="pill">Híbrido</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · ER DETALLE -->
+    <section class="slide" data-block="Modelo ER · Base de Datos" data-title="Modelo ER: decisiones">
+      <div class="s-head">
+        <h2 class="s-title">Modelo ER: decisiones</h2>
+      </div>
+      <div class="s-body">
+        <div class="split-45-55">
+          <div class="col-stack">
+            <div class="seg-bar">
+              <button class="seg-btn active" data-target="s19-fc">Facturación y Cobros</button>
+              <button class="seg-btn" data-target="s19-tar">Tareas e Incidencias</button>
+              <button class="seg-btn" data-target="s19-usr">Usuarios y Clientes</button>
+            </div>
+            <div class="seg-panel active" id="s19-fc">
+              <div class="diagram-frame" data-caption="3. ER\diagramas\ER_parte_3_facturacion_cobros.png">
+                <span class="diagram-title-tag">ER_parte_3_facturacion_cobros.png</span>
+                <img src="img/light/er-billing-collections.svg" data-light="img/light/er-billing-collections.svg" data-dark="img/dark/er-billing-collections.svg" alt="ER Facturación y Cobros" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s19-tar">
+              <div class="diagram-frame" data-caption="3. ER\diagramas\ER_parte_4_tareas.png">
+                <span class="diagram-title-tag">ER_parte_4_tareas.png</span>
+                <img src="img/light/er-tasks.svg" data-light="img/light/er-tasks.svg" data-dark="img/dark/er-tasks.svg" alt="ER Tareas" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s19-usr">
+              <div class="diagram-frame" data-caption="3. ER\diagramas\ER_parte_1_usuarios_clientes.png">
+                <span class="diagram-title-tag">ER_parte_1_usuarios_clientes.png</span>
+                <img src="img/light/er-users-clients.svg" data-light="img/light/er-users-clients.svg" data-dark="img/dark/er-users-clients.svg" alt="ER Usuarios y Clientes" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="panel grow brand-top">
+              <span class="label">Decisiones de Diseño y Trazabilidad</span>
+              <ul class="spec" style="gap:10px;">
+                <li><strong>Histórico estable:</strong> <code>factura</code> copia descripción, precio e impuesto de cada concepto (cambios de catálogo no alteran antiguas); <code>suscripcion</code> guarda el precio acordado y no el tramo de tarifa.</li>
+                <li><strong>Estado y cero duplicados:</strong> el estado de factura es un único campo con <code>6</code> valores; restricción única sobre <code>(suscripcion_id, mes_facturado)</code> que no afecta a puntuales al no rellenarse <code>mes_facturado</code>.</li>
+                <li><strong>Solo inserción y borrado lógico:</strong> <code>movimiento</code> es <em>append-only</em> (no modifica ni elimina); clientes, facturas y movimientos se marcan con un estado (<code>cancelado</code>, etc.).</li>
+                <li><strong>Cobro vs Conciliación:</strong> <code>cobro</code> (externo del banco) separado de <code>conciliacion</code> (decisión interna reversible) sin perder el histórico del cobro.</li>
+              </ul>
+              <div class="foot-tags">
+                <span class="pill brand">6 estados factura</span>
+                <span class="pill">Precio acordado</span>
+                <span class="pill mint">Solo inserción</span>
+                <span class="pill amber">Conciliación reversible</span>
+              </div>
+            </div>
+            <pre class="code"><span class="kw">UNIQUE</span> (serie, numero_secuencial)
+<span class="kw">UNIQUE</span> (suscripcion_id, mes_facturado) <span class="kw">WHERE</span> tipo = <span class="st">'RECURRENTE'</span>
+<span class="kw">CHECK</span>  (estado &lt;&gt; <span class="st">'BORRADOR'</span> <span class="kw">OR</span> numero_serie_completo <span class="kw">IS NULL</span>)
+<span class="kw">CHECK</span>  (solicitante_id &lt;&gt; aprobador_id)  <span class="cm">-- APR-02</span>
+<span class="kw">UNIQUE</span> (cliente_id) <span class="kw">WHERE</span> fecha_fin <span class="kw">IS NULL AND</span> motivo &lt;&gt; <span class="st">'DELEGACION'</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · SECUENCIAS · BLOQUE 2 -->
+    <section class="slide" data-block="Secuencias · Bloque 2 (CU-08–11 y CU-18–21)" data-title="Secuencias: contratos y cobros">
+      <div class="s-head">
+        <h2 class="s-title">Secuencias: contratos y cobros</h2>
+        <span class="blk-badge blk-b2">8 Escenarios · CU-08–11 y CU-18–21</span>
+      </div>
+      <div class="s-body">
+        <div class="split-42-58">
+          <div class="col-stack">
+            <div class="panel mint-top">
+              <span class="label">Criterio de Modelado (Sin Capas de Pantallas)</span>
+              <ul class="spec">
+                <li><strong>1 diagrama por caso de uso (8 escenarios):</strong> <code>CU-08–11</code> (contratos/aprobaciones) y <code>CU-18–21</code> (seguimiento/cobros), separando sus flujos <code>alt</code> para mantener legibilidad.</li>
+                <li><strong>Traspaso de datos 1:1 con Clases:</strong> no modela pantallas ni fronteras UI porque el diagrama de clases unificado tampoco las incluye; cada mensaje invoca una operación real del modelo de clases.</li>
+                <li><strong>Reparto de responsabilidades:</strong> las <strong>entidades</strong> calculan, el <strong>gestor</strong> orquesta, el <strong>repositorio</strong> persiste y <code>GestorMovimientos</code> deja la auditoría.</li>
+              </ul>
+            </div>
+
+            <div class="panel grow brand-top">
+              <span class="label">Casos Representativos · CU-08 (Usuario) y CU-20 (Reloj)</span>
+              <ul class="spec">
+                <li><strong><code>CU-08</code> (Alta de suscripción):</strong> delega en <code>GestorClientes</code>; la entidad calcula prorrateo previo si inicia a mitad de mes; al confirmar valida <strong>permiso</strong> (<code>AutenticadorValidador</code>), <strong>datos fiscales</strong> (<code>Cliente</code>) y <strong>vigencia de tarifa</strong> antes de crear, guardar y auditar.</li>
+                <li><strong><code>CU-20</code> (Conciliación auto · <code>Reloj</code>):</strong> comprueba no duplicado por referencia de banco y busca pendientes; si no cuadra avisa para <code>CU-21</code> manual; si cuadra marca pagada y crea conciliación <strong>reversible con motivo</strong> sin perder el cobro original.</li>
+              </ul>
+              <div class="foot-tags">
+                <span class="pill mint">Sin pantallas UI</span>
+                <span class="pill brand">Reloj contemplado</span>
+                <span class="pill amber">Todo auditado</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="seg-bar">
+              <button class="seg-btn active" data-target="s21-1">CU-08 Suscripción</button>
+              <button class="seg-btn" data-target="s21-3">CU-20 Conciliación Auto</button>
+              <button class="seg-btn" data-target="s21-2">CU-11 Aprobaciones</button>
+              <button class="seg-btn" data-target="s21-4">CU-18 Recordatorios</button>
+            </div>
+            <div class="seg-panel active" id="s21-1">
+              <div class="diagram-frame" data-caption="diagrama secuencias.pdf (GitHub) · SEC-08 Gestión de la suscripción">
+                <span class="diagram-title-tag">Bloque 2 · SEC-08 Suscripción y Prorrateo</span>
+                <img src="img/light/seq-cu08-subscription.svg" data-light="img/light/seq-cu08-subscription.svg" data-dark="img/dark/seq-cu08-subscription.svg" alt="Secuencia CU-08 Suscripción" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s21-3">
+              <div class="diagram-frame" data-caption="diagrama secuencias.pdf (GitHub) · SEC-20 Conciliación automática de cobros">
+                <span class="diagram-title-tag">Bloque 2 · SEC-20 Conciliación Automática</span>
+                <img src="img/light/seq-cu20-auto-reconciliation.svg" data-light="img/light/seq-cu20-auto-reconciliation.svg" data-dark="img/dark/seq-cu20-auto-reconciliation.svg" alt="Secuencia CU-20 Conciliación automática" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s21-2">
+              <div style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap:12px; flex:1; min-height:0;">
+                <div class="diagram-frame" data-caption="4. Secuencias\Diagramas UML\BLOQUE 2\CU-11.svg">
+                  <span class="diagram-title-tag">Bloque 2 · CU-11.svg</span>
+                  <img src="img/light/seq-cu11-approvals.svg" data-light="img/light/seq-cu11-approvals.svg" data-dark="img/dark/seq-cu11-approvals.svg" alt="Secuencia CU-11 Aprobaciones" />
+                  <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Ampliar</span>
+                </div>
+                <div class="col-stack">
+                  <div class="panel grow mint-top">
+                    <span class="label">Ramas Polimórficas CU-11</span>
+                    <ul class="spec">
+                      <li>Comprueba rol <code>AD</code> vs <code>SA</code> y límite <code>umbralAprobacion</code>.</li>
+                      <li>Garantiza <code>solicitante_id &lt;&gt; aprobador_id</code> (<code>APR-02</code>).</li>
+                      <li>Despacha tanto <code>SolicitudAprobacion</code> (facturas o excepciones) como <code>RevisionAnual</code>.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="seg-panel" id="s21-4">
+              <div class="diagram-frame" data-caption="diagrama secuencias.pdf (GitHub) · SEC-18 Recordatorios y avisos de impago">
+                <span class="diagram-title-tag">Bloque 2 · SEC-18 Recordatorios Automáticos</span>
+                <img src="img/light/seq-cu18-reminders.svg" data-light="img/light/seq-cu18-reminders.svg" data-dark="img/dark/seq-cu18-reminders.svg" alt="Secuencia CU-18 Recordatorios automáticos" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · SECUENCIAS · BLOQUE 1 -->
+    <section class="slide" data-block="Secuencias · Bloque 1" data-title="Secuencias: acceso y clientes">
+      <div class="s-head">
+        <h2 class="s-title">Secuencias: acceso y clientes</h2>
+        <span class="blk-badge blk-b1">Bloque 1 · CU-01 a CU-07 (11 diagramas)</span>
+      </div>
+      <div class="s-body">
+        <div class="split-42-58">
+          <div class="col-stack">
+            <div class="panel brand-top">
+              <span class="label">Cobertura Completa de Flujos (Principal, alt, opt, ref)</span>
+              <table class="arch">
+                <thead><tr><th>Caso</th><th>Secuencia clave y excepciones</th></tr></thead>
+                <tbody>
+                  <tr><td><code>CU-01 / 01.5</code></td><td>Autenticación por rol, recuperación por correo, cierre manual y auto-cierre por inactividad (<code>Reloj</code>).</td></tr>
+                  <tr><td><code>CU-02 / 02.5</code></td><td>Alta/reactivación de empleados; desactivación con validación de cupo y migración masiva (<code>ref CU-03</code>).</td></tr>
+                  <tr><td><code>CU-03 / 03.5</code></td><td><strong>2 diagramas:</strong> asignación estándar/masiva y <code>DelegacionTemporal</code> con devolución automática por <code>Reloj</code>.</td></tr>
+                  <tr><td><code>CU-04 / 05</code></td><td>Alta de cliente con validación NIF/fiscal y edición de ficha (contactos, etiquetas, bloqueo edición simultánea).</td></tr>
+                  <tr><td><code>CU-06 / 07</code></td><td>Importación CSV con tolerancia a errores parciales y baja lógica con trazabilidad de movimientos.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel grow mint-top">
+              <span class="label">Patrón de Colaboración del Bloque 1</span>
+              <p class="lead" style="font-size:13.2px;">Todos los flujos siguen la cadena estricta <code>Actor → Pantalla (Ventana/Ficha) → GestorAcceso / GestorClientes → AutenticadorValidador → Repositorio → GestorMovimientos</code>, destacando la separación entre baja comercial (<code>CU-07</code>) y anonimización GDPR (<code>CU-30</code>).</p>
+              <div class="foot-tags">
+                <span class="pill brand">11 diagramas (.puml)</span>
+                <span class="pill">ref CU-03</span>
+                <span class="pill mint">Reloj B1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="seg-bar">
+              <button class="seg-btn active" data-target="s20-1">CU-01 Login</button>
+              <button class="seg-btn" data-target="s20-2">CU-02.5 Desactivar / Migrar</button>
+              <button class="seg-btn" data-target="s20-3">CU-04 Alta Cliente</button>
+              <button class="seg-btn" data-target="s20-4">CU-06 Carga CSV</button>
+            </div>
+            <div class="seg-panel active" id="s20-1">
+              <div style="display:grid; grid-template-columns:1.28fr 0.72fr; gap:12px; flex:1; min-height:0;">
+                <div class="diagram-frame" data-caption="4. Secuencias\Diagramas CU01-CU07 (b1).pdf · CU-01 Inicio de sesión">
+                  <span class="diagram-title-tag">Bloque 1 · CU-01 Inicio de sesión</span>
+                  <img src="img/light/seq-cu01-login.svg" data-light="img/light/seq-cu01-login.svg" data-dark="img/dark/seq-cu01-login.svg" alt="Secuencia CU-01 Inicio de sesión" />
+                  <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+                </div>
+                <div class="panel brand-top" style="display:flex; flex-direction:column;">
+                  <span class="label">Lectura de Secuencia · CU-01</span>
+                  <ul class="spec">
+                    <li><strong>Actores y límites:</strong> <code>Empleado (CE)</code> interactúa con <code>VentanaLoginCierre</code>, <code>GestorAcceso</code> y <code>Correo</code>.</li>
+                    <li><strong>Autenticación y UI por rol:</strong> <code>buscar(email)</code> en <code>RepositorioUsuarios</code>, <code>autenticar(password)</code> y <code>GestorElementosVisuales.construirInterfaz(usuario)</code>.</li>
+                    <li><strong>Resiliencia y seguridad:</strong> error genérico en credenciales inválidas, flujo alternativo de recuperación por correo (<code>recuperarPassword</code>) y cancelación.</li>
+                  </ul>
+                  <div class="foot-tags">
+                    <span class="pill brand">1 de 11 · Acceso</span>
+                    <span class="pill mint">UI por rol</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="seg-panel" id="s20-2">
+              <div style="display:grid; grid-template-columns:1.28fr 0.72fr; gap:12px; flex:1; min-height:0;">
+                <div class="diagram-frame" data-caption="4. Secuencias\Diagramas CU01-CU07 (b1).pdf · CU-02.5 Desactivar empleados y migración masiva">
+                  <span class="diagram-title-tag">Bloque 1 · CU-02.5 Desactivar empleados</span>
+                  <img src="img/light/seq-cu02-5-deactivate-employees.svg" data-light="img/light/seq-cu02-5-deactivate-employees.svg" data-dark="img/dark/seq-cu02-5-deactivate-employees.svg" alt="Secuencia CU-02.5 Desactivar empleados" />
+                  <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+                </div>
+                <div class="panel brand-top" style="display:flex; flex-direction:column;">
+                  <span class="label">Lectura de Secuencia · CU-02.5</span>
+                  <ul class="spec">
+                    <li><strong>Regla previa:</strong> <code>GestorAcceso</code> consulta <code>AjustesSistema.obtener(limiteClientesPorUsuario)</code> para verificar receptor disponible.</li>
+                    <li><strong>Reuso modular (<code>ref</code>):</strong> si hay receptor válido, delega la cartera vía <code>ref CU-03 migración masiva: migrarCartera(origen, destino)</code>.</li>
+                    <li><strong>Auditoría intacta:</strong> llama a <code>registrarMovimiento(AltaBajaUsuario...)</code> y <code>registrarAuditoria(...)</code> conservando historial asociado al correo.</li>
+                  </ul>
+                  <div class="foot-tags">
+                    <span class="pill brand">ref CU-03</span>
+                    <span class="pill violet">AjustesSistema</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="seg-panel" id="s20-3">
+              <div style="display:grid; grid-template-columns:1.28fr 0.72fr; gap:12px; flex:1; min-height:0;">
+                <div class="diagram-frame" data-caption="4. Secuencias\Diagramas CU01-CU07 (b1).pdf · CU-04 Registrar cliente">
+                  <span class="diagram-title-tag">Bloque 1 · CU-04 Registrar cliente</span>
+                  <img src="img/light/seq-cu04-register-client.svg" data-light="img/light/seq-cu04-register-client.svg" data-dark="img/dark/seq-cu04-register-client.svg" alt="Secuencia CU-04 Registrar cliente" />
+                  <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+                </div>
+                <div class="panel brand-top" style="display:flex; flex-direction:column;">
+                  <span class="label">Lectura de Secuencia · CU-04</span>
+                  <ul class="spec">
+                    <li><strong>Guardias estáticas:</strong> <code>AutenticadorValidador</code> comprueba permisos, <code>validarNIF()</code> y <code>validarDatosFiscales()</code> antes de persistir.</li>
+                    <li><strong>4 ramas clave:</strong> rechazo si NIF activo (duplicado), reactivación de antiguo cliente, ficha incompleta y alta opcional en <code>GestorSuscripciones</code> (<code>CU-08</code>).</li>
+                    <li><strong>Protección <code>PRO-02</code>:</strong> descarta dobles envíos o registros concurrentes del mismo cliente.</li>
+                  </ul>
+                  <div class="foot-tags">
+                    <span class="pill brand">8 participantes</span>
+                    <span class="pill amber">Extensión CU-08</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="seg-panel" id="s20-4">
+              <div style="display:grid; grid-template-columns:1.28fr 0.72fr; gap:12px; flex:1; min-height:0;">
+                <div class="diagram-frame" data-caption="4. Secuencias\Diagramas CU01-CU07 (b1).pdf · CU-06 Importar CSV">
+                  <span class="diagram-title-tag">Bloque 1 · CU-06 Importar datos CSV</span>
+                  <img src="img/light/seq-cu06-csv-import.svg" data-light="img/light/seq-cu06-csv-import.svg" data-dark="img/dark/seq-cu06-csv-import.svg" alt="Secuencia CU-06 Importar CSV" />
+                  <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+                </div>
+                <div class="panel brand-top" style="display:flex; flex-direction:column;">
+                  <span class="label">Lectura de Secuencia · CU-06</span>
+                  <ul class="spec">
+                    <li><strong>Validación temprana:</strong> <code>GestorClientes</code> valida permisos y estructura mediante <code>AutenticadorValidador.validarCSV(archivo)</code>.</li>
+                    <li><strong>Carga dual selectiva:</strong> tras vista previa y ajuste de mapeo, importa filas válidas de clientes o facturas históricas (en estado migrado, sin envío ni gasto de serie).</li>
+                    <li><strong>Trazabilidad CSV:</strong> instancia entidad <code>ImportacionCSV</code> con contadores y graba auditoría en <code>GestorMovimientos</code>.</li>
+                  </ul>
+                  <div class="foot-tags">
+                    <span class="pill mint">ImportacionCSV</span>
+                    <span class="pill amber">Carga parcial</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 · SECUENCIAS · BLOQUE 3 -->
+    <section class="slide" data-block="Secuencias · Bloque 3" data-title="Secuencias: facturación">
+      <div class="s-head">
+        <h2 class="s-title">Secuencias: facturación</h2>
+        <span class="blk-badge blk-b3">Bloque 3 · CU-12 a CU-17</span>
+      </div>
+      <div class="s-body">
+        <div class="split-42-58">
+          <div class="col-stack">
+            <div class="panel amber-top">
+              <span class="label">Ciclo de Vida Transaccional de la Factura</span>
+              <ul class="spec">
+                <li><strong>1. Borrador y emisión atómica (<code>CU-12 / CU-13</code>):</strong> copia precio y nombre de cada concepto al borrador; antes de emitir valida permisos, datos fiscales, contacto y <code>PeriodoAdministrativo</code> abierto, reservando el número de serie en <code>AjustesSistema</code>. Enlaza con <code>ref CU-11</code> o <code>CU-17</code>.</li>
+                <li><strong>2. Recurrentes día 1 (<code>CU-14</code>):</strong> lanzado por <code>Reloj</code>; evalúa <code>Suscripcion.debeFacturarse(mes)</code> y busca si ya existe mensualidad (<strong>100% idempotente</strong> ante relanzamientos) delegando la emisión en <code>ref CU-13</code>.</li>
+                <li><strong>3. Consulta, PDF y Rectificativa (<code>CU-15 / CU-16</code>):</strong> consulta filtrada por cartera, descarga de PDF al vuelo sin archivo persistido y rectificativa vinculada marcando la original como <code>RECTIFICADA</code>.</li>
+                <li><strong>4. Entrega y Reintento (<code>CU-17</code>):</strong> ante un rebote abre incidencia; al corregir el contacto regenera el envío manteniendo inmutable la factura ya emitida.</li>
+              </ul>
+              <div class="foot-tags">
+                <span class="pill amber">Fragmentos alt / opt / loop / ref</span>
+                <span class="pill mint">Idempotencia GEN-01</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="seg-bar">
+              <button class="seg-btn active" data-target="s22-1">CU-12/13 Emisión</button>
+              <button class="seg-btn" data-target="s22-2">CU-14 Recurrentes</button>
+              <button class="seg-btn" data-target="s22-3">CU-15/16 Rectificativa</button>
+              <button class="seg-btn" data-target="s22-4">CU-17 Reenvío</button>
+            </div>
+            <div class="seg-panel active" id="s22-1">
+              <div class="diagram-frame" data-caption="4. Secuencias\Diagramas UML\BLOQUE3\01-borrador-y-emision.svg">
+                <span class="diagram-title-tag">Bloque 3 · 01-borrador-y-emision.svg</span>
+                <img src="img/light/seq-cu12-cu13-invoice.svg" data-light="img/light/seq-cu12-cu13-invoice.svg" data-dark="img/dark/seq-cu12-cu13-invoice.svg" alt="Secuencia CU-12 y CU-13" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s22-2">
+              <div class="diagram-frame" data-caption="4. Secuencias\Diagramas UML\BLOQUE3\02-facturacion-recurrente.svg">
+                <span class="diagram-title-tag">Bloque 3 · 02-facturacion-recurrente.svg</span>
+                <img src="img/light/seq-cu14-recurring-invoicing.svg" data-light="img/light/seq-cu14-recurring-invoicing.svg" data-dark="img/dark/seq-cu14-recurring-invoicing.svg" alt="Secuencia CU-14" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s22-3">
+              <div class="diagram-frame" data-caption="4. Secuencias\Diagramas UML\BLOQUE3\03-consulta-y-rectificacion.svg">
+                <span class="diagram-title-tag">Bloque 3 · 03-consulta-y-rectificacion.svg</span>
+                <img src="img/light/seq-cu15-cu16-query-rectification.svg" data-light="img/light/seq-cu15-cu16-query-rectification.svg" data-dark="img/dark/seq-cu15-cu16-query-rectification.svg" alt="Secuencia CU-15 y CU-16" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s22-4">
+              <div style="display:grid; grid-template-columns: 1.15fr 0.85fr; gap:12px; flex:1; min-height:0;">
+                <div class="diagram-frame" data-caption="4. Secuencias\Diagramas UML\BLOQUE3\04-entrega-y-reintento.svg">
+                  <span class="diagram-title-tag">Bloque 3 · 04-entrega-y-reintento.svg</span>
+                  <img src="img/light/seq-cu17-delivery-retry.svg" data-light="img/light/seq-cu17-delivery-retry.svg" data-dark="img/dark/seq-cu17-delivery-retry.svg" alt="Secuencia CU-17 Entrega y reintento" />
+                  <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Ampliar</span>
+                </div>
+                <div class="col-stack">
+                  <div class="panel grow amber-top">
+                    <span class="label">Invariante Clave en CU-17</span>
+                    <ul class="spec">
+                      <li>La factura <strong>ya está emitida</strong> y bloqueada.</li>
+                      <li>Solo se corrige el destinatario/canal y se crea un nuevo <code>EnvioComunicacion</code> (<code>reintentar()</code>).</li>
+                      <li>Si la entrega se confirma, se resuelve <code>IncidenciaFacturacion</code>; si vuelve a rebotar, la incidencia queda abierta y trazada en auditoría.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 · SECUENCIAS · BLOQUE 4 -->
+    <section class="slide" data-block="Secuencias · Bloque 4" data-title="Secuencias: seguimiento y API">
+      <div class="s-head">
+        <h2 class="s-title">Secuencias: seguimiento y API</h2>
+        <span class="blk-badge blk-b4">Bloque 4 · CU-22 a CU-31</span>
+      </div>
+      <div class="s-body">
+        <div class="split-42-58">
+          <div class="col-stack">
+            <div class="panel grow violet-top" style="display:flex; flex-direction:column;">
+              <span class="label">4 Subfamilias de Flujos en Bloque 4</span>
+              <ul class="spec">
+                <li><strong>Operativa (<code>CU-23</code>):</strong> creación de incidencias sobre factura con opción de pausar recordatorios y traza inmutable en <code>GestorMovimientos</code>.</li>
+                <li><strong>Explotación (<code>CU-24 / 25 / 26</code>):</strong> Dashboard financiero (<code>SAD</code>) cruzando <code>GestorInformes → GestorCobros</code>, exportación PDF/CSV programable y búsquedas por <code>Filtro&lt;T&gt;</code>.</li>
+                <li><strong>Gobierno (<code>CU-27 / 28 / 29</code>):</strong> cambios de configuración con aprobación, supervisión de auditoría y cierre/reapertura excepcional de periodos con comprobación de respaldo previo.</li>
+                <li><strong>Cumplimiento y API (<code>CU-30 / 30.5 / 31</code>):</strong> dividido en dos diagramas: anonimización RGPD sin borrado físico contable (<code>CU-30</code>) y eliminación/reactivación o consultas externas validadas por <code>AutenticadorValidador</code> (<code>CU-31</code>).</li>
+              </ul>
+              <div class="foot-tags">
+                <span class="pill violet">9 CUs trazados</span>
+                <span class="pill mint">Respaldo pre-reapertura</span>
+                <span class="pill brand">RGPD + API</span>
+              </div>
+            </div>
+
+            <div class="panel amber-top">
+              <span class="label">Exclusión Justificada de CU-22</span>
+              <p class="lead" style="font-size:12.8px;"><code>CU-22</code> (bandeja de trabajo diario) no tiene secuencia autónoma por ser una vista agregada de tareas ya cubiertas dinámicamente al crearse y resolverse en los CUs correspondientes.</p>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="seg-bar">
+              <button class="seg-btn active" data-target="s23-23">CU-23 Incidencias</button>
+              <button class="seg-btn" data-target="s23-24">CU-24 Dashboard</button>
+              <button class="seg-btn" data-target="s23-25">CU-25 Informes</button>
+              <button class="seg-btn" data-target="s23-29">CU-29 Periodos</button>
+              <button class="seg-btn" data-target="s23-30">CU-30 GDPR</button>
+              <button class="seg-btn" data-target="s23-31">CU-31 API</button>
+            </div>
+            <div class="seg-panel active" id="s23-23">
+              <div class="diagram-frame" data-caption="diagrama secuencias.pdf (GitHub) · CU-23 Gestionar incidencias de facturación">
+                <span class="diagram-title-tag">Bloque 4 · CU-23 Incidencias de Facturación</span>
+                <img src="img/light/seq-cu23-incidents.svg" data-light="img/light/seq-cu23-incidents.svg" data-dark="img/dark/seq-cu23-incidents.svg" alt="Secuencia CU-23 Incidencias" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s23-24">
+              <div class="diagram-frame" data-caption="diagrama secuencias.pdf (GitHub) · CU-24 Dashboard financiero">
+                <span class="diagram-title-tag">Bloque 4 · CU-24 Dashboard Financiero (SAD)</span>
+                <img src="img/light/seq-cu24-dashboard.svg" data-light="img/light/seq-cu24-dashboard.svg" data-dark="img/dark/seq-cu24-dashboard.svg" alt="Secuencia CU-24 Dashboard" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s23-25">
+              <div class="diagram-frame" data-caption="4. Secuencias\Diagramas UML\BLOQUE3\05-generacion-y-exportacion-de-informes.svg">
+                <span class="diagram-title-tag">Bloque 4/3 · CU-25 Informes PDF/CSV</span>
+                <img src="img/light/seq-cu25-reports.svg" data-light="img/light/seq-cu25-reports.svg" data-dark="img/dark/seq-cu25-reports.svg" alt="Secuencia CU-25 Informes" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s23-29">
+              <div class="diagram-frame" data-caption="4. Secuencias\Diagramas UML\BLOQUE3\06-cierre-y-reapertura-de-periodo.svg">
+                <span class="diagram-title-tag">Bloque 4/3 · CU-29 Cierre y Reapertura</span>
+                <img src="img/light/seq-cu29-period-close-reopen.svg" data-light="img/light/seq-cu29-period-close-reopen.svg" data-dark="img/dark/seq-cu29-period-close-reopen.svg" alt="Secuencia CU-29 Cierre y reapertura" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s23-30">
+              <div class="diagram-frame" data-caption="diagrama secuencias.pdf (GitHub) · CU-30 Anonimización RGPD">
+                <span class="diagram-title-tag">Bloque 4 · CU-30 Anonimización RGPD</span>
+                <img src="img/light/seq-cu30-gdpr-anonymisation.svg" data-light="img/light/seq-cu30-gdpr-anonymisation.svg" data-dark="img/dark/seq-cu30-gdpr-anonymisation.svg" alt="Secuencia CU-30 Anonimización GDPR" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s23-31">
+              <div class="diagram-frame" data-caption="diagrama secuencias.pdf (GitHub) · CU-31 Puerta API externa">
+                <span class="diagram-title-tag">Bloque 4 · CU-31 Puerta API Externa</span>
+                <img src="img/light/seq-cu31-external-api.svg" data-light="img/light/seq-cu31-external-api.svg" data-dark="img/dark/seq-cu31-external-api.svg" alt="Secuencia CU-31 API Externa" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 · ARTEFACTOS I: ARQUITECTURA UNIFICADA BCE -->
+    <section class="slide" data-block="Artefactos · Vista Unificada BCE" data-title="Artefactos: arquitectura">
+      <div class="s-head">
+        <h2 class="s-title">Artefactos: arquitectura</h2>
+      </div>
+      <div class="s-body">
+        <div class="split-42-58">
+          <div class="col-stack">
+            <div class="panel brand-top">
+              <span class="label">Las 4 Capas Lógicas y Responsabilidades</span>
+              <table class="arch">
+                <tbody>
+                  <tr><td><strong>Frontera</strong></td><td><code>Interfaz*</code>, <code>Bandeja*</code>, <code>Ventana*</code>, <code>Ficha*</code>, <code>Historial*</code>. Muestran datos y recogen la intención del usuario en el navegador.</td></tr>
+                  <tr><td><strong>Control</strong></td><td>12 gestores de caso de uso + <code>FabricaInterfaces</code> + <code>GestorElementosVisuales</code>. Orquestan permisos, reglas y auditoría.</td></tr>
+                  <tr><td><strong>Entidad</strong></td><td>Clases <code>&lt;&lt;entity&gt;&gt;</code> (<code>Usuario</code>, <code>Cliente</code>, <code>Suscripcion</code>, <code>Factura</code>, <code>Tarea</code>, <code>Movimiento</code>...) con invariantes de dominio.</td></tr>
+                  <tr><td><strong>Infraestructura</strong></td><td><code>Repositorio&lt;T&gt;</code>, <code>Filtro&lt;T&gt;</code>, <code>Reloj</code>, <code>AjustesSistema</code>, <code>AutenticadorValidador</code> y servicios externos (Correo / WhatsApp).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel grow amber-top">
+              <span class="label">5 Reglas de Dependencia Estricta (arquitectura.md)</span>
+              <ul class="spec">
+                <li><strong>1. Aislamiento de vistas:</strong> Frontera solo invoca controles; nunca accede a entidades, filtros ni repositorios de BD.</li>
+                <li><strong>2. Independencia de dominio:</strong> Las entidades no conocen pantallas web ni detalles de persistencia.</li>
+                <li><strong>3. Control desacoplado de UI:</strong> Los gestores trabajan sin depender de vistas concretas; <code>FabricaInterfaces</code> aísla los 3 roles.</li>
+                <li><strong>4. Guardas sin estado:</strong> <code>AutenticadorValidador</code> centraliza permisos, NIF y credenciales transversalmente.</li>
+                <li><strong>5. Unificación Bloques 1–4:</strong> Mismos nodos físicos y un único <code>Reloj &lt;&lt;singleton&gt;&gt;</code> en servidor de aplicación.</li>
+              </ul>
+              <div class="foot-tags">
+                <span class="pill brand">Artefactos-UNIFICADO.puml</span>
+                <span class="pill mint">arquitectura.puml</span>
+                <span class="pill amber">SEG-02</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="diagram-frame" data-caption="5. Artefactos\Artefactos-UNIFICADO.puml (Arquitectura unificada Bloques 1–4)">
+              <span class="diagram-title-tag">Artefactos-UNIFICADO (Bloques 1–4)</span>
+              <img src="img/light/architecture-unified-artifacts.svg" data-light="img/light/architecture-unified-artifacts.svg" data-dark="img/dark/architecture-unified-artifacts.svg" alt="Arquitectura unificada de artefactos Bloques 1 a 4" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 · ARTEFACTOS II: NODOS FÍSICOS, PROTOCOLOS Y DESPLIEGUE B1 & B4 -->
+    <section class="slide" data-block="Artefactos · Nodos y Protocolos" data-title="Artefactos: nodos y red">
+      <div class="s-head">
+        <h2 class="s-title">Artefactos: nodos y red</h2>
+      </div>
+      <div class="s-body">
+        <div class="split-45-55">
+          <div class="col-stack">
+            <div class="panel brand-top" style="padding:10px 13px;">
+              <span class="label">Catálogo de Nodos (4 Propios + 2 Externos)</span>
+              <table class="arch compact">
+                <thead><tr><th>Nodo</th><th>Entorno y Artefactos</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>PC usuario</strong></td><td>Navegador (<code>PE-05</code>). Artefacto <code>Interfaz web</code> sin lógica ni datos locales.</td></tr>
+                  <tr><td><strong>Servidor app</strong></td><td>Dos artefactos separados: <code>turbine-app</code> (clases, gestores, repos, filtros, <code>Reloj</code>) y <code>configuración y secretos</code>.</td></tr>
+                  <tr><td><strong>Servidor BD</strong></td><td>Sistema gestor de BD con el <code>esquema turbine</code> (43 tablas compartidas y auditoría <em>append-only</em>).</td></tr>
+                  <tr><td><strong>Respaldo</strong></td><td>Segundo equipo con gestor de BD para almacenar la <code>copia de seguridad</code>.</td></tr>
+                  <tr><td><strong>Correo / WA</strong></td><td>Servicios <code>&lt;&lt;externo&gt;&gt;</code> consumidos sin instalación propia (<code>NOT-01</code>, <code>REC-01</code>, <code>ENV-01/02</code>).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel grow mint-top" style="padding:10px 13px;">
+              <span class="label">5 Conexiones y Protocolos Entre Nodos</span>
+              <table class="arch compact">
+                <thead><tr><th>Enlace</th><th>Protocolo</th><th>Propósito operativo</th></tr></thead>
+                <tbody>
+                  <tr><td>PC ↔ App</td><td><code>HTTPS</code></td><td>Tráfico cifrado de interfaces, bandejas y formularios.</td></tr>
+                  <tr><td>App ↔ BD</td><td><code>SQL (TCP)</code></td><td>Lectura/escritura vía <code>Repositorio&lt;T&gt;</code> y filtros <code>WHERE</code>.</td></tr>
+                  <tr><td>BD ↔ Respaldo</td><td><code>Replicación / backup</code></td><td>Recuperación ante caída y respaldo previo a reaperturas (<code>CU-29</code>).</td></tr>
+                  <tr><td>App → Correo</td><td><code>SMTP</code></td><td>Recuperación de clave, envío de facturas PDF y avisos.</td></tr>
+                  <tr><td>App → WA</td><td><code>HTTPS (API)</code></td><td>Avisos y notificaciones por canal consentido.</td></tr>
+                </tbody>
+              </table>
+              <div class="foot-tags">
+                <span class="pill brand">PE-05 Navegadores</span>
+                <span class="pill mint">Secretos aparte</span>
+                <span class="pill amber">Sin blobs PDF/CSV</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; min-height:0;">
+            <div class="diagram-frame" data-caption="5. Artefactos\BLOQUE 1 - Artefactos\Capturas - Despliegue\Despliegue_v1.png (Bloque 1)">
+              <span class="diagram-title-tag">Despliegue_v1.png (Bloque 1)</span>
+              <img src="img/light/deployment-block-1.svg" data-light="img/light/deployment-block-1.svg" data-dark="img/dark/deployment-block-1.svg" alt="Diagrama de despliegue Bloque 1" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Ampliar B1</span>
+            </div>
+            <div class="diagram-frame" data-caption="5. Artefactos\Artefactos BLOQUE_4\Archivos .puml\Artefactos_Bloque4.png (Bloque 4)">
+              <span class="diagram-title-tag">Artefactos_Bloque4.png (Bloque 4)</span>
+              <img src="img/light/artifacts-block-4.svg" data-light="img/light/artifacts-block-4.svg" data-dark="img/dark/artifacts-block-4.svg" alt="Diagrama de artefactos Bloque 4" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Ampliar B4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 · ARTEFACTOS III: VISTAS POR BLOQUE (B1, B2 Y B3 VISIBLES) -->
+    <section class="slide" data-block="Artefactos · Bloques 1, 2 y 3" data-title="Artefactos: por bloque">
+      <div class="s-head">
+        <h2 class="s-title">Artefactos: por bloque</h2>
+      </div>
+      <div class="s-body">
+        <div class="split-50-50">
+          <!-- Left: Bloque 2 full vertical/square SVG + concise callout -->
+          <div class="col-stack">
+            <div class="diagram-frame" data-caption="5. Artefactos\Artefactos BLOQUE_2\.puml\Artefactos_Bloque2.svg (Bloque 2)">
+              <span class="diagram-title-tag">Bloque 2 · Artefactos_Bloque2.svg</span>
+              <img src="img/light/artifacts-block-2.svg" data-light="img/light/artifacts-block-2.svg" data-dark="img/dark/artifacts-block-2.svg" alt="Diagrama de artefactos Bloque 2" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+            </div>
+            <div class="panel mint-top">
+              <span class="label">Bloque 2 · Contratos, Cobros y Enlace con Facturación</span>
+              <p class="lead" style="font-size:13px;">Detalla la asignación completa de artefactos: <code>FabricaInterfaces</code>, <code>GestorTrabajo</code> para la bandeja diaria, 4 repositorios por agregado y el enlace <code>Reloj → GestorFacturas.generarRecurrentes(fecha)</code>.</p>
+            </div>
+          </div>
+
+          <!-- Right: Top Bloque 3 components SVG + Bottom CU-01 + B1/B3 rationale -->
+          <div class="col-stack">
+            <div class="diagram-frame" style="flex:0 0 368px;" data-caption="5. Artefactos\Artefactos BLOQUE_3\.puml\Artefactos - Bloque_3.svg (Bloque 3)">
+              <span class="diagram-title-tag">Bloque 3 · Artefactos - Bloque_3.svg (Componentes)</span>
+              <img src="img/light/components-block-3.svg" data-light="img/light/components-block-3.svg" data-dark="img/dark/components-block-3.svg" alt="Diagrama de componentes Bloque 3" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 0.92fr 1.08fr; gap:12px; flex:1; min-height:0;">
+              <div class="diagram-frame" data-caption="5. Artefactos\BLOQUE 1 - Artefactos\Capturas - Casos de Uso\CU-01.png (CU-01 Componentes)">
+                <span class="diagram-title-tag">Bloque 1 · CU-01.png</span>
+                <img src="img/light/components-cu01.png" data-light="img/light/components-cu01.png" data-dark="img/dark/components-cu01.png" alt="Arquitectura por componentes CU-01" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Ampliar</span>
+              </div>
+              <div class="panel amber-top">
+                <span class="label">Capas Lógicas (B1 y B3)</span>
+                <ul class="spec">
+                  <li><strong>Bloque 3:</strong> vista de componentes que conecta <code>Presentación → Lógica de negocio → Persistencia</code> y delega notificaciones y periodos en otros bloques.</li>
+                  <li><strong>Bloque 1 (<code>CU-01</code>):</strong> ilustra el salto limpio <code>Interfaz → GestorAcceso → Validador + Repositorio → BD</code>.</li>
+                </ul>
+                <div class="foot-tags"><span class="pill amber">GestorExcepciones</span><span class="pill brand">GestorAcceso</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 · ARTEFACTOS IV: UBICACIÓN DE CLASES, JUSTIFICACIONES Y ALTERNATIVAS -->
+    <section class="slide" data-block="Artefactos · Decisiones" data-title="Artefactos: asignación de clases">
+      <div class="s-head">
+        <h2 class="s-title">Artefactos: asignación de clases</h2>
+      </div>
+      <div class="s-body">
+        <div class="split-50-50">
+          <div class="col-stack">
+            <div class="panel brand-top">
+              <span class="label">Mapa Físico: ¿Dónde Cae Cada Clase?</span>
+              <table class="arch">
+                <thead><tr><th>Ubicación física (Nodo)</th><th>Artefacto</th><th>Clases asignadas</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>PC del usuario</strong> (solo UI)</td>
+                    <td><code>Interfaz web</code></td>
+                    <td><code>Interfaz*</code>, <code>Bandeja*</code>, <code>Ventana*</code>, <code>Ficha*</code>, <code>Historial*</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Servidor de aplicación</strong> (en RAM / proceso)</td>
+                    <td><code>turbine-app</code></td>
+                    <td><code>FabricaInterfaces</code>, <code>GestorElementosVisuales</code>, los <strong>12 gestores</strong> BCE, <code>Reloj</code>, <code>AutenticadorValidador</code>, <code>Repositorio&lt;T&gt;</code>, <code>Filtro&lt;T&gt;</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Servidor app + Servidor BD</strong></td>
+                    <td><code>turbine-app</code> + <code>esquema turbine</code></td>
+                    <td><code>Usuario</code>, <code>Cliente</code>, <code>Suscripcion</code>, <code>TarifaRango</code>, <code>Factura</code>, <code>Conciliacion</code>, <code>Tarea</code>, <code>Movimiento</code>, <code>AjustesSistema</code> (<code>ajustes_sistema</code>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel grow mint-top">
+              <span class="label">Consolidación de Clases Transversales (Sin Clases Sueltas)</span>
+              <ul class="spec">
+                <li><strong>Planificación:</strong> se consolida en <code>Reloj</code> (se descarta <code>MotorRecordatorios</code>).</li>
+                <li><strong>Recobro y conciliación:</strong> todo bajo <code>GestorCobros</code> (se descarta <code>Conciliador</code> aparte).</li>
+                <li><strong>Auditoría:</strong> centralizada en <code>GestorMovimientos</code> + <code>RegistroAuditoria</code> (sin <code>ServicioAuditoria</code> aislado).</li>
+                <li><strong>Calendario laboral y filtros guardados:</strong> en <code>AjustesSistema.esLaborable()</code> + tabla <code>ajustes_sistema</code> (sin clase <code>Festivo</code> aparte ni copias por gestor).</li>
+                <li><strong>Frontera acotada:</strong> vistas genéricas (<code>Ventana*</code>, <code>Bandeja*</code>) cubren aprobaciones, disputas y revisiones sin multiplicar clases UI.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="panel grow amber-top">
+              <span class="label">Decisiones de Arquitectura y Alternativas Descartadas</span>
+              <table class="arch">
+                <thead><tr><th>Decisión adoptada ✅</th><th>Alternativa descartada ❌ y motivo</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Monolito modular BCE</strong> (12 gestores en <code>turbine-app</code>)</td>
+                    <td><em>Microservicios por gestor:</em> añade latencia de red, transacciones distribuidas y sobrecoste innecesario para el alcance.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Solo presentación en navegador</strong> (<code>SEG-02</code>)</td>
+                    <td><em>Reglas y filtros en cliente:</em> duplicaría validaciones y expondría datos restringidos por cartera de usuario.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Un <code>Reloj</code> único en servidor</strong></td>
+                    <td><em>Reloj por gestor o en navegador:</em> provocaría avisos y facturas duplicadas y fallaría al cerrar el PC del empleado.</td>
+                  </tr>
+                  <tr>
+                    <td><strong><code>configuración y secretos</code> aparte</strong></td>
+                    <td><em>Credenciales dentro del binario:</em> impediría rotar claves de BD, SMTP o WhatsApp sin recompilar.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Un <code>Repositorio&lt;T&gt;</code> por agregado</strong></td>
+                    <td><em>Un repositorio por subtabla:</em> <code>RepositorioTareas</code> reúne las 5 subclases y <code>RepositorioCobros</code> agrupa cobro + conciliación.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Balanceadores y cachés fuera de alcance</strong></td>
+                    <td>Se omiten del despliegue base; en futura escala multinodo bastaría bloqueo distribuido para <code>Reloj</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="foot-tags">
+                <span class="pill amber">Trazabilidad B1–B4</span>
+                <span class="pill brand">12 Gestores aislados</span>
+                <span class="pill mint">Agregados en Repositorios</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 19 · MAPA DE PATRONES -->
+    <section class="slide" data-block="Patrones de Diseño · Mapa" data-title="Patrones: mapa general">
+      <div class="s-head">
+        <h2 class="s-title">Patrones: mapa general</h2>
+      </div>
+      <div class="s-body">
+        <div class="panel grow" style="justify-content:center;">
+          <table class="arch">
+            <thead>
+              <tr><th>Patrón</th><th>Estado en Entrega 2</th><th>Clases / Fuentes reales</th><th>Problema que resuelve</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Singleton</strong></td>
+                <td><span class="pill mint">Consolidado en .puml</span></td>
+                <td><code>Reloj</code>, <code>AjustesSistema</code>, <code>ExportadorArchivos</code></td>
+                <td>Evitar relojes paralelos o parámetros globales divergentes</td>
+              </tr>
+              <tr>
+                <td><strong>Repository Segregado</strong></td>
+                <td><span class="pill mint">Consolidado en .puml</span></td>
+                <td><code>Repositorio&lt;T&gt;</code> vs <code>RepositorioSobreescritura&lt;T&gt;</code></td>
+                <td>Desacoplar la base de datos y blindar auditoría <em>append-only</em></td>
+              </tr>
+              <tr>
+                <td><strong>Specification (Filtro)</strong></td>
+                <td><span class="pill mint">Consolidado en .puml</span></td>
+                <td><code>Filtro&lt;T&gt;</code> + 7 implementaciones concretas</td>
+                <td>Evitar cargas completas en RAM y condicionales combinatorios</td>
+              </tr>
+              <tr>
+                <td><strong>Static Guard &amp; Template</strong></td>
+                <td><span class="pill mint">Consolidado en .puml</span></td>
+                <td><code>AutenticadorValidador</code>, <code>Tarea</code>, <code>Movimiento</code></td>
+                <td>Seguridad transversal sin estado y ciclo homogéneo</td>
+              </tr>
+              <tr>
+                <td><strong>Factory Method / Abstract Factory</strong></td>
+                <td><span class="pill brand">Documentado en Bloques 1–4</span></td>
+                <td><code>Factory_Movimiento/Tarea/Notificacion.puml</code>, <code>FabricaInterfaces</code>, <code>FactoriaPlantillasIdioma</code></td>
+                <td>Centralizar instanciación por tipo, rol o idioma</td>
+              </tr>
+              <tr>
+                <td><strong>Observer · Facade · Builder · Proxy · Bridge · Decorator · Prototype</strong></td>
+                <td><span class="pill amber">Diseño de Bloque (Entrega 3)</span></td>
+                <td><code>Observer_Reloj.puml</code>, <code>1GestorDeFacturas.puml</code>, <code>3ConstruccionDeFacturas.puml</code>, <code>4AccesoRepositorio</code>, <code>5EnvioFacturas</code>, <code>Excepciones_comerciales_v1.txt</code></td>
+                <td>Guía de implementación modular sin saturar el diagrama UML unificado</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel brand-top">
+            <span class="label">Qué vive ya en diagrama_clases.puml (GitHub)</span>
+            <p class="lead" style="font-size:13.8px;">Se consolidaron los patrones estructurales troncales (<code>Singleton</code>, <code>Repository</code> segregado, <code>Specification</code>, <code>Static Guard</code> y jerarquías polimórficas) para mantener limpio el diagrama general.</p>
+          </div>
+          <div class="panel amber-top">
+            <span class="label">Qué vive en 2. Patrones de diseño (Drive)</span>
+            <p class="lead" style="font-size:13.8px;">Los diagramas por bloque detallan los mecanismos creacionales y de desacoplamiento (<code>Observer</code>, <code>Facade</code>, <code>Builder</code>, <code>Proxy</code>, <code>Bridge</code>, <code>Decorator</code>) listos para codificarse en Entrega 3.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 20 · SINGLETON + OBSERVER -->
+    <section class="slide" data-block="Patrones de Diseño · Reloj" data-title="Patrones: Singleton y Observer">
+      <div class="s-head">
+        <h2 class="s-title">Patrones: Singleton y Observer</h2>
+      </div>
+      <div class="s-body">
+        <div class="split-55-45">
+          <div class="col-stack">
+            <div class="seg-bar">
+              <button class="seg-btn active" data-target="s14-obs">Diagrama Observer_Reloj.png</button>
+              <button class="seg-btn" data-target="s14-sng">Diagrama Singleton_Reloj.png</button>
+            </div>
+            <div class="seg-panel active" id="s14-obs">
+              <div class="diagram-frame" data-caption="2. Patrones de diseño\Patrones BLOQUE_4\Archivos .puml\Observer_Reloj.png">
+                <span class="diagram-title-tag">Observer_Reloj.png</span>
+                <img src="img/light/pattern-observer-clock.svg" data-light="img/light/pattern-observer-clock.svg" data-dark="img/dark/pattern-observer-clock.svg" alt="Observer Reloj" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s14-sng">
+              <div class="diagram-frame" data-caption="2. Patrones de diseño\Patrones BLOQUE_4\Archivos .puml\Singleton_Reloj.png">
+                <span class="diagram-title-tag">Singleton_Reloj.png</span>
+                <img src="img/light/pattern-singleton-clock.svg" data-light="img/light/pattern-singleton-clock.svg" data-dark="img/dark/pattern-singleton-clock.svg" alt="Singleton Reloj" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="panel brand-top">
+              <span class="label">Colaboración con AjustesSistema &lt;&lt;singleton&gt;&gt;</span>
+              <p class="lead" style="font-size:13.5px;"><code>Reloj</code> lee plazos, festivos (<code>esLaborable(fecha)</code>) e inactividad desde <code>AjustesSistema</code>, asegurando consistencia en los 4 gestores suscritos (<code>CU-03</code>, <code>CU-14</code>, <code>CU-18</code>, <code>CU-20</code>, <code>CU-25</code>, <code>CU-30</code>).</p>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <span class="label">Código real en GitHub · diagrama_clases.puml (L792–802 y L968–987)</span>
+            <pre class="code"><span class="kw">class</span> <span class="ty">Reloj</span> <span class="st">&lt;&lt;singleton&gt;&gt;</span> {
+  +iniciar() : void
+  +resolverTareas() : void
+  +resolverExportaciones() : void
+  +enviarRecurrentes() : void
+  +revisarClientesYContactosLimite() : void
+  +revisarEmpleadosLimite() : void
+  +tic() : void
+}
+<span class="kw">class</span> <span class="ty">AjustesSistema</span> <span class="st">&lt;&lt;singleton&gt;&gt;</span> {
+  -festivos : List&lt;Festivo&gt;
+  -filtros : List&lt;Filtro&gt;
+  -umbralAprobacion : double
+  +esLaborable(Date fecha) : boolean
+  +siguienteNumeroSerie() : int
+}</pre>
+            <div class="panel grow mint-top">
+              <span class="label">Justificación Arquitectónica</span>
+              <ul class="spec">
+                <li><strong>Singleton:</strong> impide tener múltiples planificadores lanzando facturas duplicadas el día 1 (<code>CU-14</code>) o copias contradictorias de umbrales.</li>
+                <li><strong>Observer:</strong> cualquier nuevo gestor implementa <code>ObservadorReloj.alTic(fecha)</code> y se suscribe sin modificar <code>Reloj</code> (Abierto/Cerrado).</li>
+                <li><strong>Nota de despliegue:</strong> en arquitecturas multi-nodo requerirá bloqueo distribuido o elección de líder único.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 21 · REPOSITORY + SPECIFICATION + PROXY -->
+    <section class="slide" data-block="Patrones de Diseño · Acceso" data-title="Patrones: Repository y Proxy">
+      <div class="s-head">
+        <h2 class="s-title">Patrones: Repository y Proxy</h2>
+      </div>
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="col-stack">
+            <pre class="code"><span class="kw">interface</span> <span class="ty">Repositorio&lt;T&gt;</span> {
+  +agregar(T entidad) : void
+  +buscarPuntual(int idEntidad) : T
+  +buscarPorFiltrado(List&lt;Filtro&lt;T&gt;&gt; listaFiltros) : List&lt;T&gt;
+}
+<span class="kw">interface</span> <span class="ty">RepositorioSobreescritura&lt;T&gt;</span> {
+  +actualizar(int id, T e) : void  |  +eliminar*(...) : void
+}
+<span class="ty">RepositorioMovimiento</span> ..|&gt; <span class="ty">Repositorio</span> <span class="cm">' Append-only (AUD-01)</span>
+<span class="ty">RepositorioCliente</span>    ..|&gt; <span class="ty">RepositorioSobreescritura</span></pre>
+            <div class="panel mint-top">
+              <p class="lead" style="font-size:13.2px;"><strong>Segregación (ISP):</strong> <code>RepositorioMovimiento</code>, <code>RepositorioNotificacion</code> y <code>RepositorioInforme</code> no exponen <code>actualizar</code> ni <code>eliminar</code>: la inmutabilidad se garantiza por contrato.</p>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <pre class="code"><span class="kw">interface</span> <span class="ty">Filtro&lt;T&gt;</span> {
+  aplicarFiltro(T) : boolean
+}
+<span class="cm">' 7 realizaciones concretas en ClasesFiltros:</span>
+<span class="cm">' FiltroClientes, FiltroFacturas, FiltroMovimientos,</span>
+<span class="cm">' FiltroTareas, FiltroInformes, FiltroEmpleados, FiltroNotificacion</span>
+<span class="ty">AjustesSistema</span> "1" --o "*" <span class="ty">Filtro</span> <span class="cm">' Favoritos guardados (CU-26)</span></pre>
+            <div class="panel brand-top">
+              <p class="lead" style="font-size:13.2px;"><strong>Specification + Proxy:</strong> <code>Filtro&lt;T&gt;</code> traduce criterios a consulta sin cargar tablas completas en RAM; <code>ProxyRepositorioFactura</code> verifica la cartera del <code>UO</code> antes de delegar en <code>RepositorioFacturaBD</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="diagram-frame" data-caption="2. Patrones de diseño\PATRONES BLOQUE_3\4AccesoRepositorio.png">
+          <span class="diagram-title-tag">4AccesoRepositorio.png (Patrón Proxy · ancho completo)</span>
+          <img src="img/light/pattern-proxy-invoice-repository.png" data-light="img/light/pattern-proxy-invoice-repository.png" data-dark="img/dark/pattern-proxy-invoice-repository.png" alt="Proxy RepositorioFactura" />
+          <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 22 · FACTORY METHOD + STATIC GUARD -->
+    <section class="slide" data-block="Patrones de Diseño · Creación" data-title="Patrones: Factory Method">
+      <div class="s-head">
+        <h2 class="s-title">Patrones: Factory Method</h2>
+      </div>
+      <div class="s-body">
+        <div class="col-stack grow">
+          <div class="seg-bar">
+            <button class="seg-btn active" data-target="s16-mov">Factory_Movimiento (14 subclases)</button>
+            <button class="seg-btn" data-target="s16-fac">2TiposDeFacturas (Creadores concretos)</button>
+            <button class="seg-btn" data-target="s16-not">Factory_Notificacion</button>
+            <button class="seg-btn" data-target="s16-tar">Factory_Tarea</button>
+          </div>
+          <div class="seg-panel active" id="s16-mov">
+            <div class="diagram-frame" data-caption="2. Patrones de diseño\Patrones BLOQUE_4\Archivos .puml\Factory_Movimiento.png">
+              <span class="diagram-title-tag">Factory_Movimiento.png (14 subclases)</span>
+              <img src="img/light/pattern-factory-movement.svg" data-light="img/light/pattern-factory-movement.svg" data-dark="img/dark/pattern-factory-movement.svg" alt="Factory Movimiento" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+            </div>
+          </div>
+          <div class="seg-panel" id="s16-fac">
+            <div style="display:grid; grid-template-columns: 0.78fr 1.22fr; gap:16px; flex:1; min-height:0;">
+              <div class="diagram-frame" data-caption="2. Patrones de diseño\PATRONES BLOQUE_3\2TiposDeFacturas.png">
+                <span class="diagram-title-tag">2TiposDeFacturas.png (Creadores concretos)</span>
+                <img src="img/light/pattern-factory-method-invoices.svg" data-light="img/light/pattern-factory-method-invoices.svg" data-dark="img/dark/pattern-factory-method-invoices.svg" alt="Factory Method Facturas" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+              <div class="col-stack">
+                <pre class="code" style="flex:1;"><span class="cm">' PATRONES BLOQUE_3\2TiposDeFacturas.puml</span>
+<span class="kw">abstract class</span> <span class="ty">CreadorFactura</span> <span class="st">&lt;&lt;control&gt;&gt;</span> {
+  + crear(datos: DatosFactura, actor: Empleado): Factura
+  # instanciar(datos: DatosFactura): Factura
+}
+<span class="kw">class</span> <span class="ty">CreadorFacturaPuntual</span>       ..|&gt; Factura
+<span class="kw">class</span> <span class="ty">CreadorFacturaRecurrente</span>    ..|&gt; FacturaRecurrente
+<span class="kw">class</span> <span class="ty">CreadorFacturaRectificativa</span> ..|&gt; FacturaRectificativa</pre>
+                <div class="panel brand-top">
+                  <span class="label">Cuándo aplicamos Factory clásico vs parametrizado</span>
+                  <p class="lead" style="font-size:13px;"><code>GestorFacturas</code> invoca <code>CreadorFactura.crear(...)</code> para uniformar validaciones previas delegando la instanciación concreta (<code>Puntual</code>, <code>Recurrente</code> con <code>mesServicio</code> o <code>Rectificativa</code> vinculada a <code>original</code>).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="seg-panel" id="s16-not">
+            <div class="diagram-frame" data-caption="2. Patrones de diseño\Patrones BLOQUE_4\Archivos .puml\Factory_Notificacion.png">
+              <span class="diagram-title-tag">Factory_Notificacion.png</span>
+              <img src="img/light/pattern-factory-notification.svg" data-light="img/light/pattern-factory-notification.svg" data-dark="img/dark/pattern-factory-notification.svg" alt="Factory Notificacion" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+            </div>
+          </div>
+          <div class="seg-panel" id="s16-tar">
+            <div class="diagram-frame" data-caption="2. Patrones de diseño\Patrones BLOQUE_4\Archivos .puml\Factory_Tarea.png">
+              <span class="diagram-title-tag">Factory_Tarea.png</span>
+              <img src="img/light/pattern-factory-task.svg" data-light="img/light/pattern-factory-task.svg" data-dark="img/dark/pattern-factory-task.svg" alt="Factory Tarea" />
+              <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="flex-shrink:0;">
+          <pre class="code"><span class="cm">' Static Guard sin estado · diagrama_clases.puml (L853–863)</span>
+<span class="kw">class</span> <span class="ty">AutenticadorValidador</span> <span class="st">&lt;&lt;static&gt;&gt;</span> {
+  +verificarCredenciales(email, password) : boolean
+  +comprobarPermisos(usuario, cliente) : boolean
+  +validarCorreo(correo) : boolean  |  +validarNIF(NIF) : boolean
+  +validarCSV(csv) : boolean        |  +validarImporteEnUmbral(Admin, double)
+  +validarDatosFiscales(datos)      |  +validarConsultaAPI(consultaAPI)
+}</pre>
+          <div class="panel amber-top">
+            <span class="label">Criterio Factory + Static Guard</span>
+            <ul class="spec">
+              <li><strong>Fábrica parametrizada (Bloque 4):</strong> evita multiplicar 14+ clases creadoras en <code>Movimiento</code>, <code>Notificacion</code> y <code>Tarea</code> cuando comparten datos base.</li>
+              <li><strong>Fábrica clásica (Bloques 1 y 3):</strong> usada en <code>Factura</code> y <code>Usuario</code> donde cada subtipo requiere inicialización diferenciada.</li>
+              <li><strong>Static Guard:</strong> segura en concurrencia al carecer de estado; centraliza permisos y umbrales.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 23 · GALERÍA DE PATRONES DE BLOQUE -->
+    <section class="slide" data-block="Patrones de Diseño · Galería" data-title="Patrones: Facade, Builder, Bridge y Decorator">
+      <div class="s-head">
+        <h2 class="s-title">Patrones: Facade, Builder, Bridge y Decorator</h2>
+      </div>
+      <div class="s-body">
+        <div class="split-45-55">
+          <div class="col-stack">
+            <div class="panel grow brand-top" style="justify-content:space-between;">
+              <div>
+                <span class="label">Catálogo de Patrones Estructurales y Creacionales</span>
+                <ul class="spec" style="gap:11px;">
+                  <li><strong>01 · Facade (<code>1GestorDeFacturas.png</code>, <code>gestor_acceso_v1.png</code>):</strong> puerta única para la UI ocultando series, periodos, aprobaciones, envíos y movimientos.</li>
+                  <li><strong>02 · Builder (<code>3ConstruccionDeFacturas.png</code>):</strong> <code>DirectorFactura</code> + <code>ConstructorFactura</code> montan paso a paso facturas puntuales (<code>CU-12</code>) y recurrentes (<code>CU-14</code>).</li>
+                  <li><strong>03 · Bridge (<code>5EnvioFacturas.png</code>):</strong> desacopla tipo de envío (<code>EnvioOriginal</code> / <code>Reintento</code>) del canal (<code>Correo</code> / <code>WhatsApp</code>) evitando explosión combinatoria.</li>
+                  <li><strong>04 · Decorator (<code>Excepciones_comerciales_v1.png</code>):</strong> envuelve <code>ISuscripcion</code> con descuentos temporales, mes gratis o precios pactados.</li>
+                  <li><strong>05 · Abstract Factory &amp; Prototype:</strong> <code>FactoriaPlantillasIdioma</code> (ES/EN) y <code>Factura.clone()</code> como base de rectificativas.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel amber-top">
+              <span class="label">Criterio anti-sobreingeniería (CU17-21_patrones.md §5)</span>
+              <p class="lead" style="font-size:13.2px;">Descartamos forzar patrones donde no aportan valor: sin <code>Composite</code> para historiales (no son árboles) y sin <code>Builder</code> al reenviar PDFs ya emitidos en <code>CU-17</code>.</p>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="seg-bar">
+              <button class="seg-btn active" data-target="s17-fac">Facade Facturas</button>
+              <button class="seg-btn" data-target="s17-bld">Builder Factura</button>
+              <button class="seg-btn" data-target="s17-brg">Bridge Envíos</button>
+              <button class="seg-btn" data-target="s17-dec">Decorator Excepciones</button>
+              <button class="seg-btn" data-target="s17-acc">Facade Acceso</button>
+            </div>
+            <div class="seg-panel active" id="s17-fac">
+              <div class="diagram-frame" data-caption="2. Patrones de diseño\PATRONES BLOQUE_3\1GestorDeFacturas.png">
+                <span class="diagram-title-tag">1GestorDeFacturas.png (Facade)</span>
+                <img src="img/light/pattern-facade-invoice-manager.svg" data-light="img/light/pattern-facade-invoice-manager.svg" data-dark="img/dark/pattern-facade-invoice-manager.svg" alt="Facade GestorFacturas" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s17-bld">
+              <div class="diagram-frame" style="flex:0 0 215px;" data-caption="2. Patrones de diseño\PATRONES BLOQUE_3\3ConstruccionDeFacturas.png">
+                <span class="diagram-title-tag">3ConstruccionDeFacturas.png (Builder)</span>
+                <img src="img/light/pattern-builder-invoice.svg" data-light="img/light/pattern-builder-invoice.svg" data-dark="img/dark/pattern-builder-invoice.svg" alt="Builder Factura" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+              <pre class="code" style="padding:11px 14px; line-height:1.38;"><span class="cm">' PATRONES BLOQUE_3\3ConstruccionDeFacturas.puml</span>
+<span class="kw">class</span> <span class="ty">DirectorFactura</span> <span class="st">&lt;&lt;control&gt;&gt;</span> {
+  + construirBorradorPuntual(datos: DatosFactura): void
+  + construirFacturaRecurrente(suscripcion: Suscripcion, fecha: Date): void
+}
+<span class="kw">interface</span> <span class="ty">ConstructorFactura</span> {
+  + establecerCliente(c)  + aplicarValoresPorDefecto()
+  + agregarLinea(...)     + aplicarDescuentos()
+  + calcularTotales()     + obtenerFactura(): Factura
+}</pre>
+              <div class="panel grow brand-top">
+                <p class="lead" style="font-size:13px;">Desacopla el ensamblaje paso a paso de borradores (<code>CU-12</code>) y mensualidades recurrentes (<code>CU-14</code>), evitando constructores telescópicos sobre <code>Factura</code> y <code>LineaFactura</code>.</p>
+              </div>
+            </div>
+            <div class="seg-panel" id="s17-brg">
+              <div class="diagram-frame" data-caption="2. Patrones de diseño\PATRONES BLOQUE_3\5EnvioFacturas.png">
+                <span class="diagram-title-tag">5EnvioFacturas.png (Bridge)</span>
+                <img src="img/light/pattern-bridge-invoice-sending.png" data-light="img/light/pattern-bridge-invoice-sending.png" data-dark="img/dark/pattern-bridge-invoice-sending.png" alt="Bridge EnvioFacturas" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s17-dec">
+              <div class="diagram-frame" data-caption="2. Patrones de diseño\Patrones BLOQUE_1\Excepciones_comerciales_v1.png">
+                <span class="diagram-title-tag">Excepciones_comerciales_v1.png (Decorator)</span>
+                <img src="img/light/pattern-decorator-exceptions.png" data-light="img/light/pattern-decorator-exceptions.png" data-dark="img/dark/pattern-decorator-exceptions.png" alt="Decorator Excepciones" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+            </div>
+            <div class="seg-panel" id="s17-acc">
+              <div class="diagram-frame" style="flex:1; min-height:0;" data-caption="2. Patrones de diseño\Patrones BLOQUE_1\gestor_acceso_v1.png">
+                <span class="diagram-title-tag">gestor_acceso_v1.png (Facade Acceso)</span>
+                <img src="img/light/pattern-facade-access-manager.png" data-light="img/light/pattern-facade-access-manager.png" data-dark="img/dark/pattern-facade-access-manager.png" alt="Facade GestorAcceso" />
+                <span class="diagram-cap"><svg class="cap-ic" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Clic para ampliar</span>
+              </div>
+              <pre class="code" style="padding:11px 14px; line-height:1.4;"><span class="cm">' Patrones BLOQUE_1\Gestor_acceso_v1.txt</span>
+<span class="kw">class</span> <span class="ty">GestorAcceso</span> <span class="st">&lt;&lt;control&gt;&gt;</span> {
+  +iniciarSesion(email, pass) · +cerrarPorInactividad()
+  +asignarCliente(cliente, usuario) · +migrarCartera(origen, destino)
+  +delegarTemporal(cliente, usuario, fechaFin)
+}
+<span class="cm">' Coordina Autenticador (estático), Usuario, AsignacionCliente y DelegacionTemporal</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24 · ESTADO REPO Y ENTREGA 3 -->
+    <section class="slide" data-block="Cierre · Repositorio y Entrega 3" data-title="Estado del repositorio y Entrega 3">
+      <div class="s-head">
+        <h2 class="s-title">Estado del repositorio y Entrega 3</h2>
+      </div>
+      <div class="s-body">
+        <div class="split-50-50">
+          <div class="col-stack">
+            <span class="label">Estructura real del repositorio · rama main · commit 45482cd (27/11/2026)</span>
+            <pre class="code">Vertossse/Elefantes/
+├── README.md · .gitignore · informe-final.pdf
+├── entrega1-actualizada/
+│   ├── fuentes/   <span class="cm">(casos-uso*.md/.puml, requisitos.md)</span>
+│   └── informe/   <span class="cm">(4 PDFs exportados)</span>
+└── entrega2/
+    ├── cambios_entrega1.md
+    ├── informe.md · informe_scrum.md
+    ├── diagramas/
+    │   ├── arquitectura.puml · diagrama_clases.puml · modelo_datos.puml
+    │   └── secuencias/  <span class="cm">(33 archivos .puml: CU-01 a CU-31)</span>
+    ├── documentacion/   <span class="cm">(4 docs .md unificados)</span>
+    └── evidencias/      <span class="cm">(5 PDFs exportados)</span></pre>
+            <div class="panel grow brand-top">
+              <span class="label">Actividad Reciente Auditada en GitHub (26–27/11/2026)</span>
+              <ul class="spec">
+                <li><strong>Rama y estado:</strong> rama única <code>main</code> (<code>0</code> issues, <code>0</code> pull requests abiertos).</li>
+                <li><strong>Últimos hitos en commits:</strong> alineación de secuencias del Bloque 2 con el diagrama unificado (<code>e7d158e</code>), actualización del ER físico al diagrama final (<code>e6556c1</code>) e integración de <code>informe-final.pdf</code> (<code>45482cd</code>).</li>
+                <li><strong>Estado de artefactos:</strong> entrega íntegramente basada en modelado PlantUML (<code>.puml</code>), diccionarios de datos y PDFs exportados, lista para implementación web en Entrega 3.</li>
+              </ul>
+              <div class="foot-tags">
+                <span class="pill brand">main</span>
+                <span class="pill">e7d158e</span>
+                <span class="pill">e6556c1</span>
+                <span class="pill mint">45482cd</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="panel amber-top">
+              <span class="label">Auditoría Cruzada · 3 Ajustes Menores Pendientes</span>
+              <ul class="spec" style="gap:9px;">
+                <li><strong>1. <code>asignacion_cliente</code> en clases:</strong> la tabla existe en <code>modelo_datos.puml</code> y el flujo en <code>CU-03</code>; falta añadirla explícitamente al <code>diagrama_clases.puml</code>.</li>
+                <li><strong>2. 15.ª subclase de <code>Movimiento</code>:</strong> definir <code>EJECUCION_PROCESO</code> para registrar resúmenes de lotes automáticos del <code>Reloj</code>.</li>
+                <li><strong>3. Nota de conteo en <code>arquitectura.puml</code>:</strong> actualizar el texto <code>"30 tablas"</code> → <code>"43 tablas"</code> tras el desglose de las 14 subtablas de movimiento.</li>
+              </ul>
+            </div>
+            <div class="panel grow mint-top">
+              <span class="label" style="color:var(--mint);">Próximo Hito · Entrega 3: Solución (11/12/2026)</span>
+              <ul class="spec" style="gap:9px;">
+                <li><strong>Construcción web:</strong> implementar vistas Frontera, los 12 gestores de Control y las entidades de Dominio siguiendo capas BCE.</li>
+                <li><strong>Materialización de patrones:</strong> traducir a código ejecutable <code>Facade</code>, <code>Builder</code>, <code>Bridge</code>, <code>Proxy</code>, <code>Observer</code>, <code>Decorator</code> y <code>Factory</code>.</li>
+                <li><strong>Persistencia y documentación:</strong> generar el esquema físico de base de datos (43 tablas, índices parciales y <code>CHECK</code>s) y el manual de usuario.</li>
+                <li><strong>Flujo Git:</strong> adoptar ramas de trabajo por bloque y Pull Requests para revisión cruzada del código.</li>
+              </ul>
+              <div class="foot-tags">
+                <span class="pill mint">Base de datos</span>
+                <span class="pill brand">Capas BCE</span>
+                <span class="pill amber">Entrega 3 · 11/12/2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="dock" aria-label="Controles de presentación">
+    <button class="dock-btn" id="btnPrev" title="Anterior (←)">◀</button>
+    <span class="dock-count" id="slideCounter">01 / 24</span>
+    <button class="dock-btn" id="btnNext" title="Siguiente (→)">▶</button>
+    <span class="dock-sep"></span>
+    <button class="dock-btn" id="btnOverview" title="Índice visual (G)">☰ Índice</button>
+    <button class="dock-btn" id="btnTheme" title="Tema claro/oscuro (T)">◐ Tema</button>
+    <button class="dock-btn" id="btnFull" title="Pantalla completa (F)">⛶</button>
+  </nav>
+
+
+  <div class="overview" id="overview">
+    <div style="max-width:1480px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <span class="label">Mapa completo de la exposición</span>
+        <h2 class="s-title" style="font-size:22px;">TurbineH · Entrega 2 (24 Diapositivas)</h2>
+      </div>
+      <button class="dock-btn active" id="btnCloseOv">Cerrar (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox" title="Clic o Esc para cerrar">
+    <img id="lightboxImg" src="" alt="Vista ampliada" />
+    <div class="lightbox-bar"><span id="lightboxCap"></span><span>· Esc o clic para cerrar</span></div>
+  </div>
+
+  <script src="javascript/deck.js"></script>
+</body>
+</html>
