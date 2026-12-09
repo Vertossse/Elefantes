@@ -1,7 +1,6 @@
-@startuml
+@startuml CU-29
 
-header CU-29 
-title Flujo Principal 
+title CU-29: Cerrar o reabrir un periodo administrativo
 actor Administrador
 control GestorSistema 
 entity PeriodoAdministrativo

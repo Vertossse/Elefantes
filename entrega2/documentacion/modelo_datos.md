@@ -148,6 +148,28 @@ La notación gráfica no valida estas reglas, por eso se describen aquí:
 - `movimiento` y sus subtablas son de solo inserción: la aplicación solo hace `INSERT` y `SELECT` (AUD-01).
 - Reglas que se validan en el gestor, no en la base de datos: cada cliente activo tiene al menos un contacto de facturación activo (RB-16), cada contacto tiene al menos un canal consentido y una factura emitida no se modifica, se corrige con una rectificativa (RB-02, FAC-06).
 
+### Ciclo de vida del estado de la factura
+
+El estado es un solo campo (`CHECK` con sus seis valores) y no cambia libremente: cada paso lo produce una operación concreta de `Factura` o de `GestorFacturas`, y ninguna otra operación lo escribe.
+
+| Desde | Hasta | Operación que lo permite | Condición |
+|---|---|---|---|
+| — | BORRADOR | `GestorFacturas.crearBorrador` | la factura aún no tiene número ni periodo asignado |
+| BORRADOR | — (borrada) | `GestorFacturas.eliminarBorrador` | único borrado físico del sistema: solo un borrador que nunca se emitió |
+| BORRADOR | EMITIDA | `Factura.emitir(fechaEmision)` | la factura tiene al menos un concepto y recibe su número de serie |
+| EMITIDA | PAGADA | `Factura.marcarPagada()` | cobro detectado o conciliación validada (FAC-02, PAG-02) |
+| EMITIDA | RECTIFICADA | `Factura.marcarRectificada()` | solo desde `GestorFacturas.rectificarFactura`, que crea la rectificativa |
+| EMITIDA | INCOBRABLE | `Factura.marcarIncobrable()` | impago declarado; conserva número y deuda |
+| EMITIDA | ANULADA | `Factura.anular()` | anulación con motivo; conserva número y no libera la serie |
+| PAGADA | EMITIDA | pendiente de nombrar en el diagrama (C8b) | deshacer la conciliación de un cobro |
+
+Guardas que cierran la vía de modificar una factura emitida:
+
+- `GestorFacturas.anyadirConcepto` y `GestorFacturas.eliminarConcepto` solo se aceptan con la factura en BORRADOR; `Factura.esEditable()` es exactamente esa comprobación. Son la única vía por la que se podría alterar el importe de una factura ya emitida, y queda cerrada.
+- `rectificarFactura` es la única salida de EMITIDA que genera otra factura en lugar de cambiar solo el estado; la original no se toca y solo pasa a RECTIFICADA.
+- `factura_original_id` (atributo `idFacturaOriginal` en `Factura_Rectificada`) es el enlace explícito entre la rectificativa y la original.
+- ANULADA, RECTIFICADA e INCOBRABLE son finales para esa factura; el único estado que se puede deshacer es PAGADA, y solo por reversión de la conciliación.
+
 ## Trazabilidad
 
 | Requisitos | Tablas | Observación |

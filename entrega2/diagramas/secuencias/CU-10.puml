@@ -1,8 +1,8 @@
-@startuml SEC-10
+@startuml CU-10
 skinparam style strictuml
 skinparam maxMessageSize 180
 autonumber
-title SEC-10 - Solicitud de una excepción comercial
+title CU-10: Solicitud de una excepción comercial
 
 actor "Usuario\n(UO / AD / SA)"                  as Usuario
 control "GestorSuscripciones"                    as GS

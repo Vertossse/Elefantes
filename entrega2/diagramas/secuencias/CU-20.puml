@@ -1,8 +1,8 @@
-@startuml SEC-20
+@startuml CU-20
 skinparam style strictuml
 skinparam maxMessageSize 180
 autonumber
-title SEC-20 - Conciliación automática de cobros
+title CU-20: Conciliación automática de cobros
 
 participant "Reloj"                     as Reloj <<singleton>>
 control "GestorCobros"                  as GC

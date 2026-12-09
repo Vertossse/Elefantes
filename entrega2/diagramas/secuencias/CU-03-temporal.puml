@@ -1,5 +1,5 @@
-@startuml CU03b_Migracion_temporal
-title CU-03: Asignar clientes (migración temporal y devolución)
+@startuml CU-03-temporal
+title CU-03-temporal: Asignar clientes (migración temporal y devolución)
 autonumber
 actor "(Super)administrador\n(AD / SA)" as A
 boundary "FichaCliente" as FC

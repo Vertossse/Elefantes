@@ -1,8 +1,8 @@
-@startuml SEC-18
+@startuml CU-18
 skinparam style strictuml
 skinparam maxMessageSize 180
 autonumber
-title SEC-18 - Recordatorios y avisos de impago automáticos
+title CU-18: Recordatorios y avisos de impago automáticos
 
 participant "Reloj"                       as Reloj <<singleton>>
 control "GestorCobros"                    as GC

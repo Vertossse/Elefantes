@@ -1,4 +1,4 @@
-@startuml CU01_5_Cierre_de_sesion
+@startuml CU-01.5
 title CU-01.5: Cierre de sesión
 autonumber
 actor "Empleado (CE)" as U

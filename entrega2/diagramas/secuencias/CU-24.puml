@@ -1,4 +1,5 @@
-@startuml
+@startuml CU-24
+title CU-24: Consultar el dashboard financiero
 
 actor SuperAdministrador
 control GestorInformes 

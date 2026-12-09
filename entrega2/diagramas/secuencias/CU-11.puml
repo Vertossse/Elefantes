@@ -1,8 +1,8 @@
-@startuml SEC-11
+@startuml CU-11
 skinparam style strictuml
 skinparam maxMessageSize 180
 autonumber
-title SEC-11 - Aprobación o rechazo de solicitudes
+title CU-11: Aprobación o rechazo de solicitudes
 
 actor "Usuario\n(AD / SA)"                       as Usuario
 control "GestorAprobaciones"                     as GA

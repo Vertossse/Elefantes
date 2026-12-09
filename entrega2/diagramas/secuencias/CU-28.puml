@@ -1,4 +1,5 @@
-@startuml
+@startuml CU-28
+title CU-28: Supervisar el sistema
 
 actor SuperAdministrador 
 database Database

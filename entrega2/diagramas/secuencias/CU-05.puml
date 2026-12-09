@@ -1,4 +1,4 @@
-@startuml CU05_Gestionar_ficha_cliente
+@startuml CU-05
 title CU-05: Gestionar la ficha de un cliente
 autonumber
 actor "Empleado (AD / SA / UO asignado)" as U

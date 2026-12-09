@@ -1,8 +1,8 @@
-@startuml SEC-08
+@startuml CU-08
 skinparam style strictuml
 skinparam maxMessageSize 180
 autonumber
-title SEC-08 - Gestión de la suscripción de un cliente
+title CU-08: Gestión de la suscripción de un cliente
 
 actor "Usuario\n(AD / SA / UO)"     as Usuario
 control "GestorSuscripciones"       as GS

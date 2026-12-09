@@ -115,9 +115,9 @@ El esquema relacional agrupa sus 43 tablas en siete áreas funcionales:
 
 #### 6. Notificaciones, Movimientos y Auditoría
 - `notificacion`: Registro unificado de notificaciones por correo, WhatsApp o bandeja interna.
-- `envio_comunicacion`: Trazabilidad de intentos de envío externo y gestión de rebotes.
+- `envio_comunicacion`: Trazabilidad de intentos de envío externo y gestión de rebotes; es una de las tablas hijas de `movimiento`.
 - `movimiento`: Tabla base de auditoría append-only (solo lectura/inserción).
-- 14 tablas hijas de movimiento: `registro_auditoria`, `importacion_csv`, `alta_baja_cliente`, `alta_baja_usuario`, `asignacion_desasignacion_cliente`, `asignacion_desasignacion_contacto`, `generacion_factura`, `rectificacion_factura`, `generacion_informe`, `aplicacion_excepcion`, `registro_cobro`, `registro_tarea`, `cierre_periodo`.
+- 14 tablas hijas de movimiento: `registro_auditoria`, `importacion_csv`, `alta_baja_cliente`, `alta_baja_usuario`, `asignacion_desasignacion_cliente`, `asignacion_desasignacion_contacto`, `generacion_factura`, `rectificacion_factura`, `generacion_informe`, `aplicacion_excepcion`, `registro_cobro`, `registro_tarea`, `cierre_periodo`, `envio_comunicacion`.
 
 #### 7. Configuración y Sistema
 - `informe`: Registro de informes solicitados y generados por los usuarios.

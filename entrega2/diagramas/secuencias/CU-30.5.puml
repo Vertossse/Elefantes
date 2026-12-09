@@ -1,6 +1,5 @@
-@startuml
-header CU-30
-title Flujos Alternativos 
+@startuml CU-30.5
+title CU-30.5: Borrar o reactivar clientes y contactos
 actor SuperAdministrador
 actor Administrador
 control GestorClientes 

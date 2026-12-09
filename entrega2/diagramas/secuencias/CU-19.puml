@@ -1,8 +1,8 @@
-@startuml SEC-19
+@startuml CU-19
 skinparam style strictuml
 skinparam maxMessageSize 180
 autonumber
-title SEC-19 - Gestión de una disputa
+title CU-19: Gestión de una disputa
 
 actor "Usuario\n(AD / UO)"                  as Usuario
 boundary "FichaCliente"                     as Ficha

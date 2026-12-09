@@ -1,7 +1,6 @@
-@startuml 
+@startuml CU-31
 
-header CU-31
-title Flujo Principal 
+title CU-31: Atender consultas por API
 actor Empresa
 control GestorClientes 
 boundary RepositorioCliente

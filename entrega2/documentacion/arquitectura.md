@@ -20,14 +20,14 @@ Este documento reúne la documentación de artefactos de los cuatro bloques func
 | PC del usuario | Navegador e interfaz web. No almacena lógica ni datos de negocio. |
 | Servidor de aplicación | `turbine-app`, clases de dominio, gestores, repositorios, filtros, `Reloj`, configuración y secretos. |
 | Servidor de base de datos | PostgreSQL con el esquema `turbine`. |
-| Servidor de respaldo | Réplica o copia de seguridad de PostgreSQL. |
+| Servidor de respaldo | Copia de seguridad de PostgreSQL. No es alta disponibilidad: no hay conmutación automática ni un segundo nodo activo. |
 | Servicios externos | Correo por SMTP y WhatsApp por HTTPS/API. |
 
 | Entre | Protocolo | Propósito |
 |---|---|---|
 | PC del usuario ↔ servidor de aplicación | HTTPS | Operaciones de la interfaz web. |
 | Servidor de aplicación ↔ PostgreSQL | SQL sobre TCP | Persistencia mediante repositorios. |
-| PostgreSQL ↔ respaldo | Replicación o copia | Recuperación ante caída. |
+| PostgreSQL ↔ respaldo | Copia periódica | Restauración de datos ante pérdida o corrupción. No sustituye al servidor principal ni evita la caída del servicio. |
 | Servidor de aplicación ↔ correo | SMTP | Recuperación de contraseña y notificaciones. |
 | Servidor de aplicación ↔ WhatsApp | HTTPS/API | Avisos y comunicaciones autorizadas. |
 
@@ -77,7 +77,7 @@ Este documento reúne la documentación de artefactos de los cuatro bloques func
 | Repositorios de facturas y excepciones | Acceso a facturas, líneas, series y excepciones. |
 | Dependencias de otros bloques | Clientes, suscripciones, periodos, notificaciones, movimientos, tareas y preconfiguraciones. |
 
-**Decisiones.** La interfaz solo habla con gestores y los repositorios son la única vía hacia la base de datos. Las excepciones se mantienen separadas de la facturación porque afectan también a los datos del cliente. El `Reloj` activa la facturación recurrente (CU-14). No se adoptan microservicios porque exceden el alcance del proyecto.
+**Decisiones.** La interfaz solo habla con gestores y los repositorios son la única vía hacia la base de datos. Las excepciones se mantienen separadas de la facturación porque afectan también a los datos del cliente. El `Reloj` activa la facturación recurrente (CU-14). No se adoptan microservicios: el despliegue previsto son tres nodos y un equipo de cuatro personas, y un monolito modular en capas mantiene las reglas de dependencia de §6 sin añadir la operación distribuida que exige el reparto en servicios (descubrimiento, trazas, transacciones entre servicios).
 
 **Trazabilidad.** CU-10 y CU-11 reutilizan aprobaciones; CU-12 a CU-17 usan `GestorFacturas`, con dependencias de clientes, periodos, notificaciones y movimientos según cada flujo.
 
@@ -93,7 +93,7 @@ Este documento reúne la documentación de artefactos de los cuatro bloques func
 | Repositorios de tareas y movimientos | Persistencia de tareas, incidencias, movimientos y notificaciones. |
 | Bandejas, fichas e historiales | Presentación de trabajo y trazabilidad para el usuario. |
 
-**Decisiones.** La lógica y los datos permanecen en el servidor. PDF y CSV se generan al descargar, no se persisten como ficheros de dominio. La configuración y secretos están separados del código. El detalle de balanceadores, cachés y réplicas adicionales queda fuera del alcance.
+**Decisiones.** La lógica y los datos permanecen en el servidor. PDF y CSV se generan al descargar, no se persisten como ficheros de dominio. La configuración y secretos están separados del código. La escalabilidad se resuelve en la capa de aplicación, que no guarda estado de sesión y accede a PostgreSQL por un pool de conexiones; balanceadores, cachés y réplicas adicionales quedan fuera del alcance y no se declaran como disponibles.
 
 ## 6. Reglas de diseño transversales
 
@@ -104,3 +104,16 @@ Este documento reúne la documentación de artefactos de los cuatro bloques func
 5. `Reloj` y `AjustesSistema` tienen una única instancia lógica en el servidor.
 6. La auditoría de operaciones que modifican estado se registra mediante movimientos.
 7. Correo y WhatsApp son integraciones externas; no forman parte de los artefactos desplegados por TurbineH.
+
+## 7. Propiedades de calidad y cómo se comprueban
+
+Cada propiedad que se declara tiene una decisión de diseño detrás y un mecanismo que puede revisarse en los artefactos. Lo que no se puede comprobar en el modelo no se declara.
+
+| Propiedad | Decisión | Mecanismo | Cómo se comprueba |
+|---|---|---|---|
+| Seguridad | La lógica y las decisiones de permiso viven en el servidor; el navegador no decide nada. | `AutenticadorValidador` comprueba credenciales, datos y permisos; los gestores validan el rol antes de ejecutar; el acceso a datos pasa solo por repositorios; el canal es HTTPS. | Las reglas 1 y 3 de §6 se leen sobre el diagrama de clases: ninguna frontera conoce repositorios y ningún gestor depende de una vista. |
+| Control de acceso por rol | Un solo tipo `Usuario` con `rol` y permisos derivados, en lugar de tres jerarquías. | Comprobación en el gestor, no en la vista ni en el cliente. | Los casos de uso administrativos (CU-02, CU-27, CU-29, CU-31) declaran en su ficha el rol que puede ejecutarlos. |
+| Escalabilidad | Se escala en la capa de aplicación, que no guarda estado; los datos y la sesión viven fuera del proceso. | Acceso a PostgreSQL por pool de conexiones; procesos periódicos centralizados en `Reloj`, que es una única instancia lógica. | No hay atributos de sesión en las clases de dominio; §6 regla 5 fija la instancia única de `Reloj` y `AjustesSistema`. |
+| Modificabilidad | Cambiar la persistencia o un criterio de consulta no toca la lógica de negocio. | Repositorios por agregado y filtros como objetos; dependencias en un solo sentido. | Las reglas 2 a 4 de §6 se verifican sobre el diagrama de clases: ninguna entidad conoce vistas ni gestores. |
+| Disponibilidad | Copia de seguridad de datos, no alta disponibilidad. | Copia periódica del servidor de base de datos y restauración manual. | §1 declara que no hay conmutación automática ni nodo activo en espera. |
+| Auditabilidad | Toda operación que cambia estado deja un movimiento. | `Movimiento` y las 14 tablas hijas del ER son de solo inserción (AUD-01). | La aplicación solo ejecuta `INSERT` y `SELECT` sobre esas tablas, como fija `modelo_datos.md`. |

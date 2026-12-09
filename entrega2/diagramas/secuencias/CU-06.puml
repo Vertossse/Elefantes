@@ -1,4 +1,4 @@
-@startuml CU06_Importar_CSV
+@startuml CU-06
 title CU-06: Importar datos desde CSV
 autonumber
 actor "(Super)administrador\n(AD / SA)" as A

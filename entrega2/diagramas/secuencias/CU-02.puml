@@ -1,4 +1,4 @@
-@startuml CU02_Crear_empleados
+@startuml CU-02
 title CU-02: Crear o invitar empleados
 autonumber
 actor "(Super)administrador\n(AD / SA)" as A

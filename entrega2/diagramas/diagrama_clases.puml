@@ -165,7 +165,8 @@ package ClasesFacturas {
   +reactivarNotificaciones() : void 
   +marcarPagada() : void
   +marcarRectificada() : void 
-  +marcarInconbrable() : void 
+  +marcarIncobrable() : void 
+  +anular() : void 
   }
 
   enum EstadoFactura {
@@ -187,7 +188,7 @@ package ClasesFacturas {
   Factura_Recurrente "*" ..> "1" Suscripcion
   
   class Factura_Rectificada <<entity>> {
-  -ifdFacturaOriginal : int 
+  -idFacturaOriginal : int 
   -motivoRectificacion : String 
   -importeAjustado : double 
   }
@@ -262,7 +263,7 @@ package ClasesMovimiento {
   enum TipoMovimiento {
     ENVIOCOMUNICACION 
     REGISTROAUDITORIA 
-    ImportacionCSV
+    IMPORTACIONCSV
     CIERREPERIODOADMINISTRATIVO 
     ALTABAJACLIENTE
     ALTABAJAUSUARIO 

@@ -1,7 +1,6 @@
-@startuml 
+@startuml CU-30
 
-header CU-30
-title Flujo Principal 
+title CU-30: Anonimizar datos personales
 actor Administrador 
 control GestorClientes 
 boundary RepositorioCliente

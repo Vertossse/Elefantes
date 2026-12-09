@@ -2,19 +2,50 @@
 
 Este documento unifica la documentación de los diagramas de secuencia de TurbineH para los casos de uso CU-01 a CU-31. Se incluyen los flujos principales y los escenarios alternativos y de excepción relevantes.
 
-El CU-22 no dispone de un diagrama independiente porque su comportamiento es principalmente visual. Algunas funcionalidades compartidas, como CU-25 y CU-29, aparecen en más de un bloque con distinto nivel de detalle.
+El CU-22 dispone de un diagrama propio, centrado en la consulta de la pantalla de trabajo diario. Algunas funcionalidades compartidas, como CU-25 y CU-29, aparecen en más de un bloque con distinto nivel de detalle.
 
 ## Selección de escenarios
 
 Los escenarios se han seleccionado según su relevancia para representar la interacción entre actores, interfaces, gestores, entidades y repositorios. Los flujos alternativos y de excepción se integran mediante fragmentos `alt`, `opt`, `loop` y `ref` cuando corresponde.
 
-| Bloque | Casos de uso | Escenarios representados |
-|---|---|---|
-| Acceso y clientes | CU-01 a CU-07 | Inicio y cierre de sesión, empleados, asignaciones, clientes e importación |
-| Contratos y aprobaciones | CU-08 a CU-11 | Suscripciones, revisiones anuales, excepciones comerciales y aprobaciones |
-| Facturación | CU-12 a CU-17 | Borradores, emisión, recurrencias, consulta, rectificación y reintentos |
-| Seguimiento y cobros | CU-18 a CU-21 | Avisos de impago, disputas y conciliación |
-| Operaciones transversales | CU-23 a CU-31 | Incidencias, dashboard, informes, búsquedas, configuración, supervisión, periodos, protección de datos y API |
+| CU | Escenario | Archivo | Tipo | Bloque |
+|---|---|---|---|---|
+| CU-01 | Inicio de sesión | `CU-01.puml` | principal | B1 |
+| CU-01.5 | Cierre de sesión | `CU-01.5.puml` | variante | B1 |
+| CU-02 | Crear o invitar empleados | `CU-02.puml` | principal | B1 |
+| CU-02.5 | Desactivar empleados | `CU-02.5.puml` | variante | B1 |
+| CU-03 | Asignar clientes: asignación estándar y migración masiva | `CU-03.puml` | principal | B1 |
+| CU-03-temporal | Asignar clientes: migración temporal y devolución | `CU-03-temporal.puml` | variante | B1 |
+| CU-03.5 | Quitar asignaciones de clientes | `CU-03.5.puml` | variante | B1 |
+| CU-04 | Registrar un cliente | `CU-04.puml` | principal | B1 |
+| CU-05 | Gestionar la ficha de un cliente | `CU-05.puml` | principal | B1 |
+| CU-06 | Importar datos desde CSV | `CU-06.puml` | principal | B1 |
+| CU-07 | Dar de baja a un cliente | `CU-07.puml` | principal | B1 |
+| CU-08 | Gestionar la suscripción de un cliente | `CU-08.puml` | principal | B2 |
+| CU-09 | Revisión anual del rango de un cliente | `CU-09.puml` | principal | B2 |
+| CU-10 | Solicitar una excepción comercial | `CU-10.puml` | principal | B2 |
+| CU-11 | Aprobar o rechazar solicitudes | `CU-11.puml` | principal | B2 |
+| CU-12 y CU-13 | Crear y emitir una factura puntual | `CU-12_CU-13.puml` | principal | B3 |
+| CU-14 | Generar facturas recurrentes | `CU-14.puml` | principal | B3 |
+| CU-15 y CU-16 | Consultar, descargar y rectificar una factura | `CU-15_CU-16.puml` | principal | B3 |
+| CU-17 | Resolver un envío fallido | `CU-17.puml` | principal | B3 |
+| CU-18 | Recordatorios y avisos de impago automáticos | `CU-18.puml` | principal | B4 |
+| CU-19 | Gestionar una disputa | `CU-19.puml` | principal | B4 |
+| CU-20 | Conciliación automática de cobros | `CU-20.puml` | principal | B4 |
+| CU-21 | Conciliación manual de un cobro | `CU-21.puml` | principal | B4 |
+| CU-22 | Consultar la pantalla de trabajo diario | `CU-22.puml` | principal | T |
+| CU-23 | Gestionar incidencias de facturación | `CU-23.puml` | principal | T |
+| CU-24 | Consultar el dashboard financiero | `CU-24.puml` | principal | T |
+| CU-25 | Generar, consultar y exportar informes | `CU-25.puml` | principal | T |
+| CU-26 | Buscar en el sistema | `CU-26.puml` | principal | T |
+| CU-27 | Configurar el sistema | `CU-27.puml` | principal | T |
+| CU-28 | Supervisar el sistema | `CU-28.puml` | principal | T |
+| CU-29 | Cerrar o reabrir un periodo administrativo | `CU-29.puml` | principal | T |
+| CU-30 | Anonimizar datos personales | `CU-30.puml` | principal | T |
+| CU-30.5 | Borrar o reactivar clientes y contactos | `CU-30.5.puml` | variante | T |
+| CU-31 | Atender consultas por API | `CU-31.puml` | principal | T |
+
+Son 34 diagramas en 34 archivos. La columna Tipo separa el flujo principal de la variante que lo completa: CU-03 tiene un flujo principal y una variante temporal, mientras que CU-12 y CU-13 comparten archivo, igual que CU-15 y CU-16. Bloques: B1 acceso y clientes (CU-01 a CU-07), B2 contratos y aprobaciones (CU-08 a CU-11), B3 facturación (CU-12 a CU-17), B4 seguimiento y cobros (CU-18 a CU-21), T operaciones transversales y pantalla de trabajo (CU-22 a CU-31).
 
 Los procesos automáticos se inician desde `Reloj`. Las operaciones que modifican el estado del sistema registran el movimiento o la auditoría correspondiente mediante `GestorMovimientos`.
 
@@ -262,14 +293,14 @@ Actores: AD y UO autorizado.
 1. `GestorCobros` lista los movimientos pendientes y sus facturas candidatas.
 2. El usuario selecciona una factura.
 3. `AutenticadorValidador` comprueba el permiso y la cartera.
-4. `Factura.puedeConciliarse()` verifica que siga disponible.
-5. Se crea una conciliación manual y la factura se marca como pagada.
+4. `GestorCobros` comprueba que la factura sea conciliable: estado EMITIDA, ni ANULADA ni PAGADA, y el importe recibido frente al total queda registrado como `discrepanciaImporte` (`tieneDiscrepancia`). Si no lo es, devuelve error de estado.
+5. Se crea la conciliación con `TipoConciliacion.Manual` y la factura pasa a PAGADA.
 6. Una reversión restaura el estado anterior y deja constancia del motivo.
 7. La operación se audita.
 
-## CU-22 - Caso sin diagrama independiente
+## Descripción de CU-22 - Consultar la pantalla de trabajo diario
 
-El CU-22 se ha omitido como diagrama autónomo por su carácter principalmente visual. Sus efectos se representan mediante referencias desde los casos de uso que generan o atienden tareas y avisos.
+El CU-22 dispone de diagrama propio (`CU-22.puml`): construye la bandeja de entrada según el rol, reúne los elementos pendientes en siete grupos y permite abrir el detalle de cada uno. Los casos de uso que generan o atienden esos elementos remiten a este escenario.
 
 ## Descripción de CU-23 - Gestionar incidencias de facturación
 
@@ -394,21 +425,22 @@ Actores: Empresa. Requisitos: API-01, CLI-01, FAC-01 y USU-02.
 | `CU-09.puml` | CU-09 | Ventanas de revisión y aprobación, gestores de revisiones, tarifas y suscripciones, `RevisionAnual`, `TarifaRango` |
 | `CU-10.puml` | CU-10 | `VentanaSuscripcion`, `GestorSuscripciones`, `GestorAprobaciones`, `ExcepcionComercial`, repositorios y auditoría |
 | `CU-11.puml` | CU-11 | `BandejaAprobaciones`, `VentanaAprobacion`, `GestorAprobaciones`, solicitudes, revisiones, usuarios y auditoría |
-| `01-borrador-y-emision.puml` | CU-12 y CU-13 | Usuario, `GestorFacturas`, `AutenticadorValidador`, `FacturaPuntual`, `RepositorioFacturas`, `GestorMovimientos` |
-| `02-facturacion-recurrente.puml` | CU-14 | `Reloj`, `GestorFacturas`, `Suscripcion`, `RepositorioFacturas`, `FacturaRecurrente` |
-| `03-consulta-y-rectificacion.puml` | CU-15 y CU-16 | Usuario, `GestorFacturas`, `RepositorioFacturas`, `Factura`, `FacturaRectificativa`, `GestorMovimientos` |
-| `04-entrega-y-reintento.puml` | CU-17 | Usuario, `EnvioComunicacion`, `IncidenciaFacturacion`, `GestorMovimientos` |
+| `CU-12_CU-13.puml` | CU-12 y CU-13 | Usuario, `GestorFacturas`, `AutenticadorValidador`, `FacturaPuntual`, `RepositorioFacturas`, `GestorMovimientos` |
+| `CU-14.puml` | CU-14 | `Reloj`, `GestorFacturas`, `Suscripcion`, `RepositorioFacturas`, `FacturaRecurrente` |
+| `CU-15_CU-16.puml` | CU-15 y CU-16 | Usuario, `GestorFacturas`, `RepositorioFacturas`, `Factura`, `FacturaRectificativa`, `GestorMovimientos` |
+| `CU-17.puml` | CU-17 | Usuario, `EnvioComunicacion`, `IncidenciaFacturacion`, `GestorMovimientos` |
 | `CU-18.puml` | CU-18 | `Reloj`, gestores de cobros, sistema y notificaciones, repositorios, `Cliente`, `Contacto`, `Notificacion`, `EnvioComunicacion` |
 | `CU-19.puml` | CU-19 | `FichaCliente`, `VentanaDisputa`, gestores de cobros, facturas, clientes y aprobaciones, `DisputaDeuda`, repositorios |
 | `CU-20.puml` | CU-20 | `Reloj`, gestores de cobros, sistema y notificaciones, `Conciliacion`, `Factura`, repositorios |
 | `CU-21.puml` | CU-21 | `VentanaConciliacion`, `GestorCobros`, `AutenticadorValidador`, `Conciliacion`, `Factura`, repositorios y auditoría |
+| `CU-22.puml` | CU-22 | `GestorElementosVisuales`, `BandejaEntrada` (BandejaAdmin / BandejaUsuario), `GestorTrabajo`, repositorios de tareas, notificaciones, facturas y cobros, `GestorFacturas`, `GestorCobros`, `GestorAprobaciones`, `GestorSuscripciones` |
 | `CU-23.puml` | CU-23 | Usuario, gestores y repositorios de tareas, facturas y movimientos, `AutenticadorValidador` |
 | `CU-24.puml` | CU-24 | Superadministrador, `GestorInformes`, `GestorCobros` |
-| `CU-25.puml` / `05-generacion-y-exportacion-de-informes.puml` | CU-25 | Usuario, `GestorInformes`, `AutenticadorValidador`, repositorios, `ExportadorArchivos`, `Reloj`, aprobaciones y auditoría |
+| `CU-25.puml` | CU-25 | Usuario, `GestorInformes`, `AutenticadorValidador`, repositorios, `ExportadorArchivos`, `Reloj`, aprobaciones y auditoría |
 | `CU-26.puml` | CU-26 | Usuario, gestores y repositorios de clientes, facturas e informes |
 | `CU-27.puml` | CU-27 | Superadministrador, `GestorSistema`, `GestorAprobaciones`, `GestorNotificaciones`, tareas, `Reloj`, movimientos |
 | `CU-28.puml` | CU-28 | Superadministrador, gestores y repositorios de tareas, notificaciones y movimientos, `GestorAprobaciones` |
-| `CU-29.puml` / `06-cierre-y-reapertura-de-periodo.puml` | CU-29 | Administrador, `GestorSistema`, `PeriodoAdministrativo`, `AjustesSistema`, `GestorInformes`, `GestorMovimientos` |
+| `CU-29.puml` | CU-29 | Administrador, `GestorSistema`, `PeriodoAdministrativo`, `AjustesSistema`, `GestorInformes`, `GestorMovimientos` |
 | `CU-30.puml` | CU-30 | Administrador, `GestorClientes`, `RepositorioClientes`, `GestorMovimientos` |
 | `CU-30.5.puml` | CU-30.5 | Administrador, Empresa, `GestorAprobaciones`, `GestorNotificaciones`, `GestorClientes`, `RepositorioClientes`, `Reloj`, `GestorSistema` |
 | `CU-31.puml` | CU-31 | Empresa, `GestorSistema`, `AutenticadorValidador`, gestores y repositorios de empleados, clientes, facturas y notificaciones |
@@ -442,6 +474,6 @@ Existen las siguientes diferencias o decisiones de unificación:
 - `GestorNotificaciones` se utiliza para las comunicaciones de CU-18 y CU-20, mientras que `GestorTrabajo` o `GestorTareas` se reserva para tareas e incidencias.
 - CU-25 y CU-29 conservan los diagramas de ambas documentaciones porque representan alcances complementarios: uno general y otro centrado en escenarios concretos.
 - CU-30 se divide en CU-30 y CU-30.5 para separar la anonimización del borrado definitivo y la reactivación.
-- CU-22 queda representado mediante referencias desde los casos que producen o consumen sus elementos visuales.
+- CU-22 cuenta con diagrama propio y se referencia desde los casos que producen o consumen los elementos de la pantalla de trabajo.
 - En la importación histórica, `GestorClientes` coordina el guardado en `RepositorioFacturas`, aunque la gestión ordinaria de facturas corresponda a `GestorFacturas`.
 - La Empresa se modela como actor externo para las operaciones realizadas mediante API y para las aprobaciones corporativas.

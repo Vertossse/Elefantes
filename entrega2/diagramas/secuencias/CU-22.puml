@@ -1,4 +1,4 @@
-@startuml
+@startuml CU-22
 title CU-22: Consultar la pantalla de trabajo diario
 
 actor "Usuario\n(Administrador / UsuarioOperativo)" as Usuario
