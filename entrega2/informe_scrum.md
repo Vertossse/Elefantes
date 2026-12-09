@@ -23,7 +23,7 @@
 
 Para esta entrega seguimos con el mismo enfoque que en la entrega anterior en lo que a roles se refieren, Tania sigue encargándose de las tareas de Scrum Master.
 
-Para los diagramas vamos dividiéndolos en bloques funcionales, con cuatro bloques principales: usuarios y clientes, suscripciones y cobros, facturas e informes, ajustes del sistema. Esta división nos servirá sobre todo para el diagrama de clases y los diagramas de secuencia (relacionados a los casos de uso, por eso usamos la división que tuvimos en la entrega anterior a la hora de hacer los diagramas de casos de uso).
+Para los diagramas vamos dividiéndolos en bloques funcionales, con cuatro bloques principales (los mismos del diagrama de arquitectura): acceso y clientes, contratos y cobros, facturación y aprobaciones, seguimiento y sistema. Esta división nos servirá sobre todo para el diagrama de clases y los diagramas de secuencia (relacionados a los casos de uso, por eso usamos la división que tuvimos en la entrega anterior a la hora de hacer los diagramas de casos de uso).
 
 Una persona se hará cargo completamente del diagrama ER mientras los siete miembros restantes participarán en los diagramas de secuencia y en crear un boceto del diagrama de arquitectura, diagrama en el que trabajaremos todos en conjunto como última instancia.
 
@@ -89,8 +89,8 @@ Una persona se hará cargo completamente del diagrama ER mientras los siete miem
 
 | Herramienta del tablero (Jira / Trello / GitHub Projects) | GitHub (aunque usamos drive entre entregas) |
 | :---- | :---- |
-| **Enlace auditable al tablero** | https\://github.com/vertosofficial/Elefantes.git |
-| **Fecha y hora de las capturas** | 11/11/2026, 16:40 |
+| **Enlace auditable al tablero** | https\://github.com/Vertossse/Elefantes.git |
+| **Fecha y hora de las capturas** | 11/11/2026, 16:40 (un día después del cierre del Sprint 1, el 10/11/2026). Las capturas son de las carpetas compartidas de Drive; las fechas que muestran son parciales (sin año) y las cuentas visibles son, entre otras, Rubén, Lucas F., Julio y Fernando. |
 
 | *![][image3]![][image4]![][image5]* |
 | :---: |
@@ -102,8 +102,8 @@ Una persona se hará cargo completamente del diagrama ER mientras los siete miem
 | **Fecha de finalización** | 27/11/2026 |
 | **Objetivo del Sprint** | Diagramas de secuencia y diagrama de artefactos. |
 | **Tareas planificadas** | Terminar las tareas anteriores por hacer. Realizar los diagramas de secuencia y documentarlos. Realizar el diagrama de artefactos y documentarlo. |
-| **Tareas completadas** | Todas las tareas finalizadas para la entrega. |
-| **Reuniones realizadas** | 18/11/2026 y 25/11/2026 |
+| **Tareas completadas** | Diagramas de secuencia, arquitectura e informe Scrum (11 de las 13 subtareas del tablero). Queda pendiente la evaluación interna entre miembros. |
+| **Reuniones realizadas** | 18/11/2026 y 24/11/2026 |
 | **Problemas encontrados** | Incluir los elementos visuales en las clases. Enfoque para el diagrama de arquitectura. |
 | **Soluciones aplicadas** | Hemos decidido finalmente no tenerlas en cuenta explícitamente a la hora de hacer código puml, al igual que los patrones de diseño. Enfoque basado en elementos más que en casos de uso. |
 
@@ -151,8 +151,8 @@ Una persona se hará cargo completamente del diagrama ER mientras los siete miem
 
 | Herramienta del tablero (Jira / Trello / GitHub Projects) | GitHub |
 | :---- | :---- |
-| **Enlace auditable al tablero** | https\://github.com/vertosofficial/Elefantes.git |
-| **Fecha y hora de las capturas** | 27/11/2026, |
+| **Enlace auditable al tablero** | https\://github.com/Vertossse/Elefantes.git |
+| **Fecha y hora de las capturas** | 27/11/2026 (la hora no consta en la captura; el tablero corresponde a la Sprint Retrospective y la captura de GitHub muestra tiempos relativos) |
 
 | *![][image8]  ![][image9]  ![][image10]* |
 | ----- |
@@ -167,17 +167,13 @@ Tipo: «Validado por Turbine» (respaldado por las entrevistas, indicando RI/RA 
 | :---- | :---- | :---- | :---- |
 | Diferentes tipos de cobros en una misma factura o una factura por cobro | Hipótesis | Propuesta del equipo | Resuelta |
 | Series de facturación, gestión de festivos y filtros como ajustes del sistema | Hipótesis | Propuesta del equipo | Resuelta |
-|  |  |  |  |
-|  |  |  |  |
 
 ## **Registro de dudas y preguntas abiertas**
 
 | Nº | Duda o pregunta | Origen | Responsable de consultarla | Estado / resolución |
 | :---- | :---- | :---- | :---- | :---- |
-| 1 | Flujos alternativos en diagrama de secuencias | Grupo | Rubén | Resuelta |
-| 2 | Incorporar patrones de diseño a los diagramas | Grupo | Rubén | Resuelta |
-| 3 |  |  |  |  |
-| 4 |  |  |  |  |
+| 1 | Flujos alternativos en diagrama de secuencias | Grupo | Rubén | Resuelta: se representan con fragmentos `alt`, `opt`, `loop` y `ref` |
+| 2 | Incorporar patrones de diseño a los diagramas | Grupo | Rubén | Resuelta: Singleton, Strategy/Filter y State en el diagrama de clases |
 
 # **5\. Control de calidad en la retrospectiva**
 
@@ -190,9 +186,10 @@ Tipo: «Validado por Turbine» (respaldado por las entrevistas, indicando RI/RA 
 
 | Verificación cruzada | Resultado (Conforme / No conforme) | Incidencias detectadas | Fecha de revisión |
 | :---- | :---- | :---- | :---- |
-| Diagrama de clases \-\> Diagrama ER | Conforme | Ninguna | 11/11/2026 |
-| Diagrama de clases \-\> diagrama de secuencias | Conforme | Ninguna | 18/11/2026 |
-| CU \-\> secuencias/clases | Conforme | Ninguna | 08/11/2026 |
+| Diagrama de clases \-\> Diagrama ER | Conforme tras la revisión final | Detectadas el 09/12/2026 y corregidas: 13 tablas hijas de movimiento (el documento decía 13 y 14), nombre `Factura_Rectificativa`, índice único parcial de conciliación, `envio_comunicacion` fuera de la jerarquía | 11/11/2026 y 09/12/2026 |
+| Diagrama de clases \-\> diagrama de secuencias | Conforme tras la revisión final | Corregidas en CU-12/13, 15/16, 17, 20 y 21: creación de objetos, transacciones, precondiciones, pasarela de pago, `reabrir()`, auditoría y títulos unificados | 09/12/2026 |
+| CU \-\> secuencias/clases | Conforme (clases); secuencias tras la revisión final | Ver fila anterior | 08/11/2026 y 09/12/2026 |
+| Arquitectura \-\> clases/ER | Conforme tras la revisión final | Corregidas: 43 tablas (decía 30), 12 gestores, pasarela de pago y API (CU-31) añadidas, respaldo descrito como copia de seguridad | 09/12/2026 |
 
 # **6\. Problemas y riesgos**
 
