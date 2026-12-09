@@ -1,0 +1,82 @@
+@startuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+
+interface "Repositorio<T>" as Repositorio {
+  +agregar(entidad : T) : void
+  +buscarPuntual(idEntidad : int) : T
+  +buscarPorFiltrado(listaFiltros : List<Filtro<T>>) : List<T>
+}
+
+interface "RepositorioSobreescritura<T>" as RepositorioSobreescritura {
+  +actualizar(idEntidad : int, entidad : T) : void
+  +eliminarPuntual(idEntidad : int) : void
+  +eliminarFiltrado(filtros : List<Filtro>) : void
+}
+
+Repositorio <|-- RepositorioSobreescritura
+
+class RepositorioMovimiento <<boundary>> {
+  +agregar(movimiento : Movimiento) : void
+  +buscarPuntual(idMovimiento : int) : Movimiento
+  +buscarPorFiltrado(listaMovimiento : List<FiltroMovimientos>) : List<Movimiento>
+}
+
+class RepositorioNotificacion <<boundary>> {
+  +agregar(notificacion : Notificacion) : void
+  +buscarPuntual(idNotificacion : int) : Notificacion
+  +buscarFiltrado(listaNotificacion : List<FiltroNotificacion>) : List<Notificacion>
+}
+
+class RepositorioInforme <<boundary>> {
+  +agregar(informe : Informe) : void
+  +buscarPuntual(idInforme : int) : Informe
+  +buscarPorFiltrado(listaFiltros : List<FiltroInformes>) : List<Informe>
+}
+
+class RepositorioTareas <<boundary>> {
+  +agregar(tarea : Tarea) : void
+  +buscarPuntual(idTarea : int) : Tarea
+  +buscarFiltrado(listaFiltros : List<FiltroTareas>) : List<Tarea>
+  +actualizar(idTarea : int, tarea : Tarea) : void
+  +eliminarPuntual(idTarea : int) : void
+  +eliminarFiltrado(filtros : List<Filtro>) : void
+}
+
+class RepositorioFacturas <<boundary>> {
+  +agregar(factura : Factura) : void
+  +buscarPuntual(idFactura : int) : Factura
+  +buscarPorFiltrado(listaFiltros : List<FiltroFacturas>) : List<Factura>
+  +actualizar(idFactura : int, factura : Factura) : void
+  +eliminarPuntual(idFactura : int) : void
+  +eliminarFiltrado(filtros : List<Filtro>) : void
+}
+
+class RepositorioCliente <<boundary>>
+class RepositorioEmpleado <<boundary>>
+
+RepositorioMovimiento ..|> Repositorio
+RepositorioNotificacion ..|> Repositorio
+RepositorioInforme ..|> Repositorio
+
+RepositorioTareas ..|> RepositorioSobreescritura
+RepositorioFacturas ..|> RepositorioSobreescritura
+RepositorioCliente ..|> RepositorioSobreescritura
+RepositorioEmpleado ..|> RepositorioSobreescritura
+
+class GestorMovimientos <<control>>
+class GestorTareas <<control>>
+class GestorFacturas <<control>>
+
+GestorMovimientos ..> RepositorioMovimiento
+GestorTareas ..> RepositorioTareas
+GestorFacturas ..> RepositorioFacturas
+
+note right of Repositorio
+  Contrato append-only:
+  garantiza auditoría no editable
+  (AUD-01) en movimientos,
+  notificaciones e informes.
+end note
+@enduml

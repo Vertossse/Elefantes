@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+
+class Reloj <<singleton>> {
+  -{static} instancia : Reloj
+  -Reloj()
+  +{static} obtenerInstancia() : Reloj
+  +iniciar() : void
+  +tic() : void
+  +resolverTareas() : void
+  +resolverExportaciones() : void
+  +enviarRecurrentes() : void
+  +revisarClientesYContactosLimite() : void
+  +revisarEmpleadosLimite() : void
+}
+
+class AjustesSistema
+class GestorTareas <<control>>
+class GestorCobros <<control>>
+class GestorFacturas <<control>>
+class GestorClientes <<control>>
+
+Reloj ..> AjustesSistema
+Reloj ..> GestorTareas
+Reloj ..> GestorCobros
+Reloj ..> GestorFacturas
+Reloj ..> GestorClientes
+
+note right of Reloj
+  Constructor privado:
+  nadie hace new Reloj().
+  Todos usan la misma instancia.
+end note
+@enduml

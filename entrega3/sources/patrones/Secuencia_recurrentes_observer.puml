@@ -1,0 +1,36 @@
+@startuml
+title Facturación recurrente con patrones (Singleton, Observer, Factory Method, Builder)
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+
+participant "Reloj\n<<Singleton>>" as R
+participant "GestorFacturas\n<<Observer>>" as GF
+participant "CreadorFacturaRecurrente\n<<Factory Method>>" as CR
+participant "DirectorFactura\n<<Builder>>" as DF
+participant "ConstructorFacturaConcreto\n<<Builder>>" as CB
+participant "ProxyRepositorioFacturas\n<<Proxy>>" as PX
+participant "GestorMovimientos\n<<Factory Method>>" as GM
+
+== Arranque ==
+note over R : Reloj.obtenerInstancia().iniciar()
+GF -> R : suscribir(this)
+
+== Cada tic ==
+R -> R : tic()
+R -> GF : alTic(fecha)
+GF -> GF : generarRecurrentes(cliente)
+loop por cada suscripción activa del cliente
+  GF -> CR : crear(datos)
+  CR -> DF : construirFacturaRecurrente(suscripcion, fecha)
+  DF -> CB : establecerCliente(cliente)
+  DF -> CB : agregarConcepto(concepto)
+  DF -> CB : calcularTotales()
+  CB --> DF : obtenerFactura()
+  DF --> CR : Factura_Recurrente
+  CR --> GF : Factura_Recurrente
+  GF -> PX : agregar(factura)
+  GF -> GM : registrarMovimiento(GENERACIONFACTURA, null)
+  GM -> GM : crearMovimiento(tipo, usuario)
+end
+@enduml

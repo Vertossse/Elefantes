@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+
+interface ObservadorReloj <<interface>> {
+  +alTic(fecha : Date) : void
+}
+
+class Reloj <<singleton>> {
+  -observadores : List<ObservadorReloj>
+  +suscribir(o : ObservadorReloj) : void
+  +tic() : void
+  +resolverTareas() : void
+  +resolverExportaciones() : void
+  +enviarRecurrentes() : void
+  +revisarClientesYContactosLimite() : void
+  +revisarEmpleadosLimite() : void
+}
+
+class GestorTareas <<control>> {
+  +alTic(fecha : Date) : void
+  +resolverTarea(tarea : Tarea) : void
+}
+
+class GestorFacturas <<control>> {
+  +alTic(fecha : Date) : void
+  +generarRecurrentes(cliente : Cliente) : void
+}
+
+class GestorCobros <<control>> {
+  +alTic(fecha : Date) : void
+  +conciliarAutomaticamente() : void
+}
+
+class GestorClientes <<control>> {
+  +alTic(fecha : Date) : void
+  +borrarClientesYContactoLimite() : void
+}
+
+Reloj o--> "0..*" ObservadorReloj
+ObservadorReloj <|.. GestorTareas
+ObservadorReloj <|.. GestorFacturas
+ObservadorReloj <|.. GestorCobros
+ObservadorReloj <|.. GestorClientes
+@enduml

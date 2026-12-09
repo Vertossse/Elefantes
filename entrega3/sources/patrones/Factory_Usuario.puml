@@ -1,0 +1,107 @@
+@startuml PD-01_FactoryMethod_Usuarios
+title PD-01: Factory Method para la creación de usuarios
+
+class GestorAcceso <<control>> {
+  +crearUsuario(String correo, String password, Rol rol) : void
+}
+note right of GestorAcceso
+  Cliente del patrón: según el Rol elige el creador
+  y le pide la cuenta. El resto de operaciones del gestor
+  no cambian respecto a la Entrega 2.
+end note
+
+abstract class CreadorUsuario {
+  +crearCuenta(String correo, String password) : Usuario
+  #instanciarUsuario(String correo) : Usuario {abstract}
+}
+note left of CreadorUsuario
+  crearCuenta fija lo común a todo rol (estado ACTIVADO,
+  fecha de alta, hash de la contraseña) y llama al
+  método fábrica instanciarUsuario.
+end note
+
+class CreadorUsuarioOperativo {
+  #instanciarUsuario(String correo) : Usuario
+}
+class CreadorAdministrador {
+  #instanciarUsuario(String correo) : Usuario
+}
+class CreadorSuperAdministrador {
+  #instanciarUsuario(String correo) : Usuario
+}
+note bottom of CreadorSuperAdministrador
+  El CU-02 no ofrece este rol (solo AD y UO): se usa
+  en el alta inicial del sistema y en el cambio de rol.
+end note
+
+enum Rol {
+  USUARIO_OPERATIVO
+  ADMINISTRADOR
+  SUPERADMINISTRADOR
+}
+
+abstract class Usuario <<entity>> {
+  -idUsuario : int
+  -emailCorporativo : String
+  -passwordHash : String
+  -estado : EstadoCuenta
+  -fechaAlta : Date
+  -ultimoAcceso : Date
+  -tieneRestriccionesClientes : boolean
+
+  +autenticarPassword(String password) : boolean
+  +cambiarPassword(String password) : void
+  +desactivar() : void
+  +reactivar() : void
+  +puedeAccederACliente(Cliente cliente) : boolean
+}
+
+enum EstadoCuenta {
+  ACTIVADO
+  DESACTIVADO
+}
+
+class Usuario_Operativo <<entity>> {
+  -asignaciones : List<Cliente>
+
+  +puedeDarAltaClientes() : boolean
+  +asignadoA(Cliente) : boolean
+}
+note bottom of Usuario_Operativo
+  Solo accede a sus clientes asignados
+end note
+
+class Administrador <<entity>> {
+  -umbralAprobacion : double
+}
+note bottom of Administrador
+  Acceso global; aprueba hasta su umbral
+end note
+
+class SuperAdministrador {
+}
+note bottom of SuperAdministrador
+  Gestiona ajustes del sistema, series, tarifas y aprobaciones
+  por encima del umbral. Sin atributos ni operaciones propias
+  por ahora: se mantiene como clase para que el rol exista en
+  la jerarquía y tenga su creador, y para poder ampliarlo sin
+  tocar el resto.
+end note
+
+CreadorUsuario <|-- CreadorUsuarioOperativo
+CreadorUsuario <|-- CreadorAdministrador
+CreadorUsuario <|-- CreadorSuperAdministrador
+
+Usuario <|-- Usuario_Operativo
+Usuario <|-- Administrador
+Usuario <|-- SuperAdministrador
+
+GestorAcceso ..> CreadorUsuario : usa
+GestorAcceso ..> Rol
+GestorAcceso ..> Usuario
+CreadorUsuario ..> Usuario : crea
+CreadorUsuarioOperativo ..> Usuario_Operativo : instancia
+CreadorAdministrador ..> Administrador : instancia
+CreadorSuperAdministrador ..> SuperAdministrador : instancia
+Usuario "*" --> "1" EstadoCuenta
+@enduml

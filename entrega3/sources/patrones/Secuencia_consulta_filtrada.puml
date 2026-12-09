@@ -1,0 +1,34 @@
+@startuml
+title Consulta filtrada de movimientos con patrones (Static Guard, Specification, Repository)
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Usuario" as U
+participant "GestorMovimientos" as GM
+participant "AutenticadorValidador\n<<Static Guard>>" as AV
+participant "FiltroMovimientos\n<<Specification>>" as FM
+participant "RepositorioMovimiento\n<<Repository>>" as RM
+
+== Construcción del criterio ==
+U -> FM : <<create>>(responsable, cliente, factura, fecha, tipo)
+U -> GM : recuperarMovimientos(listaFiltros)
+
+== Comprobación de permisos ==
+GM -> AV : comprobarPermisos(usuario, cliente)
+alt sin permiso sobre el cliente
+  AV --> GM : false
+  GM --> U : acceso denegado
+else con permiso
+  AV --> GM : true
+
+  == Búsqueda delegada al repositorio ==
+  GM -> RM : buscarPorFiltrado(listaFiltros)
+  loop por cada movimiento candidato
+    RM -> FM : aplicarFiltro(movimiento)
+    FM --> RM : boolean
+  end
+  RM --> GM : List<Movimiento>
+  GM --> U : List<Movimiento>
+end
+@enduml

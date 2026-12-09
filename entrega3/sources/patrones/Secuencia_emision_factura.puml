@@ -1,0 +1,61 @@
+@startuml
+title Emisión de una factura con patrones (Facade, Builder, Factory Method, Proxy, Bridge)
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Usuario" as U
+participant "GestorFacturas\n<<Facade>>" as GF
+participant "CreadorFacturaPuntual\n<<Factory Method>>" as CF
+participant "DirectorFactura\n<<Builder>>" as DF
+participant "ConstructorFacturaConcreto\n<<Builder>>" as CB
+participant "ProxyRepositorioFacturas\n<<Proxy>>" as PX
+participant "AutenticadorValidador" as AV
+participant "RepositorioFacturas" as RF
+participant "GestorAprobaciones" as GA
+participant "EnvioOriginal\n<<Bridge>>" as EN
+participant "CanalCorreo\n<<Bridge>>" as CC
+participant "GestorNotificaciones\n<<Factory Method>>" as GN
+participant "GestorMovimientos\n<<Factory Method>>" as GM
+
+== Borrador ==
+U -> GF : crearBorrador(cliente)
+GF -> CF : crear(datos)
+CF -> DF : construirBorradorPuntual(datos)
+DF -> CB : establecerCliente(cliente)
+DF -> CB : calcularTotales()
+CB --> DF : obtenerFactura()
+DF --> CF : Factura_Puntual
+CF --> GF : Factura_Puntual
+GF -> PX : agregar(factura)
+PX -> AV : comprobarPermiso(usuario, cliente)
+AV --> PX : true
+PX -> RF : agregar(factura)
+
+U -> GF : anyadirConcepto(factura, concepto, facturacion)
+GF -> PX : actualizar(idFactura, factura)
+PX -> RF : actualizar(idFactura, factura)
+
+== Emisión ==
+U -> GF : emitir(factura)
+GF -> GF : validarEmision(factura)
+alt requiere aprobación
+  GF -> GA : solicitar(cliente, facturacion, texto)
+  GA --> GF : SolicitudAprobacion
+  note right: queda pendiente hasta que\nGestorAprobaciones la resuelve
+else no requiere aprobación
+  GF -> PX : actualizar(idFactura, factura)
+  PX -> AV : comprobarPermiso(usuario, cliente)
+  AV --> PX : true
+  PX -> RF : actualizar(idFactura, factura)
+  GF -> GF : generarPDF(factura)
+  GF -> EN : enviar(factura, contacto)
+  EN -> CC : transmitir(factura, contacto)
+  CC -> GN : registrarNotificacion(tipo, asunto, texto, detalle, archivo)
+  GN -> GN : crearNotificacion(tipo, ...)
+  GN -> GN : enviarNotificacion(notificacion)
+  GF -> GM : registrarMovimiento(GENERACIONFACTURA, usuario)
+  GM -> GM : crearMovimiento(tipo, usuario)
+  GF --> U : factura emitida
+end
+@enduml

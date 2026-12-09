@@ -1,0 +1,52 @@
+@startuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+
+enum Tipo_Notificacion {
+  CORREO
+  WHATSAPP
+  INTERNA
+}
+
+abstract class Notificacion <<entity>> {
+  -idNotificacion : int
+  -asunto : String
+  -texto : String
+  -fecha : Date
+  -usuarioResponsable : Usuario
+  -detalle : String
+}
+
+class CorreoElectronico <<entity>> {
+  -correoOrigen : String
+  -correoDestino : String
+}
+class WhatsApp <<entity>> {
+  -telefonoOrigen : String
+  -telefonoDestino : String
+}
+class NotificacionInterna <<entity>> {
+  -usuarioReceptor : Usuario
+  -leida : boolean
+  +marcarLeida() : void
+}
+
+Notificacion <|-- CorreoElectronico
+Notificacion <|-- WhatsApp
+Notificacion <|-- NotificacionInterna
+
+class GestorNotificaciones <<control>> {
+  +registrarNotificacion(tipo : Tipo_Notificacion, asunto : String, texto : String, detalle : String, archivo : Archivo) : void
+  -crearNotificacion(tipo : Tipo_Notificacion, asunto : String, texto : String, detalle : String) : Notificacion
+  +enviarNotificacion(notificacion : Notificacion) : void
+}
+
+class RepositorioNotificacion <<boundary>> {
+  +agregar(notificacion : Notificacion) : void
+}
+
+GestorNotificaciones ..> Tipo_Notificacion
+GestorNotificaciones ..> Notificacion : crea
+GestorNotificaciones ..> RepositorioNotificacion
+@enduml

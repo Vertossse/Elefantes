@@ -1,0 +1,95 @@
+@startuml PD-04_State_DelegacionTemporal
+title PD-04: State para el ciclo de vida de DelegacionTemporal
+
+class GestorAcceso <<control>> {
+  +delegarTemporal(Cliente cliente, Usuario usuario, Date fechaFin) : void
+  +devolverDelegacionesCaducadas() : void
+}
+note top of GestorAcceso
+  Cliente de la delegación (CU-03, CU-03.5).
+  Sus llamadas a activar(), caducar() y estaVigente()
+  no cambian respecto a las secuencias de la Entrega 2.
+end note
+
+abstract class Tarea <<entity>> {
+  -idTarea : int
+  -estado : EstadoTarea
+  -fechaCreacion : Date
+  -fechaAplazada : Date
+  -fechaFin : Date
+  -ejectucor : Ejecutores
+
+  +resolver(Usuario usuario) : void
+  +aplazar(Date fecha) : void
+}
+
+class DelegacionTemporal <<entity>> {
+  -idDelegacion : int
+  -estadoDelegacion : EstadoDelegacion
+  -cliente : Cliente
+  -usuarioOrigen : Usuario
+  -usuarioDestino : Usuario
+
+  +activar() : void
+  +revocar() : void
+  +caducar() : void
+  +estaVigente(Date fecha) : boolean
+  +cambiarEstado(EstadoDelegacion nuevo) : void
+}
+note right of DelegacionTemporal
+  Contexto. activar() deja la delegación en Activa.
+  revocar(), caducar() y estaVigente() se delegan
+  en el estado actual. resolver() y aplazar()
+  se heredan de Tarea y no cambian.
+end note
+
+interface EstadoDelegacion {
+  +revocar(DelegacionTemporal delegacion) : void
+  +caducar(DelegacionTemporal delegacion) : void
+  +estaVigente(DelegacionTemporal delegacion, Date fecha) : boolean
+}
+note right of EstadoDelegacion
+  Sustituye al enumerado EstadoDelegacion
+  (ACTIVA, CADUCADA, REVOCADA) de la Entrega 2.
+end note
+
+class DelegacionActiva {
+  +revocar(DelegacionTemporal delegacion) : void
+  +caducar(DelegacionTemporal delegacion) : void
+  +estaVigente(DelegacionTemporal delegacion, Date fecha) : boolean
+}
+note bottom of DelegacionActiva
+  revocar(): pasa a DelegacionRevocada.
+  caducar(): pasa a DelegacionCaducada.
+  estaVigente(): true si la fecha no supera fechaFin.
+end note
+
+class DelegacionCaducada {
+  +revocar(DelegacionTemporal delegacion) : void
+  +caducar(DelegacionTemporal delegacion) : void
+  +estaVigente(DelegacionTemporal delegacion, Date fecha) : boolean
+}
+note bottom of DelegacionCaducada
+  Estado final. revocar() y caducar() no cambian nada.
+  estaVigente(): false.
+end note
+
+class DelegacionRevocada {
+  +revocar(DelegacionTemporal delegacion) : void
+  +caducar(DelegacionTemporal delegacion) : void
+  +estaVigente(DelegacionTemporal delegacion, Date fecha) : boolean
+}
+note bottom of DelegacionRevocada
+  Estado final. revocar() y caducar() no cambian nada.
+  estaVigente(): false.
+end note
+
+GestorAcceso ..> DelegacionTemporal : usa
+DelegacionTemporal --|> Tarea
+DelegacionTemporal "*" --> "1" EstadoDelegacion : estadoDelegacion
+EstadoDelegacion <|.. DelegacionActiva
+EstadoDelegacion <|.. DelegacionCaducada
+EstadoDelegacion <|.. DelegacionRevocada
+DelegacionActiva ..> DelegacionCaducada : crea
+DelegacionActiva ..> DelegacionRevocada : crea
+@enduml

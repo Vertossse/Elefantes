@@ -1,0 +1,43 @@
+@startuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+
+class AutenticadorValidador <<static>> {
+  +{static} verificarCredenciales(email : String, password : String) : boolean
+  +{static} comprobarPermisos(usuario : Usuario, cliente : Cliente) : boolean
+  +{static} validarCorreo(correo : String) : boolean
+  +{static} validarPassword(password : String) : boolean
+  +{static} validarNIF(NIF : String) : boolean
+  +{static} validarCSV(csv : CSV) : boolean
+  +{static} validarImporteEnUmbral(admin : Administrador, importe : double) : boolean
+  +{static} validarDatosFiscales(datosFiscales : String) : boolean
+  +{static} validarConsultaAPI(consultaAPI : String) : boolean
+}
+
+class GestorAcceso <<control>>
+class GestorFacturas <<control>>
+class GestorAprobaciones <<control>>
+class GestorSistema <<control>>
+class ProxyRepositorioFacturas <<proxy>>
+class AjustesSistema <<singleton>>
+abstract class Usuario <<entity>>
+class Cliente <<entity>>
+
+GestorAcceso ..> AutenticadorValidador : verifica credenciales
+GestorFacturas ..> AutenticadorValidador : valida emisión y permisos
+GestorAprobaciones ..> AutenticadorValidador : valida permiso y umbral
+GestorSistema ..> AutenticadorValidador : valida consultas API
+ProxyRepositorioFacturas ..> AutenticadorValidador : comprueba permisos
+
+AutenticadorValidador ..> AjustesSistema : consulta umbrales
+AutenticadorValidador ..> Usuario
+AutenticadorValidador ..> Cliente
+
+note right of AutenticadorValidador
+  Guarda estática sin estado:
+  centraliza permisos, umbrales
+  y validaciones de formato
+  antes de ejecutar cada operación.
+end note
+@enduml

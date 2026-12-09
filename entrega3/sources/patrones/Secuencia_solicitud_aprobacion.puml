@@ -1,0 +1,45 @@
+@startuml
+title Resolución de una solicitud de aprobación con patrones (Static Guard, Singleton, Template Method, Repository)
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Administrador" as U
+participant "GestorAprobaciones" as GA
+participant "AutenticadorValidador\n<<Static Guard>>" as AV
+participant "AjustesSistema\n<<Singleton>>" as AS
+participant "SolicitudAprobacion\n<<Template Method>>" as SA
+participant "RepositorioTareas\n<<Repository>>" as RT
+participant "GestorMovimientos" as GM
+participant "RepositorioMovimiento\n<<Repository>>" as RM
+
+== Validación previa ==
+U -> GA : aprobar(solicitud)
+GA -> AV : comprobarPermisos(usuario, cliente)
+AV --> GA : true
+GA -> AV : validarImporteEnUmbral(admin, valorSolicitado)
+AV -> AS : obtenerInstancia()
+AS --> AV : instancia
+AV -> AS : obtener("umbralAprobacion")
+AS --> AV : AjusteSistemaPuntual(valor)
+
+alt importe supera umbral de Administrador
+  AV --> GA : false
+  GA --> U : requiere aprobación de SuperAdministrador
+else importe dentro del umbral
+  AV --> GA : true
+
+  == Resolución polimórfica y persistencia ==
+  GA -> SA : aprobar(usuario)
+  SA -> SA : resolver(usuario)
+  note right: cierra la tarea fijando\nestado = ATENDIDA y fechaFin
+  GA -> RT : actualizar(idTarea, solicitud)
+  RT --> GA : ok
+
+  == Traza append-only ==
+  GA -> GM : registrarAuditoria(factura, idSolicitud, APROBACION, valorAnterior, valorNuevo)
+  GM -> RM : agregar(registroAuditoria)
+  RM --> GM : ok
+  GA --> U : solicitud aprobada
+end
+@enduml

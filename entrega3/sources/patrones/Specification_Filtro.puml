@@ -1,0 +1,109 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+
+interface "Filtro<T>" as Filtro {
+  +aplicarFiltro(entidad : T) : boolean
+}
+
+class FiltroMovimientos <<entity>> {
+  -responsableAsociado : Usuario
+  -clienteAsociado : Cliente
+  -facturaAsociada : Factura
+  -fechaMovimiento : Date
+  -tipo : TipoMovimiento
+  +aplicarFiltro(movimiento : Movimiento) : boolean
+}
+
+class FiltroTareas <<entity>> {
+  -responsableAsociado : Usuario
+  -fechaTarea : Date
+  -clienteAsociado : Cliente
+  -facturaAsociada : Factura
+  -tipo : TipoTarea
+  +aplicarFiltro(tarea : Tarea) : boolean
+}
+
+class FiltroFacturas <<entity>> {
+  -clienteAsociado : Cliente
+  -importeMaximo : double
+  -importeMinimo : double
+  -estado : EstadoFactura
+  -fechaFactura : Date
+  +aplicarFiltro(factura : Factura) : boolean
+}
+
+class FiltroClientes <<entity>> {
+  -nombreCliente : String
+  -idCliente : int
+  -estado : EstadoCliente
+  -etiquetas : List<Etiqueta>
+  -responsable : Usuario
+  +aplicarFiltro(cliente : Cliente) : boolean
+}
+
+class FiltroInformes <<entity>> {
+  -clienteAsociado : Cliente
+  -facturaAsociada : Factura
+  -usuarioAsociado : Usuario
+  -formato : FormatosValidos
+  -parametros : JSON
+  +aplicarFiltro(informe : Informe) : boolean
+}
+
+class FiltroEmpleados <<entity>> {
+  -rol : Rol
+  -correoAdministrativo : String
+  -idEmpleados : int
+  -estadoCuenta : EstadoCuenta
+  +aplicarFiltro(usuario : Usuario) : boolean
+}
+
+class FiltroNotificacion <<entity>> {
+  -idNotificacion : int
+  -asunto : String
+  -texto : String
+  -detalle : String
+  +aplicarFiltro(notificacion : Notificacion) : boolean
+}
+
+interface "Repositorio<T>" as Repositorio {
+  +agregar(entidad : T) : void
+  +buscarPuntual(idEntidad : int) : T
+  +buscarPorFiltrado(listaFiltros : List<Filtro<T>>) : List<T>
+}
+
+class GestorMovimientos <<control>> {
+  +recuperarMovimientos(listaFiltros : List<FiltroMovimientos>) : List<Movimiento>
+}
+
+class GestorTareas <<control>> {
+  +obtenerTareas(listaFiltros : List<FiltroTareas>) : List<Tarea>
+}
+
+class GestorSistema <<control>> {
+  +obtenerFiltros(listaTipos : List<Tipo_Filtro>) : List<Filtro<T>>
+  +gestionarFiltros(listaFiltros : List<Filtro<T>>) : void
+}
+
+FiltroMovimientos ..|> Filtro
+FiltroTareas ..|> Filtro
+FiltroFacturas ..|> Filtro
+FiltroClientes ..|> Filtro
+FiltroInformes ..|> Filtro
+FiltroEmpleados ..|> Filtro
+FiltroNotificacion ..|> Filtro
+
+Repositorio ..> Filtro : evalúa criterios
+GestorMovimientos ..> FiltroMovimientos : pasa
+GestorTareas ..> FiltroTareas : pasa
+GestorSistema ..> Filtro : gestiona
+
+note top of Filtro
+  Cada criterio viaja como objeto
+  especificación hacia el repositorio,
+  sin acoplar los gestores a SQL.
+end note
+@enduml

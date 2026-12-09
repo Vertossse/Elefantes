@@ -1,0 +1,63 @@
+@startuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+
+class AjustesSistema <<singleton>> {
+  -{static} instancia : AjustesSistema
+  -ajustes : List<AjusteSistemaPuntual>
+  -festivos : List<Festivo>
+  -filtros : List<Filtro>
+  -serieFacturacion : int
+  -IVA : double
+  -plazoVencimientoPagoEnDias : int
+  -diasHastaRecordatorio : int
+  -diasAvisosEnImpagos : int
+  -limiteClientesPorUsuario : int
+  -umbralAprobacion : double
+  -umbralDeFacturaPuntualAlta : double
+  -margenPatronImporte : double
+  -antiguedadMaximaReaperturasPeriodos : int
+  -AjustesSistema()
+  +{static} obtenerInstancia() : AjustesSistema
+  +obtener(clave : String) : AjusteSistemaPuntual
+  +proponerCambio(clave : String, valor : String, usuario : Usuario) : void
+  +esLaborable(fecha : Date) : boolean
+  +siguienteNumeroSerie() : int
+}
+
+class AjusteSistemaPuntual <<entity>> {
+  -clave : String
+  -valor : String
+  -tipo : String
+  -fechaEfecto : Date
+  -estado : States
+}
+
+class Festivo <<entity>> {
+  -dia : int
+  -mes : int
+}
+
+class GestorSistema <<control>>
+class GestorAprobaciones <<control>>
+class GestorSuscripciones <<control>>
+class Reloj <<singleton>>
+class AutenticadorValidador <<static>>
+
+AjustesSistema "1" *-- "*" AjusteSistemaPuntual
+AjustesSistema "1" o-- "*" Festivo
+
+GestorSistema ..> AjustesSistema : consulta / actualiza
+GestorAprobaciones ..> AjustesSistema : consulta umbrales
+GestorSuscripciones ..> AjustesSistema : consulta plazos
+Reloj ..> AjustesSistema : consulta frecuencias y festivos
+AutenticadorValidador ..> AjustesSistema : consulta umbrales
+
+note right of AjustesSistema
+  Constructor privado:
+  una única instancia global
+  para parámetros, festivos
+  y serie de facturación.
+end note
+@enduml

@@ -1,0 +1,55 @@
+@startuml PD-03_Builder_Cliente
+title PD-03: Builder para la construcción de clientes
+
+class GestorClientes <<control>> {
+  +registrarCliente(Usuario usuario, List<Contacto> listaContactos) : void
+  +importarCSV(CSV csv) : void
+}
+note top of GestorClientes
+  Director: decide el orden de los pasos y llama a construir().
+  Las validaciones (NIF, datos fiscales, duplicados) siguen aquí
+  y en AutenticadorValidador.
+end note
+
+class ConstructorCliente {
+  +datosFiscales(String nifCif, String razonSocial, String domicilioFiscal, String pais, String moneda) : void
+  +datosComerciales(String nombreComercial) : void
+  +anyadirContacto(Contacto contacto) : void
+  +construir() : Cliente
+}
+note right of ConstructorCliente
+  Ensambla el Cliente con sus contactos y lo deja en el
+  estado inicial del alta (pendiente de activación, CU-04).
+  Los datos fiscales pueden faltar: la ficha incompleta
+  la detecta Cliente.tieneDatosFiscalesCompletos().
+end note
+
+class Cliente <<entity>> {
+  -idCliente : int
+  -nifCif : String
+  -nombreComercial : String
+  -razonSocial : String
+  -domicilioFiscal : String
+  -pais : String
+  -moneda : String
+  -estado : EstadoCliente
+  -fechaAlta : Date
+  -contacto : List<Contacto>
+
+  +tieneDatosFiscalesCompletos() : boolean
+  +tieneContactoFacturacion() : boolean
+}
+
+class Contacto <<entity>> {
+  -idContacto : int
+  -nombreCompleto : String
+  -email : String
+  -telefono : String
+  -rolContacto : RolesContacto
+}
+
+GestorClientes ..> ConstructorCliente : usa
+ConstructorCliente ..> Cliente : construye
+ConstructorCliente ..> Contacto : añade
+Cliente "*" -- "*" Contacto
+@enduml

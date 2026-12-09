@@ -1,0 +1,72 @@
+@startuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+
+enum Tipo_Movimiento {
+  ENVIOCOMUNICACION
+  REGISTROAUDITORIA
+  IMPORTACIONCSV
+  CIERREPERIODOADMINISTRATIVO
+  ALTABAJACLIENTE
+  ALTABAJAUSUARIO
+  ASIGNACIONDESASIGNACIONCLIENTE
+  GENERACIONFACTURA
+  RECTIFICACIONFACTURA
+  GENERACIONINFORME
+  APLICACIONEXCEPCIONCOMERCIAL
+  REGISTROCOBRO
+  REGISTROTAREA
+}
+
+abstract class Movimiento <<entity>> {
+  -idMovimiento : int
+  -fecha : Date
+  -encargado : Usuario
+  -detalle : String
+}
+
+class EnvioComunicacion <<entity>>
+class RegistrarAuditoria <<entity>>
+class ImportacionCSV <<entity>>
+class CierrePeriodoAdministrativo <<entity>>
+class AltaBajaCliente <<entity>>
+class AltaBajaEmpleado <<entity>>
+class AsignacionDesasigancionCliente <<entity>>
+class AsignacionDesasignacionContacto <<entity>>
+class GeneracionFactura <<entity>>
+class RectificacionFactura <<entity>>
+class GeneracionInforme <<entity>>
+class AplicarExcepcionComercial <<entity>>
+class RegistroCobro <<entity>>
+class RegistroTarea <<entity>>
+
+Movimiento <|-- EnvioComunicacion
+Movimiento <|-- RegistrarAuditoria
+Movimiento <|-- ImportacionCSV
+Movimiento <|-- CierrePeriodoAdministrativo
+Movimiento <|-- AltaBajaCliente
+Movimiento <|-- AltaBajaEmpleado
+Movimiento <|-- AsignacionDesasigancionCliente
+Movimiento <|-- AsignacionDesasignacionContacto
+Movimiento <|-- GeneracionFactura
+Movimiento <|-- RectificacionFactura
+Movimiento <|-- GeneracionInforme
+Movimiento <|-- AplicarExcepcionComercial
+Movimiento <|-- RegistroCobro
+Movimiento <|-- RegistroTarea
+
+class GestorMovimientos <<control>> {
+  +registrarMovimiento(tipo : Tipo_Movimiento, usuario : Usuario) : void
+  -crearMovimiento(tipo : Tipo_Movimiento, usuario : Usuario) : Movimiento
+  +registrarAuditoria(factura : Factura, registro : int, tipoAccion : TipoAccion, valorAnterior : JSON, valorNuevo : JSON) : void
+}
+
+class RepositorioMovimiento <<boundary>> {
+  +agregar(movimiento : Movimiento) : void
+}
+
+GestorMovimientos ..> Tipo_Movimiento
+GestorMovimientos ..> Movimiento : crea
+GestorMovimientos ..> RepositorioMovimiento
+@enduml

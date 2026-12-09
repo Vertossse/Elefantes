@@ -1,0 +1,205 @@
+
+@startuml
+title Capa de patrones de diseño sobre el diagrama de clases final
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+left to right direction
+
+class Reloj <<singleton>>
+class AjustesSistema <<singleton>>
+class ExportadorArchivos <<singleton>>
+class GestorTareas <<control>>
+class GestorFacturas <<control>>
+class GestorCobros <<control>>
+class GestorClientes <<control>>
+class GestorNotificaciones <<control>>
+class GestorMovimientos <<control>>
+class GestorEmpleados <<control>>
+class GestorAprobaciones <<control>>
+class GestorAcceso <<control>>
+class AutenticadorValidador <<static>>
+abstract class Factura <<entity>>
+class Factura_Puntual <<entity>>
+class Factura_Recurrente <<entity>>
+class Factura_Rectificada <<entity>>
+class Cliente <<entity>>
+class Contacto <<entity>>
+class Concepto <<entity>>
+class Suscripcion <<entity>>
+class ExcepcionComercial <<entity>>
+abstract class Usuario <<entity>>
+abstract class Notificacion <<entity>>
+class CorreoElectronico <<entity>>
+class WhatsApp <<entity>>
+abstract class Movimiento <<entity>>
+abstract class Tarea <<entity>>
+class SolicitudAprobacion <<entity>>
+class RepositorioFacturas <<boundary>>
+interface "RepositorioSobreescritura<T>" as RepositorioSobreescritura
+interface "Repositorio<T>" as Repositorio
+interface "Filtro<T>" as Filtro
+Factura <|-- Factura_Puntual
+Factura <|-- Factura_Recurrente
+Factura <|-- Factura_Rectificada
+Notificacion <|-- CorreoElectronico
+Notificacion <|-- WhatsApp
+RepositorioSobreescritura <|.. RepositorioFacturas
+Repositorio <|-- RepositorioSobreescritura
+Cliente "*" -- "*" Contacto
+
+' ============================================================
+' CAPA DE PATRONES DE DISEÑO sobre el diagrama de clases final
+' Colores: cada patrón tiene el suyo. Las clases nuevas llevan
+' el estereotipo <<patron>> y las existentes solo una nota corta.
+' ============================================================
+
+skinparam class {
+  BackgroundColor<<observer>> #D6EAF8
+  BackgroundColor<<factory>> #FCF3CF
+  BackgroundColor<<builder>> #D5F5E3
+  BackgroundColor<<proxy>> #FADBD8
+  BackgroundColor<<bridge>> #E8DAEF
+  BackgroundColor<<decorator>> #FDEBD0
+}
+skinparam note {
+  BackgroundColor #FFFBE6
+  BorderColor #B7950B
+}
+
+package "PatronesDeDiseno" {
+
+  ' ---------- Observer (Reloj) ----------
+  interface ObservadorReloj <<observer>> {
+    +alTic(fecha : Date) : void
+  }
+  Reloj o--> "0..*" ObservadorReloj : observadores
+  GestorTareas ..|> ObservadorReloj
+  GestorFacturas ..|> ObservadorReloj
+  GestorCobros ..|> ObservadorReloj
+  GestorClientes ..|> ObservadorReloj
+
+  ' ---------- Factory Method de facturas ----------
+  abstract class CreadorFactura <<factory>> {
+    +crear(...) : Factura
+    #instanciar(...) : Factura
+  }
+  class CreadorFacturaPuntual <<factory>>
+  class CreadorFacturaRecurrente <<factory>>
+  class CreadorFacturaRectificativa <<factory>>
+  CreadorFactura <|-- CreadorFacturaPuntual
+  CreadorFactura <|-- CreadorFacturaRecurrente
+  CreadorFactura <|-- CreadorFacturaRectificativa
+  CreadorFacturaPuntual ..> Factura_Puntual : instancia
+  CreadorFacturaRecurrente ..> Factura_Recurrente : instancia
+  CreadorFacturaRectificativa ..> Factura_Rectificada : instancia
+  GestorFacturas ..> CreadorFactura : usa
+
+  ' ---------- Builder de facturas ----------
+  class DirectorFactura <<builder>> {
+    +construirBorradorPuntual(...) : void
+    +construirFacturaRecurrente(suscripcion, fecha) : void
+  }
+  interface ConstructorFactura <<builder>> {
+    +establecerCliente(cliente : Cliente) : void
+    +agregarConcepto(concepto : Concepto) : void
+    +calcularTotales() : void
+    +obtenerFactura() : Factura
+  }
+  class ConstructorFacturaConcreto <<builder>>
+  GestorFacturas ..> DirectorFactura : solicita
+  DirectorFactura o--> ConstructorFactura
+  ConstructorFactura <|.. ConstructorFacturaConcreto
+  ConstructorFacturaConcreto ..> Factura : construye
+
+  ' ---------- Proxy del repositorio de facturas ----------
+  class ProxyRepositorioFacturas <<proxy>> {
+    -actor : Usuario
+    +buscarPuntual(idFactura : int) : Factura
+    +buscarPorFiltrado(...) : List<Factura>
+  }
+  ProxyRepositorioFacturas ..|> RepositorioSobreescritura
+  ProxyRepositorioFacturas o--> RepositorioFacturas : delega
+  ProxyRepositorioFacturas ..> AutenticadorValidador : comprueba permisos
+  GestorFacturas ..> ProxyRepositorioFacturas : usa
+
+  ' ---------- Bridge del envío de facturas ----------
+  abstract class EnvioFactura <<bridge>> {
+    #canal : CanalEnvio
+    -numeroIntento : int
+    +enviar(factura : Factura, contacto : Contacto) : void
+  }
+  class EnvioOriginal <<bridge>>
+  class Reintento <<bridge>>
+  interface CanalEnvio <<bridge>> {
+    +transmitir(factura : Factura, contacto : Contacto) : String
+  }
+  class CanalCorreo <<bridge>>
+  class CanalWhatsApp <<bridge>>
+  EnvioFactura <|-- EnvioOriginal
+  EnvioFactura <|-- Reintento
+  EnvioFactura o--> CanalEnvio : canal
+  CanalEnvio <|.. CanalCorreo
+  CanalEnvio <|.. CanalWhatsApp
+  GestorFacturas ..> EnvioFactura : solicita
+  CanalCorreo ..> CorreoElectronico : crea y envía
+  CanalWhatsApp ..> WhatsApp : crea y envía
+
+  ' ---------- Decorator de excepciones comerciales ----------
+  interface ISuscripcion <<decorator>> {
+    +calcularProrrateoPrimerMes() : double
+    +debeFacturarse(mes : int) : boolean
+  }
+  abstract class ExcepcionComercialDecorator <<decorator>>
+  class DescuentoTemporalDecorator <<decorator>>
+  class PrimerMesGratisDecorator <<decorator>>
+  class PrecioPactadoDecorator <<decorator>>
+  Suscripcion ..|> ISuscripcion
+  ExcepcionComercialDecorator ..|> ISuscripcion
+  ExcepcionComercialDecorator o--> ISuscripcion : envuelve
+  ExcepcionComercialDecorator <|-- DescuentoTemporalDecorator
+  ExcepcionComercialDecorator <|-- PrimerMesGratisDecorator
+  ExcepcionComercialDecorator <|-- PrecioPactadoDecorator
+  ExcepcionComercialDecorator ..> ExcepcionComercial : parámetros
+}
+
+' ---------- Notas sobre patrones en clases que ya existen ----------
+note top of Reloj #D6EAF8 : Singleton + Observer (sujeto)
+note top of AjustesSistema #D6EAF8 : Singleton
+note top of ExportadorArchivos #D6EAF8 : Singleton
+note top of GestorNotificaciones #FCF3CF : Factory Method\ncrearNotificacion (privado)
+note top of GestorMovimientos #FCF3CF : Factory Method\ncrearMovimiento (privado)
+note top of GestorTareas #FCF3CF : Factory Method\nfabricarTarea (privado)\ny Observer (observador)
+note top of GestorEmpleados #FCF3CF : Factory Method\nregistrarEmpleado crea\nsegún Rol
+note top of GestorAprobaciones #FCF3CF : Factory Method\nsolicitar crea\nSolicitudAprobacion
+note top of GestorAcceso #E5E8E8 : Facade\n(sesión, usuarios, delegaciones)
+note top of GestorFacturas #E5E8E8 : Facade\ncoordina repositorio, aprobaciones,\nnotificaciones y movimientos
+note top of AutenticadorValidador #E5E8E8 : Static Guard\n(comprobación de permisos)
+note top of Filtro #E5E8E8 : Specification
+note top of Repositorio #E5E8E8 : Repository
+note top of Tarea #E5E8E8 : Polimorfismo / Template Method\n(resolver, aplazar)
+note top of Movimiento #E5E8E8 : Polimorfismo\n(append-only)
+
+legend right
+  <b>Patrones de diseño sobre el diagrama final</b>
+  Azul: Observer / Singleton
+  Amarillo: Factory Method
+  Verde: Builder
+  Rojo: Proxy
+  Violeta: Bridge
+  Naranja: Decorator
+  Gris: Facade, Repository, Specification, Static Guard, Template
+  Las clases de color son clases añadidas por el patrón.
+end legend
+
+GestorNotificaciones ..> Notificacion : crea (Factory Method)
+GestorMovimientos ..> Movimiento : crea (Factory Method)
+GestorTareas ..> Tarea : crea (Factory Method)
+GestorEmpleados ..> Usuario : crea (Factory Method)
+GestorAprobaciones ..> SolicitudAprobacion : crea (Factory Method)
+GestorFacturas ..> RepositorioFacturas
+GestorAcceso ..> Usuario
+GestorAcceso ..> AutenticadorValidador
+GestorFacturas ..> AutenticadorValidador
+
+@enduml

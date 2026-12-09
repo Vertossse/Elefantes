@@ -1,0 +1,94 @@
+@startuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+
+abstract class Tarea <<entity>> {
+  -idTarea : int
+  -estado : EstadoTarea
+  -fechaCreacion : Date
+  -fechaAplazada : Date
+  -fechaFin : Date
+  -ejecutor : Ejecutores
+  +resolver(usuario : Usuario) : void
+  +aplazar(fecha : Date) : void
+}
+
+class SolicitudAprobacion <<entity>> {
+  -idSolicitud : int
+  -tipoOperacion : OperacionesPosibles
+  -valorSolicitado : double
+  -motivo : String
+  -resolucion : Resolucion
+  -fechaResolucion : Date
+  +resolver(usuario : Usuario) : void
+  +aplazar(fecha : Date) : void
+  +requiereAprobacion(facturacion : double) : boolean
+  +aprobar(usuario : Usuario) : void
+  +rechazar(usuario : Usuario, motivo : String) : void
+}
+
+class RevisionAnual <<entity>> {
+  -idRevision : int
+  -facturacionVerificada : double
+  -estadoRevision : EstadoRevision
+  -fechaRevision : Date
+  +resolver() : void
+  +aplazar(fecha : Date) : void
+  -calcularTarifaPropuesta(tarifa : TarifaRango) : TarifaRango
+  +aprobar(usuario : Usuario, tarifa : TarifaRango) : void
+  +rechazar(usuario : Usuario) : void
+  +mantener() : void
+}
+
+class DisputaDeuda <<entity>> {
+  -idDisputa : int
+  -motivoReclamacion : String
+  -fechaRevisionPrevista : Date
+  -recordatoriosCongelados : boolean
+  +resolver() : void
+  +aplazar(fecha : Date) : void
+  -cerrar(usuario : Usuario) : void
+  -congelarRecordatorios() : void
+}
+
+class IncidenciaFacturacion <<entity>> {
+  -idIncidencia : int
+  -tipoIncidencia : TiposIncidencia
+  -prioridad : PrioridadIncidencia
+  -estadoIncidencia : EstadoIncidencia
+  +resolver(usuario : Usuario) : void
+  +cambiarEstado(estado : EstadoIncidencia) : void
+  +asignar(usuario : Usuario) : void
+}
+
+class DelegacionTemporal <<entity>> {
+  -idDelegacion : int
+  -estadoDelegacion : EstadoDelegacion
+  +resolver(usuario : Usuario) : void
+  +aplazar(fecha : Date) : void
+  -activar() : void
+  -revocar() : void
+  -caducar() : void
+}
+
+class GestorTareas <<control>> {
+  +resolverTarea(tarea : Tarea) : void
+  +aplazarTarea(idTarea : int, fecha : Date) : void
+}
+
+SolicitudAprobacion --|> Tarea
+RevisionAnual --|> Tarea
+DisputaDeuda --|> Tarea
+IncidenciaFacturacion --|> Tarea
+DelegacionTemporal --|> Tarea
+
+GestorTareas ..> Tarea : gestiona polimórficamente
+
+note right of Tarea
+  Esqueleto común de ciclo de vida
+  (resolver, aplazar); cada subclase
+  define sus pasos concretos sin
+  atributos nulos ni switch por tipo.
+end note
+@enduml

@@ -1,0 +1,62 @@
+@startuml PD-02_Facade_GestorAcceso
+title PD-02: Facade en GestorAcceso
+
+class Reloj <<singleton>> {
+  +tic() : void
+}
+
+class GestorAcceso <<control>> {
+  +iniciarSesion(String correo, String password) : void
+  +cerrarSesion() : void
+  +recuperarContrasenya(String correo) : String
+  +cambiarPassword(String password) : void
+  +cerrarPorInactividad() : void
+  +crearUsuario(String correo, String password, Rol rol) : void
+  +desactivarUsuario(int idUsuario, Usuario usuario) : void
+  +asignarCliente(Cliente cliente, Usuario usuario) : void
+  +quitarAsignacion(Cliente cliente) : void
+  +migrarCartera(Usuario origen, Usuario destino) : void
+  +delegarTemporal(Cliente cliente, Usuario usuario, Date fechaFin) : void
+  +devolverDelegacionesCaducadas() : void
+}
+note top of GestorAcceso
+  Fachada: puerta única de sesión, cuentas, asignaciones y delegaciones.
+  Clientes: VentanaLoginCierre, FichaCliente, interfaces de AD/SA y Reloj.
+end note
+
+package "Subsistema de acceso" {
+  abstract class Usuario <<entity>> {
+    -idUsuario : int
+    -emailCorporativo : String
+    -estado : EstadoCuenta
+    +autenticarPassword(String password) : boolean
+    +puedeAccederACliente(Cliente cliente) : boolean
+  }
+
+  class AsignacionCliente <<entity>> {
+    -idAsignacion : int
+    -fechaInicio : Date
+    -fechaFin : Date
+    -motivo : MotivoAsignacion
+  }
+
+  class DelegacionTemporal <<entity>> {
+    -idDelegacion : int
+    -estadoDelegacion : EstadoDelegacion
+    +estaVigente(Date fecha) : boolean
+  }
+
+  class AutenticadorValidador <<static>> {
+    +comprobarPermisos(Usuario usuario, Cliente cliente) : boolean
+  }
+}
+
+class GestorMovimientos <<control>>
+
+Reloj ..> GestorAcceso : tic()
+GestorAcceso ..> Usuario : gestiona cuentas y roles
+GestorAcceso ..> AsignacionCliente : administra carteras
+GestorAcceso ..> DelegacionTemporal : controla cesiones temporales
+GestorAcceso ..> AutenticadorValidador : valida permisos y datos
+GestorAcceso ..> GestorMovimientos : registra movimientos
+@enduml

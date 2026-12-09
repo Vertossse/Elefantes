@@ -1,0 +1,63 @@
+@startuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+
+enum Tipo_Tarea {
+  DELEGACIONTEMPORAL
+  REVISIONANUAL
+  DISPUTADEUDA
+  INCIDENCIAFACTURACION
+  SOLICITUDAPROBACION
+}
+
+enum Ejecutores {
+  USUARIO
+  SISTEMA
+}
+
+enum EstadoTarea {
+  PENDIENTE
+  ATENDIDA
+}
+
+abstract class Tarea <<entity>> {
+  -idTarea : int
+  -estado : EstadoTarea
+  -fechaCreacion : Date
+  -fechaAplazada : Date
+  -fechaFin : Date
+  -ejecutor : Ejecutores
+  +resolver(usuario : Usuario) : void
+  +aplazar(fecha : Date) : void
+}
+
+class DelegacionTemporal <<entity>>
+class RevisionAnual <<entity>>
+class DisputaDeuda <<entity>>
+class IncidenciaFacturacion <<entity>>
+class SolicitudAprobacion <<entity>>
+
+Tarea <|-- DelegacionTemporal
+Tarea <|-- RevisionAnual
+Tarea <|-- DisputaDeuda
+Tarea <|-- IncidenciaFacturacion
+Tarea <|-- SolicitudAprobacion
+Tarea --> EstadoTarea
+Tarea --> Ejecutores
+
+class GestorTareas <<control>> {
+  +crearTarea(tipo : Tipo_Tarea) : void
+  -fabricarTarea(tipo : Tipo_Tarea) : Tarea
+  +abrirIncidencia(cliente : Cliente, factura : Factura) : void
+  +resolverTarea(tarea : Tarea) : void
+}
+
+class RepositorioTareas <<boundary>> {
+  +agregar(tarea : Tarea) : void
+}
+
+GestorTareas ..> Tipo_Tarea
+GestorTareas ..> Tarea : crea
+GestorTareas ..> RepositorioTareas
+@enduml
