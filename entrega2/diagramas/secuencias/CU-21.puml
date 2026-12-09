@@ -1,8 +1,8 @@
-@startuml SEC-21
+@startuml CU-21
 skinparam style strictuml
 skinparam maxMessageSize 180
 autonumber
-title SEC-21 - Conciliación manual de un cobro
+title CU-21: Conciliación manual de un cobro
 
 actor "Usuario\n(AD / UO)"              as Usuario
 boundary "VentanaConciliacion"          as Ventana
@@ -38,8 +38,7 @@ alt Sin permiso o cliente fuera de la cartera
   GC --> Ventana : error de permisos
   Ventana --> Usuario : mostrarError(mensaje)
 else Permiso concedido
-  GC -> Factura : puedeConciliarse()
-  Factura --> GC : boolean
+  GC -> GC : comprobarConciliable(factura)
   alt Factura anulada o ya cobrada
     GC --> Ventana : error de estado
     Ventana --> Usuario : mostrarError(mensaje)

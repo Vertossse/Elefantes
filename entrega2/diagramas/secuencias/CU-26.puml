@@ -1,8 +1,6 @@
-@startuml
+@startuml CU-26
 
-header CU-26
-title Flujo Principal 
-
+title CU-26: Buscar en el sistema
 actor Empleado
 control GestorClientes
 boundary RepositorioCliente

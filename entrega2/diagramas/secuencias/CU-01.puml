@@ -1,4 +1,4 @@
-@startuml CU01_Inicio_de_sesion
+@startuml CU-01
 title CU-01: Inicio de sesión
 autonumber
 actor "Empleado (CE)" as U

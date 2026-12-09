@@ -1,4 +1,4 @@
-@startuml CU03_Asignar_clientes
+@startuml CU-03
 title CU-03: Asignar clientes (asignación estándar y migración masiva)
 autonumber
 actor "(Super)administrador\n(AD / SA)" as A

@@ -1,5 +1,5 @@
-@startuml 01-borrador-y-emision
-title TurbineH · CU-12 y CU-13 · Crear y emitir una factura puntual
+@startuml CU-12_CU-13
+title CU-12 y CU-13: Crear y emitir una factura puntual
 skinparam shadowing false
 hide footbox
 autonumber

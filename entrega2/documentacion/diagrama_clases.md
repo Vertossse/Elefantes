@@ -40,14 +40,14 @@ Quedan fuera del diagrama: la capa de pantallas (bandejas, ventanas, fichas e hi
 ### Jerarquías de herencia
 
 - **`Usuario` → `Usuario_Operativo`, `Administrador`, `SuperAdministrador`.** Los tres roles comparten identidad y credenciales, pero difieren en permisos. El operativo solo accede a sus clientes asignados (`asignaciones`, `asignadoA`) y puede dar de alta clientes solo si tiene permiso (`puedeDarAltaClientes`, CU-04). El administrador tiene `umbralAprobacion`: aprueba hasta ese importe, y lo que lo supera le corresponde al superadministrador (CU-10, CU-11). El enumerado `Rol` se usa al crear cuentas (`GestorAcceso.crearUsuario`) y al filtrar empleados.
-- **`Factura` → `Factura_Puntual`, `Factura_Recurrente`, `Factura_Rectificada`.** Comparten numeración, importes, estado (`EstadoFactura`) y ciclo de vida, y cada subclase añade lo propio: `presupuestoOrigen` (CU-12), `mesFacturado` y vínculo con `Suscripcion` (CU-14), y `ifdFacturaOriginal`, `motivoRectificacion` e `importeAjustado` (CU-15).
+- **`Factura` → `Factura_Puntual`, `Factura_Recurrente`, `Factura_Rectificada`.** Comparten numeración, importes, estado (`EstadoFactura`) y ciclo de vida, y cada subclase añade lo propio: `presupuestoOrigen` (CU-12), `mesFacturado` y vínculo con `Suscripcion` (CU-14), y `idFacturaOriginal`, `motivoRectificacion` e `importeAjustado` (CU-15).
 - **`Tarea` → cinco subclases.** `Tarea` es una clase abstracta (no una interfaz) porque aporta estado y fechas comunes (`estado`, `fechaCreacion`, `fechaAplazada`, `fechaFin`) y las operaciones `resolver` y `aplazar`. Es el elemento que se lista en la pantalla de trabajo diaria (CU-22). El enumerado `Ejecutores` distingue lo que resuelve el sistema (`DelegacionTemporal`, `RevisionAnual`) de lo que resuelve una persona (`DisputaDeuda`, `IncidenciaFacturacion`, `SolicitudAprobacion`). `AsignacionDesasigancionCliente` no es una tarea porque se ejecuta al instante.
 - **`Movimiento` → 14 subclases.** Es el registro de todo lo que ocurre en el sistema (qué, quién y cuándo). Alimenta la línea temporal del cliente (CU-05), la auditoría y la supervisión (CU-28). `TipoMovimiento` identifica cada subclase y permite filtrar (`FiltroMovimientos.tipo`).
 - **`Notificacion` → `CorreoElectronico`, `WhatsApp`, `NotificacionInterna`.** Cada canal añade sus datos (correo, teléfono) y `NotificacionInterna` añade `usuarioReceptor` y `leida` para la bandeja de los empleados. Se separa el contenido (`Notificacion`) del suceso de enviarlo (`EnvioComunicacion`, que es un `Movimiento`): el envío tiene estado, intentos y reintentos (CU-13, CU-17), mientras que la notificación es solo el mensaje.
 
 ### Relaciones: composición, agregación, asociación y dependencia
 
-- **Composición (la parte no existe sin el todo):** `Cliente` y `Suscripcion` (una suscripción es de un único cliente, CU-08); `IncidenciaFacturacion` y `ComentarioIncidencia` (CU-23); `AjustesSistema` y `AjusteSistemaPuntual` (CU-27).
+- **Composición (la parte no existe sin el todo):** `IncidenciaFacturacion` y `ComentarioIncidencia` (CU-23); `AjustesSistema` y `AjusteSistemaPuntual` (CU-27). `Cliente` no compone a `Suscripcion`, `Factura` ni `RevisionAnual`: la baja del cliente es lógica, las facturas emitidas se conservan y se anonimizan, y las revisiones históricas sobreviven a la ficha. Las tres son asociaciones con FK obligatoria (única en la suscripción).
 - **Agregación (las partes existen por sí solas):**
   - `Cliente` con `Contacto`, relación N a M: una persona puede ser contacto de dos empresas, y CU-04 exige al menos un contacto de facturación.
   - `Cliente` con `Etiqueta`: las etiquetas son un catálogo compartido.
@@ -89,7 +89,7 @@ Los identificadores de requisito son los de la especificación de casos de uso.
 | CU-12 · FAC-01, FAC-03, USU-04, PRO-02 | `GestorFacturas.crearBorrador`, `anyadirConcepto`, `eliminarConcepto`, `eliminarBorrador`; `Factura_Puntual.presupuestoOrigen`; `Factura.recalcularTotales`, `esEditable`; `Concepto`; `EstadoFactura.BORRADOR`; `RepositorioFacturas` | Preparar una factura puntual que queda en borrador, sin número definitivo y editable. |
 | CU-13 · FAC-04, FAC-05, PDF-01, ENV-01, ENV-02, APR-02, USU-04, PRO-02 | `GestorFacturas.validarEmision`, `emitir`, `generarPDF`; `Factura.emitir`, `numeroSerieCompleto`, `serie`, `numeroSecuencia`; `AjustesSistema.siguienteNumeroSerie`, `margenPatronImporte`, `umbralDeFacturaPuntualAlta`; `PeriodoAdministrativo.permiteEmitir`; `EnvioComunicacion` (`marcarEnviado`, `marcarRebotado`, `reenviar`); `Contacto.admiteCanal`; `GeneracionFactura` | Convertir un borrador en definitivo: validar, numerar, generar el PDF (sin guardarlo) y enviarlo. Se registra el envío y, si hay anomalía de importe, se pide aprobación. |
 | CU-14 · GEN-01, SUB-01, PRO-01 | `Reloj.enviarRecurrentes`; `GestorFacturas.generarRecurrentes`; `Factura_Recurrente.mesFacturado`; `Suscripcion.debeFacturarse`, `aplicarNuevaTarifa`; `ExcepcionComercial.estaVigente`, `aplicar` | El día 1 se genera una factura por suscripción activa, aplicando tarifa y descuentos vigentes. Se emite siguiendo CU-13. |
-| CU-15 · FAC-06, FAC-02, AMB-01, USU-04, PRO-02 | `GestorFacturas.rectificarFactura`; `Factura_Rectificada` (`ifdFacturaOriginal`, `motivoRectificacion`, `importeAjustado`); `Factura.marcarRectificada`; `RectificacionFactura`; `SolicitudAprobacion` (`OperacionesPosibles.RECTIFICATIVAALTA`) | La factura original no se modifica: se corrige con una rectificativa vinculada, que pide aprobación si supera el umbral. |
+| CU-15 · FAC-06, FAC-02, AMB-01, USU-04, PRO-02 | `GestorFacturas.rectificarFactura`; `Factura_Rectificada` (`idFacturaOriginal`, `motivoRectificacion`, `importeAjustado`); `Factura.marcarRectificada`; `RectificacionFactura`; `SolicitudAprobacion` (`OperacionesPosibles.RECTIFICATIVAALTA`) | La factura original no se modifica: se corrige con una rectificativa vinculada, que pide aprobación si supera el umbral. |
 | CU-16 · FAC-02, PDF-01, USU-04 | `GestorFacturas.obtenerFacturaPuntual`, `obtenerFacturas`, `generarPDF`; `FiltroFacturas`; `Usuario.puedeAccederACliente`; `AutenticadorValidador.comprobarPermisos`; `PDF` | Buscar y consultar una factura y descargar su PDF. Un usuario operativo solo ve las de sus clientes. |
 | CU-17 · ENV-02, ENV-03, USU-04, PRO-02 | `IncidenciaFacturacion` (`TiposIncidencia.ENVIOREBOTADO`); `GestorNotificaciones.gestionarRebote`, `reintentarEnvio`; `EnvioComunicacion` (`EstadoMensaje`, `esReintentado`, `numeroIntento`); `GestorTareas.resolverIncidencia` | Reenviar la misma factura con el mismo número y distinguir el envío original de los reintentos. |
 | CU-18 · REC-01 | `Reloj` → `GestorFacturas.listarImpagos`, `enviarRecordatorio`, `pausarRecordatorios`, `reactivarRecordatorios`; `Factura.recibirNotificaciones`; `TipoMensaje` (`RECORDATORIO`, `IMPAGO`); `AjustesSistema.diasHastaRecordatorio`, `diasAvisosEnImpagos`, `esLaborable`, `festivos` | Proceso diario que envía recordatorios y avisos de impago, respeta festivos y se detiene con disputa, pausa o pago. |
@@ -117,7 +117,7 @@ El diagrama de clases es el modelo de referencia. El ER físico lo materializa, 
 - **Atributo `idX` → clave primaria `id BIGINT`.** Los importes (`double`) se guardan como `NUMERIC`, las fechas (`Date`) como `DATE` o `TIMESTAMPTZ` y los enumerados como columnas `VARCHAR`, sin tabla propia.
 - **Herencia con tabla raíz y tablas hijas.** `Tarea` → `tarea` con `delegacion_temporal`, `revision_anual_tarifa`, `solicitud_aprobacion`, `disputa_deuda` e `incidencia_facturacion`, cuya clave es la de `tarea` (`tarea_id`). `Movimiento` → `movimiento` con una tabla hija por subclase (`movimiento_id`). `Factura` → `factura` con columna `tipo` y `factura_rectificativa`.
 - **Herencia con tabla única.** `Usuario` y sus roles → `usuario` con la columna `rol` (el umbral y el permiso de alta son columnas opcionales). `Notificacion` y sus canales → `notificacion` con `tipo` y columnas opcionales (`correo_*`, `telefono_*`, `usuario_receptor_id`, `leida`).
-- **Composición → clave foránea obligatoria**; si es 1 a 1 también única (`suscripcion.cliente_id`, `comentario_incidencia.incidencia_id`). **Agregación N a M → tabla intermedia.**
+- **Composición → clave foránea obligatoria**; si es 1 a 1 también única (`comentario_incidencia.incidencia_id`). **Agregación N a M → tabla intermedia.**
 
 ### Clases con tabla
 
@@ -134,7 +134,7 @@ El diagrama de clases es el modelo de referencia. El ER físico lo materializa, 
 | `PeriodoAdministrativo` | `periodo_administrativo` | |
 | `MovimientoCobro`, `Conciliacion` | `movimiento_cobro`, `conciliacion_cobro` | `movimiento_cobro_id` es único: un cobro tiene como máximo una conciliación. |
 | `Tarea` y sus 5 subclases, `ComentarioIncidencia` | `tarea`, tablas hijas, `comentario_incidencia` | |
-| `Movimiento` y subclases | `movimiento` y 13 tablas hijas | `RegistroAuditoria` → `registro_auditoria`, `ImportacionCSV` → `importacion_csv`, etc. El ER indica que la aplicación solo hace `INSERT` y `SELECT`, de acuerdo con `Repositorio<T>`. |
+| `Movimiento` y subclases | `movimiento` y 14 tablas hijas | `RegistroAuditoria` → `registro_auditoria`, `ImportacionCSV` → `importacion_csv`, etc. El ER indica que la aplicación solo hace `INSERT` y `SELECT`, de acuerdo con `Repositorio<T>`. |
 | `Notificacion` y canales | `notificacion` | Tabla única. |
 | `Informe` | `informe` | `FormatosValidos` es la columna `formato`. |
 | `AjustesSistema`, `AjusteSistemaPuntual`, `Festivo`, `Filtro` guardados | `ajustes_sistema` | Tabla clave-valor: cada `AjusteSistemaPuntual` es una fila (`clave`, `valor`, `tipo`, `fecha_efecto`, `estado`). `AjustesSistema` es el conjunto de filas y los festivos o filtros guardados son filas con su clave. |
@@ -144,7 +144,29 @@ El diagrama de clases es el modelo de referencia. El ER físico lo materializa, 
 - **Control y apoyo:** los 12 gestores, los repositorios, `Reloj`, `AutenticadorValidador` y `ExportadorArchivos` (comportamiento, no datos).
 - **`Filtro<T>` y sus siete implementaciones:** son objetos de consulta. Solo los filtros guardados se persisten, como filas de `ajustes_sistema`.
 - **`Archivo`, `CSV`, `PDF`:** los ficheros no se guardan. El PDF se genera al vuelo y de un CSV solo queda la traza (`importacion_csv`).
-- **`AsignacionDesasignacionContacto`:** no tiene tabla (el ER tiene 13 tipos de movimiento y esta sería la decimocuarta).
+
+### Herencia de `Movimiento`: qué aporta cada subclase
+
+Se mantiene la jerarquía (opción A del punto C3). `Movimiento` guarda lo común (`idMovimiento`, `tipo`, `fecha`, `encargado`, `detalle`); `tipo` es el discriminador que el ER ya tenía como columna y que ahora también está en la clase. Cada subclase aporta al menos un dato que no es solo el tipo:
+
+| Subclase | Dato propio que justifica la tabla |
+|---|---|
+| `EnvioComunicacion` | notificación, factura, contacto, tipo de mensaje, estado y reintentos |
+| `RegistroAuditoria` | tabla afectada, id afectado, tipo de acción, valor anterior y valor nuevo |
+| `ImportacionCSV` | archivo, filas totales y correctas, estado |
+| `CierrePeriodoAdministrativo` | periodo cerrado |
+| `AltaBajaCliente` | cliente y si es alta o baja |
+| `AltaBajaEmpleado` | empleado afectado y si es alta o baja |
+| `AsignacionDesasigancionCliente` | cliente, responsable original y responsable nuevo |
+| `AsignacionDesasignacionContacto` | cliente y contacto afectado |
+| `GeneracionFactura` | factura generada |
+| `RectificacionFactura` | factura rectificada y fecha |
+| `GeneracionInforme` | informe generado |
+| `AplicarExcepcionComercial` | factura, cliente y excepción aplicada |
+| `RegistroCobro` | conciliación registrada |
+| `RegistroTarea` | tarea registrada |
+
+Si una subclase futura solo añadiera el tipo, no se crearía tabla nueva: quedaría como fila de `movimiento` con `tipo` y `detalle`. Ese es el criterio que pide el informe.
 
 ### Tablas sin clase en el diagrama
 

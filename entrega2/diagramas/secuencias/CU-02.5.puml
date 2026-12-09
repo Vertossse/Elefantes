@@ -1,4 +1,4 @@
-@startuml CU02_5_Desactivar_empleados
+@startuml CU-02.5
 title CU-02.5: Desactivar empleados
 autonumber
 actor "(Super)administrador\n(AD / SA)" as A

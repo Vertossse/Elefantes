@@ -1,4 +1,4 @@
-@startuml CU04_Registrar_cliente
+@startuml CU-04
 title CU-04: Registrar un cliente
 autonumber
 actor "Empleado (AD / SA / UO con permiso)" as U

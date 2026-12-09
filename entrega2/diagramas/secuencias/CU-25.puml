@@ -1,7 +1,6 @@
-@startuml
+@startuml CU-25
 
-Header CU-25 
-title Flujo Principal 
+title CU-25: Generar, consultar y exportar informes
 actor Usuario 
 control GestorInformes 
 boundary RepositorioInforme 

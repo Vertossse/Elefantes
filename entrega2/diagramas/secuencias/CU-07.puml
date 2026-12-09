@@ -1,4 +1,4 @@
-@startuml CU07_Dar_de_baja_cliente
+@startuml CU-07
 title CU-07: Dar de baja a un cliente
 autonumber
 actor "Empleado (AD / SA / UO responsable)" as U

@@ -1,5 +1,5 @@
-@startuml 03-consulta-y-rectificacion
-title TurbineH · CU-15 y CU-16 · Consultar, descargar y rectificar una factura
+@startuml CU-15_CU-16
+title CU-15 y CU-16: Consultar, descargar y rectificar una factura
 skinparam shadowing false
 hide footbox
 autonumber

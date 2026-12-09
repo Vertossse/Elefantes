@@ -1,8 +1,8 @@
-@startuml SEC-09
+@startuml CU-09
 skinparam style strictuml
 skinparam maxMessageSize 180
 autonumber
-title SEC-09 - Revisión anual del rango de un cliente
+title CU-09: Revisión anual del rango de un cliente
 
 actor "Usuario\n(AD / SA)"              as Usuario
 actor "Aprobador\n(AD / SA)"            as Aprobador

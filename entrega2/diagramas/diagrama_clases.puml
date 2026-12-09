@@ -135,7 +135,7 @@ package ClasesSuscripcion {
 
   Suscripcion "*" --> "0...1" ExcepcionComercial
   Suscripcion "*" --> "1" EstadoSub
-  Suscripcion "1" --* "1" Cliente 
+  Suscripcion "1" --> "1" Cliente 
 }
 
 package ClasesFacturas {
@@ -165,7 +165,8 @@ package ClasesFacturas {
   +reactivarNotificaciones() : void 
   +marcarPagada() : void
   +marcarRectificada() : void 
-  +marcarInconbrable() : void 
+  +marcarIncobrable() : void 
+  +anular() : void 
   }
 
   enum EstadoFactura {
@@ -187,7 +188,7 @@ package ClasesFacturas {
   Factura_Recurrente "*" ..> "1" Suscripcion
   
   class Factura_Rectificada <<entity>> {
-  -ifdFacturaOriginal : int 
+  -idFacturaOriginal : int 
   -motivoRectificacion : String 
   -importeAjustado : double 
   }
@@ -206,7 +207,6 @@ package ClasesFacturas {
   }
   Concepto "1...*" --o "*" Factura 
   Factura "1...*" --> "1" Cliente 
-  Factura "1...*" --* "1"Cliente 
 }
 
 package ClasesEmpleados {
@@ -256,17 +256,18 @@ package ClasesEmpleados {
     Factura "*" --> "1" PeriodoAdministrativo
 
     RevisionAnual "*" --> "1" EstadoRevision
-    RevisionAnual "*" --* "1" Cliente 
+    RevisionAnual "*" --> "1" Cliente 
 
 package ClasesMovimiento {
   enum TipoMovimiento {
     ENVIOCOMUNICACION 
     REGISTROAUDITORIA 
-    ImportacionCSV
+    IMPORTACIONCSV
     CIERREPERIODOADMINISTRATIVO 
     ALTABAJACLIENTE
     ALTABAJAUSUARIO 
     ASIGNACIONDESASIGNACIONCLIENTE
+    ASIGNACIONDESASIGNACIONCONTACTO
     GENERACIONFACTURA 
     RECTIFICACIONFACTURA 
     GENERACIONINFORME
@@ -277,6 +278,7 @@ package ClasesMovimiento {
 
   abstract class Movimiento <<entity>>{
     -idMovimiento :  int
+    -tipo : TipoMovimiento
     -fecha : Date 
     -encargado : Usuario 
     -detalle : String 
@@ -1271,8 +1273,8 @@ package ClasesAdicionales {
 package ClasesGestorCobros {
   class GestorCobros <<control>> {
   +conciliarAutomaticamente() : void 
-  +conciliarManual(Cliente cliente, Factura factura) : void 
-  +revertirConciliacion(Conciliacion conciliacion) : void
+  +conciliarManual(Movimiento movimiento, Factura factura, Usuario usuario) : void 
+  +revertirConciliacion(Conciliacion conciliacion, String motivo, Usuario usuario) : void
   +abrirDisputa(String motivo, Usuario usuario, Factura factura, Cliente cliente) : DisputaDeuda 
   +cerrarDisputa(DisputaDeuda disputa) : void 
   +obtenerDatosFinancieros() : void 
@@ -1368,7 +1370,7 @@ package ClasesGestorMovimientos {
   GestorMovimientos ..> RepositorioMovimiento
   RepositorioMovimiento ..|> Repositorio
 
-  Movimiento ..> TipoMovimiento
+  Movimiento "*" --> "1" TipoMovimiento
   GestorMovimientos ..> Movimiento
   GestorMovimientos ..> Filtro 
 }

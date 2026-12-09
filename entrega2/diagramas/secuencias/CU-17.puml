@@ -1,5 +1,5 @@
-@startuml 04-entrega-y-reintento
-title TurbineH · CU-17 · Resolver un envío fallido
+@startuml CU-17
+title CU-17: Resolver un envío fallido
 skinparam shadowing false
 hide footbox
 autonumber

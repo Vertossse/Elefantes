@@ -1,7 +1,6 @@
-@startuml
+@startuml CU-27
 
-header CU-27
-title Flujo Principal 
+title CU-27: Configurar el sistema
 actor SuperAdministrador
 control GestorSistema 
 database Database

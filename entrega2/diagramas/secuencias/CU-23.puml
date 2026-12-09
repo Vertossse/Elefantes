@@ -1,7 +1,6 @@
-@startuml
+@startuml CU-23
 autonumber 
-Header CU-23
-title Flujo Principal 
+title CU-23: Gestionar incidencias de facturación
 actor Usuario 
 control GestorTareas 
 boundary RepositorioTareas 

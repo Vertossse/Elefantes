@@ -1,5 +1,5 @@
-@startuml 02-facturacion-recurrente
-title TurbineH · CU-14 · Generar facturas recurrentes
+@startuml CU-14
+title CU-14: Generar facturas recurrentes
 skinparam shadowing false
 hide footbox
 autonumber

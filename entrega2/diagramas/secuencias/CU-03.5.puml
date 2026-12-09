@@ -1,4 +1,4 @@
-@startuml CU03_5_Quitar_asignaciones
+@startuml CU-03.5
 title CU-03.5: Quitar asignaciones de clientes
 autonumber
 actor "(Super)administrador\n(AD / SA)" as A

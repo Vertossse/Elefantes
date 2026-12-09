@@ -104,7 +104,7 @@ El diagrama completo está en `entrega2/diagramas/modelo_datos.puml` (fuente Pla
 
 ## Justificación del modelo
 
-- `cliente (1)` — `suscripcion (1)`: cada cliente tiene una sola suscripción y no existe sin él (composición, FK obligatoria y única).
+- `cliente (1)` — `suscripcion (1)`: cada cliente tiene una sola suscripción (FK obligatoria y única). Es asociación, no composición: la baja es lógica y la suscripción se conserva con su historial.
 - `suscripcion (0..N)` — `excepcion_comercial (0..1)`: una suscripción puede tener una excepción, y una misma excepción configurada puede usarse en varias suscripciones. La suscripción guarda la referencia.
 - `tarifa_rango (1)` — `revision_anual_tarifa (0..N)`: el tramo propuesto en cada revisión anual. La suscripción no guarda el tramo: guarda el precio acordado.
 - `cliente (1)` — `asignacion_cliente (0..N)`: un cliente acumula asignaciones a lo largo del tiempo. `usuario (1)` — `asignacion_cliente (0..N)`: un empleado ha llevado varios clientes.
@@ -126,7 +126,7 @@ Decisiones de diseño:
 - **Estado de la factura.** Un solo campo con los seis estados de las clases (borrador, emitida, pagada, anulada, rectificada, incobrable). «Pagada» solo significa cobro detectado o validado (FAC-02).
 - **Conceptos.** Una factura tiene varios conceptos (FAC-01). Como el catálogo puede cambiar sin alterar facturas antiguas (RNG-14), cada línea guarda una copia de la descripción, el precio y el impuesto.
 - **Notificación.** Una tabla con `tipo`, porque correo, WhatsApp y notificación interna comparten casi todas las columnas. Las columnas específicas son nulas para los demás tipos.
-- **Movimiento.** Base de la auditoría no editable (AUD-01): solo se insertan filas. Las 14 subclases tienen atributos propios, así que cada una tiene su tabla.
+- **Movimiento.** Base de la auditoría no editable (AUD-01): solo se insertan filas. Se mantiene la jerarquía (opción A): `Movimiento` lleva `tipo` como discriminador y las 14 subclases tienen atributos propios, así que cada una tiene su tabla. `TipoMovimiento` tiene los 14 valores, incluido `ASIGNACIONDESASIGNACIONCONTACTO`. El detalle de qué aporta cada subclase está en `diagrama_clases.md`; si una subclase futura solo añadiera el tipo, iría como fila de `movimiento` y no como tabla nueva.
 - **Excepción comercial.** Es una configuración del sistema que la suscripción referencia. Ya no es una composición de la suscripción.
 - **Cliente.** Clave propia y NIF/CIF único, para que las referencias no se rompan si se reactiva una ficha.
 - **Ajustes y filtros.** Tabla clave-valor para añadir parámetros sin cambiar el esquema. Los filtros guardados van como filas de esta tabla.
@@ -147,6 +147,32 @@ La notación gráfica no valida estas reglas, por eso se describen aquí:
 - `factura_rectificativa`, las subclases de `tarea` y las de `movimiento`: su clave primaria es también FK de la tabla general.
 - `movimiento` y sus subtablas son de solo inserción: la aplicación solo hace `INSERT` y `SELECT` (AUD-01).
 - Reglas que se validan en el gestor, no en la base de datos: cada cliente activo tiene al menos un contacto de facturación activo (RB-16), cada contacto tiene al menos un canal consentido y una factura emitida no se modifica, se corrige con una rectificativa (RB-02, FAC-06).
+
+### Ciclo de vida del estado de la factura
+
+El estado es un solo campo (`CHECK` con sus seis valores) y no cambia libremente: cada paso lo produce una operación concreta de `Factura` o de `GestorFacturas`, y ninguna otra operación lo escribe.
+
+| Desde | Hasta | Operación que lo permite | Condición |
+|---|---|---|---|
+| — | BORRADOR | `GestorFacturas.crearBorrador` | la factura aún no tiene número ni periodo asignado |
+| BORRADOR | — (borrada) | `GestorFacturas.eliminarBorrador` | único borrado físico del sistema: solo un borrador que nunca se emitió |
+| BORRADOR | EMITIDA | `Factura.emitir(fechaEmision)` | la factura tiene al menos un concepto y recibe su número de serie |
+| EMITIDA | PAGADA | `Factura.marcarPagada()` | cobro detectado o conciliación validada (FAC-02, PAG-02) |
+| EMITIDA | RECTIFICADA | `Factura.marcarRectificada()` | solo desde `GestorFacturas.rectificarFactura`, que crea la rectificativa |
+| EMITIDA | INCOBRABLE | `Factura.marcarIncobrable()` | impago declarado; conserva número y deuda |
+| EMITIDA | ANULADA | `Factura.anular()` | anulación con motivo; conserva número y no libera la serie |
+| PAGADA | EMITIDA | pendiente de nombrar en el diagrama (C8b) | deshacer la conciliación de un cobro |
+
+Guardas que cierran la vía de modificar una factura emitida:
+
+- `GestorFacturas.anyadirConcepto` y `GestorFacturas.eliminarConcepto` solo se aceptan con la factura en BORRADOR; `Factura.esEditable()` es exactamente esa comprobación. Son la única vía por la que se podría alterar el importe de una factura ya emitida, y queda cerrada.
+- `rectificarFactura` es la única salida de EMITIDA que genera otra factura en lugar de cambiar solo el estado; la original no se toca y solo pasa a RECTIFICADA.
+- `factura_original_id` (atributo `idFacturaOriginal` en `Factura_Rectificada`) es el enlace explícito entre la rectificativa y la original.
+- ANULADA, RECTIFICADA e INCOBRABLE son finales para esa factura; el único estado que se puede deshacer es PAGADA, y solo por reversión de la conciliación.
+
+`marcarPagada()` y `marcarIncobrable()` no son alternativas: PAGADA cierra la factura porque el cobro se detectó o se validó; INCOBRABLE la deja emitida, con número y deuda, para seguir reclamando. Se conservan las dos operaciones.
+
+La anulación no tiene caso de uso propio. `Factura.anular()` es una operación administrativa que no aparece entre los 31 CU; el equipo descarta crear un CU-32 y la transición queda documentada solo en esta tabla.
 
 ## Trazabilidad
 
