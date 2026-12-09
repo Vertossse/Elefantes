@@ -26,8 +26,17 @@ A partir de ahí, nuestro equipo realiza el **análisis y diseño** de un sistem
 ## Estructura del repositorio
 
 ```
-├── doc/        # Artefactos finales (PDF)
-├── doc/src/    # Fuentes editables (.md, .pu)
+├── entrega1-actualizada/
+│   ├── informe/        # PDF definitivos de la Entrega 1 (requisitos, casos de uso, Scrum 1)
+│   └── fuentes/        # Fuentes (.md, .puml)
+├── entrega2/
+│   ├── informe.md          # Memoria principal (fuente de informe-final.pdf)
+│   ├── informe_scrum.md    # Informe Scrum de la Entrega 2
+│   ├── cambios_entrega1.md # Cambios respecto a la Entrega 1
+│   ├── diagramas/          # Fuentes .puml (ER, clases, arquitectura, secuencias/)
+│   ├── documentacion/      # Documentación de cada artefacto (.md)
+│   └── evidencias/         # PDF de los diagramas y del informe Scrum
+├── informe-final.pdf       # Memoria principal de la Entrega 2
 ├── README.md
 └── .gitignore
 ```
@@ -38,7 +47,7 @@ Para acceder al proyecto de forma local:
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/vertosofficial/Elefantes.git
+git clone https://github.com/Vertossse/Elefantes.git
 
 # Entrar en el directorio
 cd Elefantes
