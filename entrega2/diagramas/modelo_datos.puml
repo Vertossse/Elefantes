@@ -187,7 +187,7 @@ package "Facturacion" #FDECEC {
   entity factura_rectificativa {
     * factura_id : BIGINT <<PK,FK>>
     --
-    * factura_original_id : BIGINT <<FK>>
+    * factura_original_id : BIGINT <<FK,UK>>
     * motivo_rectificacion : TEXT
     * importe_ajustado : NUMERIC(12,2)
   }
@@ -216,7 +216,7 @@ package "Cobros" #F3ECFA {
   entity conciliacion_cobro {
     * id : BIGINT <<PK>>
     --
-    * movimiento_cobro_id : BIGINT <<FK,UK>>
+    * movimiento_cobro_id : BIGINT <<FK>>
     * factura_id : BIGINT <<FK>>
     * tipo : VARCHAR(10)
     * discrepancia_importe : NUMERIC(12,2)
@@ -325,7 +325,7 @@ package "Movimientos y notificaciones" #EFEFEF {
     detalle : TEXT
   }
   entity envio_comunicacion {
-    * movimiento_id : BIGINT <<PK,FK>>
+    * id : BIGINT <<PK>>
     --
     * notificacion_id : BIGINT <<FK>>
     factura_id : BIGINT <<FK>>
@@ -462,7 +462,7 @@ factura ||--o{ factura_concepto : factura
 concepto ||--o{ factura_concepto : concepto
 factura ||--o| factura_rectificativa : factura
 factura ||--o{ factura_rectificativa : factura_original
-movimiento_cobro ||--o| conciliacion_cobro : movimiento_cobro
+movimiento_cobro ||--o{ conciliacion_cobro : movimiento_cobro
 factura ||--o{ conciliacion_cobro : factura
 tarea ||--o| delegacion_temporal : tarea
 cliente ||--o{ delegacion_temporal : cliente
@@ -483,7 +483,6 @@ factura |o--o{ incidencia_facturacion : factura
 incidencia_facturacion ||--o{ comentario_incidencia : incidencia
 usuario ||--o{ notificacion : usuario_responsable
 usuario |o--o{ movimiento : usuario
-movimiento ||--o| envio_comunicacion : movimiento
 notificacion ||--o{ envio_comunicacion : notificacion
 factura |o--o{ envio_comunicacion : factura
 contacto ||--o{ envio_comunicacion : contacto
@@ -522,11 +521,25 @@ note bottom of factura
   UNIQUE (suscripcion_id, mes_facturado) si tipo = RECURRENTE
   estado: BORRADOR, EMITIDA, PAGADA, ANULADA, RECTIFICADA, INCOBRABLE
   En borrador: numero_serie_completo nulo
+  Inmutabilidad: trigger BEFORE UPDATE/DELETE en factura y factura_concepto;
+  si no es BORRADOR solo pueden cambiar estado, recibir_notificaciones y version
+  Numeracion sin huecos: contador de serie bloqueado (FOR UPDATE) en la transaccion de emision
 end note
 
 note bottom of movimiento
-  14 tipos, cada uno con su tabla
+  13 tipos, cada uno con su tabla hija
   Solo INSERT y SELECT para la aplicacion
+  envio_comunicacion no es un movimiento (su estado cambia)
+end note
+
+note bottom of conciliacion_cobro
+  Indice unico parcial: UNIQUE (movimiento_cobro_id) WHERE estado = 'CONCILIADO'
+  (un cobro tiene como maximo una conciliacion vigente; tras REVERTIDO se puede reconciliar)
+end note
+
+note bottom of factura_rectificativa
+  Rectificacion por sustitucion: importe_ajustado = total rectificativa - total original
+  UNIQUE (factura_original_id): una factura se rectifica una sola vez
 end note
 
 note bottom of tarea

@@ -11,12 +11,12 @@
 ' Criterio de union:
 '   - Los cuatro diagramas comparten los mismos nodos fisicos (PC, servidor
 '     de aplicacion, servidor de BD y servidor de respaldo) y los mismos
-'     servicios externos (correo y WhatsApp). Se declaran UNA sola vez.
+'     servicios externos (correo, WhatsApp, pasarela de pago y API de la empresa). Se declaran UNA sola vez.
 '   - La vista de componentes del bloque 3 se integra dentro del artefacto
 '     turbine-app: los gestores de los cuatro bloques conviven en la misma
 '     capa de control, con sus repositorios, filtros y servicios de soporte.
-'   - El esquema de datos se unifica en una sola base PostgreSQL de 30
-'     tablas: la del bloque 2 (12), la del bloque 4 (30) y las compartidas.
+'   - El esquema de datos se unifica en una sola base PostgreSQL de 43
+'     tablas: las de los cuatro bloques y las compartidas.
 '   - El "Reloj del sistema" (actor del bloque 3) y el Reloj desplegado en
 '     el servidor de aplicacion (bloques 2 y 4) son la misma instancia.
 '
@@ -58,13 +58,12 @@ node "Servidor de aplicacion" <<servidor>> as APP {
         component "GestorSuscripciones" as GS
         component "GestorFacturas" as GF
         component "GestorAprobaciones" as GAP
-        component "GestorExcepciones" as GEX
         component "GestorCobros" as GCO
         component "GestorMovimientos" as GM
-        component "GestorTrabajo / GestorTareas" as GT
+        component "GestorTareas" as GT
         component "GestorNotificaciones" as GN
         component "GestorInformes" as GI
-        component "GestorSistema / GestorPeriodos" as GSI
+        component "GestorSistema" as GSI
       }
 
       package "Persistencia y soporte" as INFRA {
@@ -82,26 +81,30 @@ node "Servidor de aplicacion" <<servidor>> as APP {
 
 node "Servidor de base de datos" <<servidor>> as DB {
   node "PostgreSQL" <<entorno de ejecucion>> as PG {
-    artifact "esquema turbine\n(30 tablas: clientes, facturacion,\ncontratos, cobros, seguimiento,\nnotificaciones y sistema)" as ESQ
+    artifact "esquema turbine\n(43 tablas: clientes, facturacion,\ncontratos, cobros, seguimiento,\nnotificaciones y sistema)" as ESQ
   }
 }
 
 node "Servidor de respaldo" <<servidor>> as BK {
   node "PostgreSQL" <<entorno de ejecucion>> as PG2 {
-    artifact "copia de seguridad" as COPIA
+    artifact "copia diaria +\narchivado continuo de WAL" as COPIA
   }
 }
 
 node "Servicio de correo" <<externo>> as MAIL
 node "Servicio de WhatsApp" <<externo>> as WA
+node "Pasarela de pago (Stripe) / banco" <<externo>> as PAGO
+node "Sistema externo de la empresa" <<externo>> as EXT
 
 ' --- Conexiones entre nodos (comunes a los cuatro diagramas) ---------------
 EMP --> UI : utiliza
 PC -- APP : HTTPS
 APP -- DB : SQL (TCP)
-DB -- BK : replicacion / backup
+DB -- BK : copia de seguridad + WAL\n(recuperacion de datos, no alta disponibilidad)
 APP -- MAIL : SMTP
 APP -- WA : HTTPS (API)
+APP -- PAGO : HTTPS (API)
+EXT -- APP : HTTPS (API) [CU-31]
 
 ' --- Conexiones internas de la vista de componentes ------------------------
 UI --> FI : crea interfaz por rol
@@ -117,6 +120,8 @@ RELOJ ..> GCO : recordatorios y conciliacion [CU-18, CU-20]
 RELOJ ..> GT : revisiones y caducidades [CU-09, CU-03]
 GCO ..> MAIL : avisos de impago [REC-01]
 GCO ..> WA : avisos de impago [REC-01]
+GCO ..> PAGO : consulta de cobros [CU-20]
+EXT ..> GSI : consultas por API [CU-31]
 GN ..> MAIL : notificaciones Correo [NOT-01, ENV-01]
 GN ..> WA : notificaciones WhatsApp [ENV-02]
 GAP ..> AUTH : separacion de funciones [APR-02]
@@ -134,10 +139,10 @@ note right of TAPP
   **Control (BCE) - todos los bloques**
   GestorAcceso, GestorClientes, GestorEmpleados (B1)
   GestorSuscripciones, GestorAprobaciones, GestorCobros,
-  GestorTrabajo, GestorMovimientos (B2)
-  GestorFacturas, GestorExcepciones (B3)
+  GestorMovimientos (B2)
+  GestorFacturas (B3; las excepciones las aplica GestorAprobaciones)
   GestorTareas, GestorNotificaciones, GestorInformes,
-  GestorSistema / GestorPeriodos (B4)
+  GestorSistema (B4, incluye periodos)
   **Dominio (entidades)**
   Cliente, Usuario, Suscripcion, TarifaRango,
   ExcepcionComercial, Factura, Conciliacion, Tarea,
@@ -160,7 +165,7 @@ note bottom of INFRA
 end note
 
 note bottom of ESQ
-  **Esquema turbine (30 tablas)**
+  **Esquema turbine (43 tablas)**
   B1: usuario, cliente, contacto, asignacion, etiqueta, importacion.
   B2: suscripcion, tarifa_rango, excepcion_comercial,
   movimiento_cobro, conciliacion_cobro, tarea,
