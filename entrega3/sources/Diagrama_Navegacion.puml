@@ -1,0 +1,250 @@
+@startuml
+
+state "Pantalla de Login" as PaqueteLogin {
+  state "UI-01 Pantalla de Login" as Login 
+  state "UI-01.5 Pantalla Recuperar Contraseña" as Recuperar
+  state "UI-01.Especial Pantalla Reestablecer Contraseña" as Reestablecer
+  Login --> Recuperar : Recuperar la contraseña 
+  Reestablecer --> Login : Iniciar Sesión con la Nueva Contraseña 
+}
+[*] --> Login : Acceder a la Aplicación mediante un navegador web
+[*] --> Reestablecer : Acceder por el enlace seguro desde el correo
+
+state "UI-02 Intefaz Principal" as Interfaz {
+  state "UI-02.2 y UI-02.3 Interfaces Administradores" as Interfaz_ADS {
+    state "UI-02.2 Interfaz Administrador" as Interfaz_AD
+    state "UI-02.3 Interfaz Super Administrador" as Interfaz_SA
+  }
+  state "UI-02.1 Interfaz Usuario Operativo" as Interfaz_UO
+}
+note top of Interfaz 
+Se ha establecido en el documento que es posible volver a la Interfaz desde cualquier punto, exceptuando
+las Pantallas enfocadas en rellenar Datos, informar de Un resultado o confirmar una operación, pero desde 
+todas las pantallas principales, y que no solo una ventana espontánea que existe solo para una operación
+concreta, esta opción está habilitada, por tanto, con el fin de aumentar la Legibilidad, se omitiran todas 
+las flechas que referencien este atajo. Lo mismo se puede decir de los atajos a la Ficha del empleado y la 
+Ventana de cerrar Sesión, que cumplen las mismas condiciones que la Interfaz en este sentido. Aunque algunos 
+ejemplos de este tipo de Flechas que se podrían haber puesto son:
+Bandeja de Entrada --> Interfaz/Ficha/Cerrar Sesion : Atajo a la Pantalla Correspondiente
+Ajustes --> Interfaz/Ficha/Cerrar Sesion : Atajo a la Pantalla Correspondiente
+DashBoard --> Interfaz/Ficha/Cerrar Sesion : Atajo a la Pantalla Correspondiente
+end note 
+
+Login --> Interfaz : Iniciar Sesión y acceder a la Interfaz Correspondiente 
+
+state "UI-03 Pantalla Cerrar Sesión" as Cierre 
+Interfaz --> Cierre : Cerrar Sesión 
+Cierre --> Login : Volver a la Pantalla de Inicio
+
+state "UI-04 Pantalla de Resultados" as Resul {
+  state "UI-04.1 Pantalla de Validación Incorrecta" as valNot
+  state "UI-04.2 Pantalla Operación Exitosa" as Exito 
+  state "UI-04.3 Pantalla Error Base de Datos" as ErrorBD
+  state "UI-04.4 Pantalla Confirmación" as Confirmacion
+}
+
+note top of Resul {
+  Estas pantallas pueden ser llamadas desde Múltiples Módulos del sistema,
+  y la variedad concreta de pantallas que cada uno puede llamar es diferente
+  pero sigue un estándar que de la gran mayoría de operaciones pide confirmar,
+  las que validan pueden llamar a UI-04.2 y según si la operación es inmediata
+  o no se puede llamar a UI-04.2 o UI-04.3, así que en las relaciones se pondrá
+  solo el nombre General, Resul, y en la descripción se indicará a cuales se 
+  puede llamar 
+}
+
+state "UI-05 Pantalla Registros" as Reg {
+  state "UI-05.1 Pantalla Registro Clientes" as RegCliente
+  state "UI-05.2 Pantalla Registro Empleados" as RegEmpleado 
+}
+
+Reg --> Resul : Confirmar y obtener Resultado 
+Interfaz_ADS --> Reg : Registrar un Cliente o un Empleado 
+
+state "UI-06 Pantalla Factura Puntual" as FactPuntu
+FactPuntu --> Resul : Confirmar y Obtener Resultado 
+
+state "UI-07 Pantalla Registro Informes" as RegInforme
+RegInforme --> Resul : Confirmar y Obtener Resultado 
+
+state "UI-08 Pantalla de Busqueda" as Busqueda {
+  state "UI-08.1 Pantalla de Clientes" as BusClientes 
+  note top of BusClientes
+  A la que se accede por defecto
+  end note 
+  state "UI-08.2 Pantalla de Facturas" as BusFacturas
+  state "UI-08.3 Pantalla de Tareas" as BusTareas 
+  state "UI-08.4 Pantalla de Informes" as BusInformes
+  state "UI-08.5 Pantalla de Movimientos" as BusMovimientos 
+  state "UI-08.6 Pantalla de Empleados" as BusEmpleado
+  note top of BusEmpleado
+  Esta pantalla solo estará habilitada en 
+  las Interfaces de los Administradores
+  end note
+}
+
+Interfaz --> Busqueda : Acceder a la Pantalla de Búsqueda (Por defecto la de Clientes)
+Busqueda --> Busqueda : Cambiar se tipo de Pantalla de Búsqueda (A la de Empleados solo los Administradores)
+
+state "UI-09 Historiales" as Histo {
+  state "UI-09.1 a UI-09.6 Historiales Comunes" as HistoCom {
+    state "UI-09.1 Historial de Clientes" as HistoClientes
+    state "UI-09.2 Historial de Facturas" as HistoFacturas 
+    state "UI-09.3 Historial de Tareas" as HistoTareas 
+    state "UI-09.4 Historial de Informes" as HistoInformes
+    state "UI-09.5 Historial de Movimientos" as HistoMovimientos 
+    state "UI-09.6 Historial de Empleados" as HistoEmpleados
+  }
+
+  state "UI-09.Especial Historial de Errores" as HistoErrores
+}
+
+Busqueda --> HistoCom : Obtener un Historial del mismo tipo que la Búsqueda tras realizar esta
+HistoFacturas --> FactPuntu : Crear una Nueva Factura Puntual 
+HistoCom --> HistoCom : Refiltrar el Historial Obtenido 
+
+state "UI-10  Fichas" as Fich {
+  state "UI-10.1 a UI-10.6 Fichas Comunes" as FichaCom {
+    state "UI-10.1 Ficha Cliente" as FichCliente
+    state "UI-10.2 Ficha Factura" as FichFactura 
+    state "UI-10.3 Ficha Tarea" as FichTarea 
+    state "UI-10.4 Ficha Informe" as FichInforme 
+    state "UI-10.5 Ficha Movimiento" as FichMovimiento 
+    state "UI-10.6 Ficha Empleado" as FichEmpleado
+    note top of FichEmpleado 
+    Cada empleado puede acceder a su propia ficha, pero 
+    los Usuarios Operativos no pueden buscar fichas ni
+    historiales de otros Empleados
+    end note  
+  }
+
+  state "UI-10.11 a UI-10.13 Fichas Especiales" as FichEsp {
+    state "UI-10.11 Ficha Financiera Extendida" as FichFinExten 
+    state "UI-10.12 Ficha Ajuste Puntual" as FichAjusPunt
+    state "UI-10.13 Ficha Periodo Administrativo" as FichAdministrativa
+  }
+}
+
+state "Vistas Ficha Cliente" as VisCliente {
+  state "UI-10.1.1 Ventana Datos" as VentDatos
+  state "UI-10.1.2 Ventana Suscripción" as VentSus
+  state "UI-10.1.3 Ventana Facturas" as VentFacturas
+  state "UI-10.1.4 Ventana Incidencia e Informes" as VentIncidencias
+}
+HistoCom --> FichCom : Acceder a las Fichas del Historial Obtenido
+FichCliente --> VisCliente : Acceder a los Componentes de la Ficha 
+VisCliente --> VisCliente : Cambiar de Sección en la Ficha 
+VentFacturas --> HistoFacturas : Mirar el Historial de Facturas Pendientes
+VentFacturas --> FactPuntu : Crear una Factura Puntual
+VentIncidencias --> HistoTareas : Ver el Historial de Incidencias 
+VentIncidencias --> RegInforme : Generar un Nuevo Informe sobre el Cliente 
+Interfaz --> FichEmpleado : Acceder a la Ficha del Empleado 
+FichInforme --> Resul : Confirmar Exportación y Descarga 
+FichTareas --> Resul : Elegir la Acción y Confirmar 
+VisDatos --> Resul : Confirmar el anonimato del Contacto
+FichCliente --> Resul : Confirmar la Baja del Cliente  
+
+state "UI-11 Pantalla Modificación" as Modifi {
+  state "UI-11.1 a UI-11.4 Modificaciones Comunes" as ModCom {
+    state "UI-11.1 Pantalla Modificación Cliente" as ModCliente
+    state "UI-11.2 Pantalla Modificación Factura" as ModFactura
+    state "UI-11.3 Pantalla Modificación Tarea" as ModTarea
+    state "UI-11.4 Pantalla Modificación Empleado" as ModEmpleado
+  }
+
+  state "UI-11.EXtra Pantalla Rectificación Factura" as RecFactura 
+  state "UI-11.11 Pantalla Modificación Ajuste Puntual" as ModAjusPunt
+} 
+FichaCom --> Modifi : Modificar la Ficha Correspondiente
+FichFactura --> RecFactura : Rectificar Una Factura 
+FichFactura --> RegInforme : Crear un Informe sobre la Factura 
+Modifi --> Resul : Pedir Confirmación y Validación
+
+state "UI-12 Pantalla de Revisión Anual" as RevAnual
+VentSus --> RevAnual
+FichFactura --> InciDispu : Crear Una Incidencia o Una Disputa 
+FichFactura --> Resul : Confirmar la Descarga de la Factura o del Borrado
+FichAdministrativa --> Resul : Confirmar el Cierre o Reapertura 
+RevAnual --> Resul : Pedir Confirmación y Validación 
+
+state "Modulo de Notificaciones" as Notis {
+  state "UI-13 Bandeja de Entrada" as Bandeja
+  state "UI-14 Notificaciones" as Notificaciones {
+    state "UI-14.01 Notificación Informativa" as NotInfo
+    state "UI-14.02 Notificación a Aprobar" as NotAprobar
+    state "UI-14.03 Notificación con Tarea" as NotTarea
+  }
+}
+
+Interfaz --> Bandeja : Acceder a la Bandeja de Entrada 
+Bandeja --> Notificaciones : Acceder a una Notificación
+NotAprobar --> Resul : Confirmar la Aprobación 
+
+state "Módulo de las Tareas" as ModTareas {
+  state "Incidencia y Disputa" as InciDispu {
+  state "UI-15 Ventana Incidencia" as VentInci 
+  state "UI-16 Ventana Disputa" as VentDispu
+  }
+  state "Conciliaciones" as Concil {
+    state "UI-17 Ventana Conciliación" as VentConci
+    state "UI-17.5 Ventana Reversión Conciliación" as VentRevConci 
+  }
+}
+
+NotTarea --> ModTareas : Acceder a la Ventanas de Tareas que la Notifiación ofrece
+Intefaz --> InciDispu : Crear una Incidencia y Disputa desde la Interfaz
+InciDispu --> Resul : Validar y Confirmar 
+Concil --> Resul : Validar y Confirmar 
+Interfaz_ADS --> VentConci : Conciliar un Cobro 
+
+state "Pantallas Fundamentales del Sistema" as SisFundamental {
+  state "UI-18 DashBoard Financiero" as DashFinan
+  state "UI-19 Tabla de Salud" as Salud {
+    state "UI-19.1 Pantalla Errores" as PantErrores 
+    state "UI-19.2 Pantalla Movimientos" as MovGlobales
+    state "UI-19.3 Pantalla Auditorías" as PantAuditorias
+  }
+}
+
+Interfaz_SA --> SisFundamental : Acceder a las Pantallas Fundamentales
+DashFinan --> FichFinExten : Ver un dato Financiero en profundidad
+Salud --> Salud : Cambiar de Sección en la Tabla de Salud 
+PantErrores --> HistoErrores : Ver el Historial de Errores en Profundidad
+MovGlobales --> HistoMovimientos : Ver el Historial de Movimientos en Profundidad 
+PantAuditorias --> HistoTareas : Ver los Resultados de las Auditorias en Profundidad 
+
+state "UI-20 Pantalla de Trabajo Diario" as Diario
+
+Interfaz --> Diario : Revisar la Pantalla de Trabajo Diario
+Diario --> Historial : Revisar los Historiales de la Pantalla de Trabajo Diario  
+
+state "UI-21 Modulo de Ajustes del Sistema" as Ajustes {
+  state "UI-21.1 Pantalla Ajustes Generales" as AjustesGenerales 
+  state "UI-22.2 Registro Ajustes Puntuales" as RegPuntu
+  state "UI-22.3 Pantalla Festivos y Filtros" as FestFiltro
+  state "UI-22.4 Registro Periodos Administrativos" as RegAdministrativos
+}
+
+Interfaz_SA --> Ajustes : Acceder a los Ajustes del Sistema 
+Ajustes --> Ajustes : Cambiar de sección en los Ajustes 
+RegPuntu --> FichAjusPunt : Revisar un ajuste puntual 
+RegAdministrativos --> FichAdministrativa : Revisar un Periodo Administrativo 
+
+state "UI-22 Modulo de Modificación de Ajustes" as ModAjustes {
+  state "UI-22.1 Pantalla Modificación Ajustes Implícitos" as ModGenerales
+  state "UI-22.2 Pantalla Modificación Ajustes Puntuales" as ModRegPuntu
+  state "UI-22.3 Pantalla Modificación Filtros y Festivos" as ModFestFilt
+}
+
+Ajustes --> ModAjustes : Modificar los ajustes 
+ModRegPuntu --> ModAjusPunt : Modificar un Ajuste Puntual
+
+state "UI-23 Pantalla Importación" as Import
+Interfaz_ADS --> Import 
+
+state "UI-24 Vista Previa Facturas" as VistPrev 
+FichFactura --> VistPrev
+
+
+
+@enduml 
