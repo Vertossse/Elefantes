@@ -232,6 +232,17 @@ El desarrollo del diseño del sistema para la Entrega 2 se ejecutó bajo la meto
   - *Casos de Uso → Secuencias / Clases:* Conforme (verificado el 08/11/2026).
 - **Tablero de gestión y repositorio auditable:** Alojado en GitHub: `https://github.com/Vertossse/Elefantes/tree/main`.
 
+### Indicadores del proceso
+
+| Indicador | Valor | Referencia en el PDF Scrum |
+| :--- | :--- | :--- |
+| Sprints | Dos: 28/10/2026-10/11/2026 y 11/11/2026-27/11/2026 | p. 1 y p. 5 |
+| Reuniones y esfuerzo | Cinco reuniones y 8 h 45 min en total: 1:45 el 28/10, 4:15 entre el 04/11 y el 08/11, 1:00 el 18/11 y 1:45 el 24/11 | p. 3 y p. 6 |
+| Cierre de tareas | En el Sprint Planning las cuatro tareas del Sprint 1 figuran en proceso; el acta del 24/11 cierra las tres tareas de revisión y el Sprint 2 termina con todas las tareas planificadas | p. 2 y p. 6 |
+| Verificación cruzada | Tres comprobaciones (clases-ER, clases-secuencias, CU-secuencias), las tres conformes y sin incidencias | p. 10 y p. 11 |
+
+Las capturas del tablero llevan fecha y hora: 11/11/2026 a las 16:40 para el Sprint Planning (p. 4) y 27/11/2026 para la Retrospective (p. 7, con los metadatos en p. 8). Cada una identifica las tareas y sus responsables y se corresponde con el sprint que se está cerrando.
+
 ---
 
 ## 8. Conclusiones y referencias

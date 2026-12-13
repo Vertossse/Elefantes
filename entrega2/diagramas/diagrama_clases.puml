@@ -412,14 +412,23 @@ package ClasesMovimiento {
       class RegistroTarea <<entity>> {
         -tareaRegistrada : Tarea 
       }
+
+      CierrePeriodoAdministrativo --|> Movimiento
+      AltaBajaCliente --|> Movimiento
+      AltaBajaEmpleado --|> Movimiento
+      AsignacionDesasigancionCliente --|> Movimiento
+      AsignacionDesasignacionContacto --|> Movimiento
+      GeneracionFactura --|> Movimiento
+      RectificacionFactura --|> Movimiento
+      GeneracionInforme --|> Movimiento
+      AplicarExcepcionComercial --|> Movimiento
+      RegistroCobro --|> Movimiento
+      RegistroTarea --|> Movimiento
     }
     note right of ClasesOtrosMovimientos
-      Todas las clases de este paquete heredan
-      de la clase Movimiento y no se pondrán por
-      el momento todas esas flechas para simplicar
-      el diagrama, pero se entiende que toda clase
-      no enumeradas dentro del paquete 
-      SubclasesMovimiento hereda de Movimiento
+      Estas once clases heredan de Movimiento, igual que las tres
+      de SubclasesMovimiento: catorce subclases, una por cada valor
+      de TipoMovimiento (ver diagrama_clases.md, jerarquías).
     end note 
   }
 }

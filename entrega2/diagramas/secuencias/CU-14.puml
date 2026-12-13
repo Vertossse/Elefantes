@@ -8,15 +8,15 @@ participant Reloj as R
 control GestorFacturas as G
 entity Suscripcion as S
 database RepositorioFacturas as RF
-entity FacturaRecurrente as F
+entity Factura_Recurrente as F
 
-R -> G : generarRecurrentes(mes)
-note over R, G : El día 1 del mes o al recuperar un proceso incompleto.
-loop Por cada suscripción del mes
+R -> G : generarRecurrentes(cliente)
+note over R, G : El día 1 del mes, cliente a cliente, o al recuperar un proceso incompleto.
+loop Por cada suscripción vigente del cliente
   G -> S : debeFacturarse(mes)
   S --> G : sí o no
   alt La suscripción debe facturarse
-    G -> RF : buscarRecurrente(suscripcion, mes)
+    G -> RF : buscarPorFiltrado(filtros: suscripción y mes)
     RF --> G : factura existente o sin coincidencia
     alt Factura ya emitida
       G -> G : conservar la emisión existente
@@ -24,7 +24,7 @@ loop Por cada suscripción del mes
       opt Todavía no hay borrador
         G -> S : calcularProrrateoPrimerMes()\nsi corresponde
         G -> F : recalcularTotales()
-        G -> RF : guardar(borrador recurrente)
+        G -> RF : agregar(borrador recurrente)
       end
       note over G, RF
         Una factura por suscripción y mesFacturado.

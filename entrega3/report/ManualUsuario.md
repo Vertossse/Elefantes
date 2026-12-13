@@ -631,5 +631,3 @@ Si el problema no aparece en la tabla, el primer contacto es el Administrador. L
 Quedan fuera del manual los casos de uso sin intervención del usuario: facturación recurrente (CU-14), recordatorios y avisos de impago (CU-18), conciliación automática (CU-20) y la consulta de la API (CU-31). El apartado 4.21 explica qué ocurre cuando la conciliación automática no puede resolver un cobro.
 
 Los apartados 2 y 4 cubren los casos de uso con pantalla propia: CU-01, CU-01.5, CU-02 a CU-13, CU-15 a CU-17, CU-19, CU-21 a CU-30.
-
-&nbsp;

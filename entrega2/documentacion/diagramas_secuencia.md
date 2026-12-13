@@ -426,7 +426,7 @@ Actores: Empresa. Requisitos: API-01, CLI-01, FAC-01 y USU-02.
 | `CU-10.puml` | CU-10 | `VentanaSuscripcion`, `GestorSuscripciones`, `GestorAprobaciones`, `ExcepcionComercial`, repositorios y auditoría |
 | `CU-11.puml` | CU-11 | `BandejaAprobaciones`, `VentanaAprobacion`, `GestorAprobaciones`, solicitudes, revisiones, usuarios y auditoría |
 | `CU-12_CU-13.puml` | CU-12 y CU-13 | Usuario, `GestorFacturas`, `AutenticadorValidador`, `FacturaPuntual`, `RepositorioFacturas`, `GestorMovimientos` |
-| `CU-14.puml` | CU-14 | `Reloj`, `GestorFacturas`, `Suscripcion`, `RepositorioFacturas`, `FacturaRecurrente` |
+| `CU-14.puml` | CU-14 | `Reloj`, `GestorFacturas`, `Suscripcion`, `RepositorioFacturas`, `Factura_Recurrente` |
 | `CU-15_CU-16.puml` | CU-15 y CU-16 | Usuario, `GestorFacturas`, `RepositorioFacturas`, `Factura`, `FacturaRectificativa`, `GestorMovimientos` |
 | `CU-17.puml` | CU-17 | Usuario, `EnvioComunicacion`, `IncidenciaFacturacion`, `GestorMovimientos` |
 | `CU-18.puml` | CU-18 | `Reloj`, gestores de cobros, sistema y notificaciones, repositorios, `Cliente`, `Contacto`, `Notificacion`, `EnvioComunicacion` |

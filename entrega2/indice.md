@@ -1,18 +1,20 @@
 # Índice del expediente - Entrega 2
 
-La Entrega 2 se compone de seis PDF. La memoria principal tiene 12 páginas y resume las decisiones; los cinco anexos de `entrega2/evidencias/` contienen los artefactos completos. Este índice dice qué PDF forman el expediente definitivo, cuántas páginas tiene cada uno y qué se evalúa en él.
+La Entrega 2 se compone de seis PDF. La memoria principal tiene 11 páginas y resume las decisiones; los cinco anexos de `entrega2/evidencias/` contienen los artefactos completos. Este índice dice qué PDF forman el expediente definitivo, cuántas páginas tiene cada uno y qué se evalúa en él.
 
 ## 1. Documentos de la entrega
 
 | Documento | Páginas | Tamaño | Ubicación | Contenido |
 | --- | --- | --- | --- | --- |
-| `informe-final.pdf` | 12 | 410 KB | raíz del repositorio | Memoria: cambios respecto a la Entrega 1, modelo físico (43 tablas), arquitectura de clases y componentes, patrones, roles y síntesis de decisiones |
-| `diagrama ER.pdf` | 3 | 218 KB | `entrega2/evidencias/` | Modelo entidad-relación: 43 entidades, claves y relaciones |
-| `diagrama clases.pdf` | 6 | 429 KB | `entrega2/evidencias/` | Diagrama de clases: responsabilidades, jerarquías, relaciones y reglas de negocio |
-| `diagrama arquitectura.pdf` | 4 | 242 KB | `entrega2/evidencias/` | Arquitectura por capas: nodos y conexiones, componentes por bloque y reglas transversales |
-| `diagrama secuencias.pdf` | 34 | 2,3 MB | `entrega2/evidencias/` | 34 diagramas de secuencia, uno por página, de CU-01 a CU-31, con sus variantes |
-| `informe_scrum.pdf` | 12 | 1,7 MB | `entrega2/evidencias/` | Informes de sprint, tablero y capturas de seguimiento |
-| **Total** | **71** | **5,2 MB** |  |  |
+| `informe-final.pdf` | 11 | 395 KB | raíz del repositorio | Memoria: cambios respecto a la Entrega 1, modelo físico (43 tablas), arquitectura de clases y componentes, patrones, roles, indicadores del proceso y síntesis de decisiones |
+| `diagrama ER.pdf` | 1 | 192 KB | `entrega2/evidencias/` | Modelo entidad-relación: 43 entidades, claves y relaciones, en una sola hoja |
+| `diagrama clases.pdf` | 3 | 132 KB | `entrega2/evidencias/` | Diagrama de clases: responsabilidades, jerarquías, relaciones y reglas de negocio |
+| `diagrama arquitectura.pdf` | 1 | 85 KB | `entrega2/evidencias/` | Arquitectura por capas: nodos y conexiones, componentes por bloque y reglas transversales, en una sola hoja |
+| `diagrama secuencias.pdf` | 34 | 1,7 MB | `entrega2/evidencias/` | 34 diagramas de secuencia, uno por página, de CU-01 a CU-31, con sus variantes |
+| `informe_scrum.pdf` | 11 | 393 KB | `entrega2/evidencias/` | Informes de sprint, tablero y capturas de seguimiento |
+| **Total** | **61** | **2,9 MB** |  |  |
+
+Medidas tomadas sobre los PDF regenerados el 13/12/2026. El ER y la arquitectura ocupan una sola hoja; el diagrama de clases se reparte en tres páginas horizontales. Los seis PDF se han vuelto a generar desde sus fuentes: `informe-final.pdf` e `informe_scrum.pdf` desde los `.md`, los tres de diagramas desde PlantUML.
 
 ## 2. PDF canónicos y fuentes
 

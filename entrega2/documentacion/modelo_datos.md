@@ -161,7 +161,7 @@ El estado es un solo campo (`CHECK` con sus seis valores) y no cambia libremente
 | EMITIDA | RECTIFICADA | `Factura.marcarRectificada()` | solo desde `GestorFacturas.rectificarFactura`, que crea la rectificativa |
 | EMITIDA | INCOBRABLE | `Factura.marcarIncobrable()` | impago declarado; conserva número y deuda |
 | EMITIDA | ANULADA | `Factura.anular()` | anulación con motivo; conserva número y no libera la serie |
-| PAGADA | EMITIDA | pendiente de nombrar en el diagrama (C8b) | deshacer la conciliación de un cobro |
+| PAGADA | EMITIDA | `GestorCobros.revertirConciliacion(conciliacion, motivo, usuario)` | deshacer la conciliación de un cobro; el motivo queda registrado |
 
 Guardas que cierran la vía de modificar una factura emitida:
 
