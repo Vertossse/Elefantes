@@ -79,34 +79,34 @@ La interfaz se adapta a ordenador, tableta y teléfono, y mantiene en todos ello
 
 Las 26 operaciones de este apartado salen del catálogo de pantallas y de los casos de uso. La tabla indica quién puede realizarlas, el caso de uso del que proceden y las pantallas que intervienen.
 
-| Apartado | Operación | Perfil | Casos de uso | Pantallas |
-| :---- | :---- | :---- | :---- | :---- |
-| 4.1 | Consultar el trabajo del día | Todos | CU-22 | UI-02 |
-| 4.2 | Buscar clientes, facturas y otros elementos | Todos | CU-26 | UI-03 (buscador de la cabecera) |
-| 4.3 | Revisar las notificaciones | Todos | CU-10, CU-11, CU-13, CU-17 a CU-19, CU-23 | COMP-02 |
-| 4.4 | Consultar y modificar la ficha de un cliente | Todos | CU-05 | UI-04, MOD-02 |
-| 4.5 | Dar de baja a un cliente | Todos | CU-07 | UI-04, MOD-06 |
-| 4.6 | Solicitar una excepción comercial | Todos | CU-10 | UI-04 (pestaña Suscripción), MOD-02 |
-| 4.7 | Crear una factura puntual | Todos | CU-12 | UI-04, UI-11 |
-| 4.8 | Emitir una factura | Todos | CU-13 | UI-14.02, UI-33 |
-| 4.9 | Consultar una factura y descargar su PDF | Todos | CU-16 | UI-14.02 |
-| 4.10 | Reenviar una factura con envío fallido | Todos | CU-17 | UI-02, COMP-02 |
-| 4.11 | Registrar una incidencia o disputa | Todos | CU-19, CU-23 | MOD-05 |
-| 4.12 | Generar y exportar un informe | Todos | CU-25 | UI-04 o UI-14.02, MOD-04 |
-| 4.13 | Registrar un empleado | AD y SA | CU-02 | UI-02, UI-05.2&nbsp; |
-| 4.14 | Desactivar un empleado | AD y SA | CU-02.5 | UI-09.6, UI-10.06, UI-04-Especial&nbsp; |
-| 4.15 | Asignar, quitar o delegar clientes | AD y SA | CU-03, CU-03.5 | UI-10.01, UI-11.01&nbsp; |
-| 4.16 | Registrar un cliente y su suscripción | AD y SA | CU-04, CU-08 | UI-02 o UI-08, UI-05.1&nbsp; |
-| 4.17 | Importar clientes desde CSV | AD y SA | CU-06 | UI-02, UI-23&nbsp; |
-| 4.18 | Revisar el rango anual de un cliente | AD y SA | CU-09 | UI-02 o UI-10.01, UI-12&nbsp; |
-| 4.19 | Aprobar o rechazar solicitudes | AD y SA | CU-11 | UI-02, UI-13, UI-14.02&nbsp; |
-| 4.20 | Rectificar una factura emitida | AD y SA | CU-15 | UI-10.02, UI-11.Extra&nbsp; |
-| 4.21 | Conciliar un cobro a mano | Todos | CU-21 | UI-02, UI-17&nbsp; |
-| 4.22 | Gestionar los datos personales de un contacto | AD y SA | CU-30 | UI-10.01, UI-04-Especial&nbsp; |
-| 4.23 | Consultar el dashboard financiero | SA | CU-24 | UI-18, UI-10.11&nbsp; |
-| 4.24 | Supervisar el sistema | SA | CU-28 | UI-19 (UI-19.01 a UI-19.03)&nbsp; |
-| 4.25 | Configurar el sistema | SA | CU-27 | UI-21.01 a UI-21.03, UI-22&nbsp; |
-| 4.26 | Cerrar o reabrir un periodo administrativo | SA | CU-29 | UI-21.04, UI-10.13, UI-04-Especial&nbsp; |
+| Apartado | Operación                                     | Perfil  | Casos de uso                              | Pantallas                                |
+| :------- | :-------------------------------------------- | :------ | :---------------------------------------- | :--------------------------------------- |
+| 4.1      | Consultar el trabajo del día                  | Todos   | CU-22                                     | UI-02                                    |
+| 4.2      | Buscar clientes, facturas y otros elementos   | Todos   | CU-26                                     | UI-03 (buscador de la cabecera)          |
+| 4.3      | Revisar las notificaciones                    | Todos   | CU-10, CU-11, CU-13, CU-17 a CU-19, CU-23 | COMP-02                                  |
+| 4.4      | Consultar y modificar la ficha de un cliente  | Todos   | CU-05                                     | UI-04, MOD-02                            |
+| 4.5      | Dar de baja a un cliente                      | Todos   | CU-07                                     | UI-04, MOD-06                            |
+| 4.6      | Solicitar una excepción comercial             | Todos   | CU-10                                     | UI-04 (pestaña Suscripción), MOD-02      |
+| 4.7      | Crear una factura puntual                     | Todos   | CU-12                                     | UI-04, UI-11                             |
+| 4.8      | Emitir una factura                            | Todos   | CU-13                                     | UI-14.02, UI-33                          |
+| 4.9      | Consultar una factura y descargar su PDF      | Todos   | CU-16                                     | UI-14.02                                 |
+| 4.10     | Reenviar una factura con envío fallido        | Todos   | CU-17                                     | UI-02, COMP-02                           |
+| 4.11     | Registrar una incidencia o disputa            | Todos   | CU-19, CU-23                              | MOD-05                                   |
+| 4.12     | Generar y exportar un informe                 | Todos   | CU-25                                     | UI-04 o UI-14.02, MOD-04                 |
+| 4.13     | Registrar un empleado                         | AD y SA | CU-02                                     | UI-02, UI-05.2&nbsp;                     |
+| 4.14     | Desactivar un empleado                        | AD y SA | CU-02.5                                   | UI-09.6, UI-10.06, UI-04-Especial&nbsp;  |
+| 4.15     | Asignar, quitar o delegar clientes            | AD y SA | CU-03, CU-03.5                            | UI-10.01, UI-11.01&nbsp;                 |
+| 4.16     | Registrar un cliente y su suscripción         | AD y SA | CU-04, CU-08                              | UI-02 o UI-08, UI-05.1&nbsp;             |
+| 4.17     | Importar clientes desde CSV                   | AD y SA | CU-06                                     | UI-02, UI-23&nbsp;                       |
+| 4.18     | Revisar el rango anual de un cliente          | AD y SA | CU-09                                     | UI-02 o UI-10.01, UI-12&nbsp;            |
+| 4.19     | Aprobar o rechazar solicitudes                | AD y SA | CU-11                                     | UI-02, UI-13, UI-14.02&nbsp;             |
+| 4.20     | Rectificar una factura emitida                | AD y SA | CU-15                                     | UI-10.02, UI-11.Extra&nbsp;              |
+| 4.21     | Conciliar un cobro a mano                     | Todos   | CU-21                                     | UI-02, UI-17&nbsp;                       |
+| 4.22     | Gestionar los datos personales de un contacto | AD y SA | CU-30                                     | UI-10.01, UI-04-Especial&nbsp;           |
+| 4.23     | Consultar el dashboard financiero             | SA      | CU-24                                     | UI-18, UI-10.11&nbsp;                    |
+| 4.24     | Supervisar el sistema                         | SA      | CU-28                                     | UI-19 (UI-19.01 a UI-19.03)&nbsp;        |
+| 4.25     | Configurar el sistema                         | SA      | CU-27                                     | UI-21.01 a UI-21.03, UI-22&nbsp;         |
+| 4.26     | Cerrar o reabrir un periodo administrativo    | SA      | CU-29                                     | UI-21.04, UI-10.13, UI-04-Especial&nbsp; |
 
 Los permisos de la tabla siguen el catálogo de pantallas del diseño de la interfaz gráfica. Allí donde la especificación de casos de uso limita más un permiso, se mantiene esa limitación: por ejemplo, un Usuario Operativo no puede rectificar facturas (CU-15). Las pantallas que todavía no tienen boceto se describen por sus campos y por el lugar que ocupan en la navegación.
 
@@ -592,56 +592,56 @@ Los permisos de la tabla siguen el catálogo de pantallas del diseño de la inte
 
 ## 5\. Problemas frecuentes y ayuda
 
-| Problema | Qué puede hacer el usuario |
-| :---- | :---- |
-| El inicio de sesión falla con los datos correctos | Comprobar mayúsculas y el correo completo; si persiste, usar la recuperación de contraseña. La cuenta puede estar desactivada. |
-| No llega el correo de recuperación | Revisar la carpeta de correo no deseado y confirmar que la dirección es la de la cuenta. El enlace caduca a los 15 minutos; si ha pasado ese tiempo, pedir uno nuevo.&nbsp; |
-| Un cliente no aparece en la búsqueda | Comprobar que está asignado a la cartera del usuario. Un Usuario Operativo solo ve a sus clientes. |
-| Falta una opción que otros compañeros sí tienen | La opción depende del rol. Pedir al Administrador el cambio de rol si corresponde. |
-| Un campo aparece marcado al guardar | El mensaje dentro del formulario indica qué dato no es válido. Los datos ya introducidos se conservan para corregirlo. |
-| El sistema avisa de que la ficha se ha modificado | Otra persona ha guardado antes. Recargar la ficha y volver a aplicar los cambios. |
-| No se puede modificar una factura emitida | Es el comportamiento previsto. La corrección se hace con una rectificativa (apartado 4.20). |
-| La factura se emitió pero el cliente no la ha recibido | Abrir la incidencia de entrega desde el trabajo diario y reenviar (apartado 4.10). |
-| La factura queda pendiente de aprobación | El importe o el vencimiento requieren validación. Se emite al aprobarse (apartado 4.19). |
-| Un cobro no aparece como pagado | Puede estar esperando conciliación manual. Revisarlo en el apartado 4.21. |
-| Los recordatorios de una factura han desaparecido | La factura está en disputa o tiene los avisos pausados por una incidencia (apartado 4.11). |
-| No se puede cerrar o reabrir el periodo | Falta el permiso de los responsables de la empresa, o el periodo que se quiere reabrir supera la antigüedad máxima de reapertura configurada.&nbsp; |
-| Se cerró la pestaña sin guardar | Si se estaba creando una factura puntual, el sistema conserva un borrador automático que se puede recuperar. En el resto de formularios, los cambios no guardados se pierden.&nbsp; |
-| La pantalla se ve incompleta en el teléfono | Girar el dispositivo o ampliar la ventana. La interfaz se adapta al tamaño de la pantalla y mantiene las mismas opciones. |
+| Problema                                               | Qué puede hacer el usuario                                                                                                                                                          |
+| :----------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El inicio de sesión falla con los datos correctos      | Comprobar mayúsculas y el correo completo; si persiste, usar la recuperación de contraseña. La cuenta puede estar desactivada.                                                      |
+| No llega el correo de recuperación                     | Revisar la carpeta de correo no deseado y confirmar que la dirección es la de la cuenta. El enlace caduca a los 15 minutos; si ha pasado ese tiempo, pedir uno nuevo.&nbsp;         |
+| Un cliente no aparece en la búsqueda                   | Comprobar que está asignado a la cartera del usuario. Un Usuario Operativo solo ve a sus clientes.                                                                                  |
+| Falta una opción que otros compañeros sí tienen        | La opción depende del rol. Pedir al Administrador el cambio de rol si corresponde.                                                                                                  |
+| Un campo aparece marcado al guardar                    | El mensaje dentro del formulario indica qué dato no es válido. Los datos ya introducidos se conservan para corregirlo.                                                              |
+| El sistema avisa de que la ficha se ha modificado      | Otra persona ha guardado antes. Recargar la ficha y volver a aplicar los cambios.                                                                                                   |
+| No se puede modificar una factura emitida              | Es el comportamiento previsto. La corrección se hace con una rectificativa (apartado 4.20).                                                                                         |
+| La factura se emitió pero el cliente no la ha recibido | Abrir la incidencia de entrega desde el trabajo diario y reenviar (apartado 4.10).                                                                                                  |
+| La factura queda pendiente de aprobación               | El importe o el vencimiento requieren validación. Se emite al aprobarse (apartado 4.19).                                                                                            |
+| Un cobro no aparece como pagado                        | Puede estar esperando conciliación manual. Revisarlo en el apartado 4.21.                                                                                                           |
+| Los recordatorios de una factura han desaparecido      | La factura está en disputa o tiene los avisos pausados por una incidencia (apartado 4.11).                                                                                          |
+| No se puede cerrar o reabrir el periodo                | Falta el permiso de los responsables de la empresa, o el periodo que se quiere reabrir supera la antigüedad máxima de reapertura configurada.&nbsp;                                 |
+| Se cerró la pestaña sin guardar                        | Si se estaba creando una factura puntual, el sistema conserva un borrador automático que se puede recuperar. En el resto de formularios, los cambios no guardados se pierden.&nbsp; |
+| La pantalla se ve incompleta en el teléfono            | Girar el dispositivo o ampliar la ventana. La interfaz se adapta al tamaño de la pantalla y mantiene las mismas opciones.                                                           |
 
 Si el problema no aparece en la tabla, el primer contacto es el Administrador. Las incidencias que afectan a varias personas o al funcionamiento del sistema las revisa el Super Administrador desde la tabla de salud.
 
 ## 6\. Cobertura (anexo técnico breve)
 
-| Apartado | Operación | Caso de uso | Pantallas |
-| :---- | :---- | :---- | :---- |
-| 2 | Iniciar y cerrar sesión | CU-01, CU-01.5 | UI-01, COMP-01 |
-| 4.1 | Consultar el trabajo del día | CU-22 | UI-02 |
-| 4.2 | Buscar elementos | CU-26 | UI-03 (buscador de la cabecera) |
-| 4.3 | Revisar notificaciones | CU-10, CU-11, CU-13, CU-17 a CU-19, CU-23 | COMP-02 |
-| 4.4 | Consultar y modificar la ficha | CU-05 | UI-04, MOD-02 |
-| 4.5 | Dar de baja a un cliente | CU-07 | UI-04, MOD-06 |
-| 4.6 | Solicitar una excepción comercial | CU-10 | UI-04, MOD-02 |
-| 4.7 | Crear una factura puntual | CU-12 | UI-04, UI-11 |
-| 4.8 | Emitir una factura | CU-13 | UI-14.02, UI-33 |
-| 4.9 | Consultar una factura y su PDF | CU-16 | UI-14.02 |
-| 4.10 | Reenviar un envío fallido | CU-17 | UI-02, COMP-02 |
-| 4.11 | Registrar una incidencia o disputa | CU-19, CU-23 | MOD-05 |
-| 4.12 | Generar y exportar informes | CU-25 | UI-04 o UI-14.02, MOD-04 |
-| 4.13 | Registrar un empleado | CU-02 | UI-02, UI-05.2&nbsp; |
-| 4.14 | Desactivar un empleado | CU-02.5 | UI-09.6, UI-10.06, UI-04-Especial&nbsp; |
-| 4.15 | Asignar, quitar o delegar clientes | CU-03, CU-03.5 | UI-10.01, UI-11.01&nbsp; |
-| 4.16 | Registrar un cliente y su suscripción | CU-04, CU-08 | UI-02 o UI-08, UI-05.1&nbsp; |
-| 4.17 | Importar clientes desde CSV | CU-06 | UI-02, UI-23&nbsp; |
-| 4.18 | Revisar el rango anual | CU-09 | UI-02 o UI-10.01, UI-12&nbsp; |
-| 4.19 | Aprobar o rechazar solicitudes | CU-11 | UI-02, UI-13, UI-14.02&nbsp; |
-| 4.20 | Rectificar una factura emitida | CU-15 | UI-10.02, UI-11.Extra&nbsp; |
-| 4.21 | Conciliar un cobro a mano | CU-21 | UI-02, UI-17&nbsp; |
-| 4.22 | Gestionar datos personales | CU-30 | UI-10.01, UI-04-Especial&nbsp; |
-| 4.23 | Consultar el dashboard financiero | CU-24 | UI-18, UI-10.11&nbsp; |
-| 4.24 | Supervisar el sistema | CU-28 | UI-19 (UI-19.01 a UI-19.03)&nbsp; |
-| 4.25 | Configurar el sistema | CU-27 | UI-21.01 a UI-21.03, UI-22&nbsp; |
-| 4.26 | Cerrar o reabrir un periodo | CU-29 | UI-21.04, UI-10.13, UI-04-Especial&nbsp; |
+| Apartado | Operación                             | Caso de uso                               | Pantallas                                |
+| :------- | :------------------------------------ | :---------------------------------------- | :--------------------------------------- |
+| 2        | Iniciar y cerrar sesión               | CU-01, CU-01.5                            | UI-01, COMP-01                           |
+| 4.1      | Consultar el trabajo del día          | CU-22                                     | UI-02                                    |
+| 4.2      | Buscar elementos                      | CU-26                                     | UI-03 (buscador de la cabecera)          |
+| 4.3      | Revisar notificaciones                | CU-10, CU-11, CU-13, CU-17 a CU-19, CU-23 | COMP-02                                  |
+| 4.4      | Consultar y modificar la ficha        | CU-05                                     | UI-04, MOD-02                            |
+| 4.5      | Dar de baja a un cliente              | CU-07                                     | UI-04, MOD-06                            |
+| 4.6      | Solicitar una excepción comercial     | CU-10                                     | UI-04, MOD-02                            |
+| 4.7      | Crear una factura puntual             | CU-12                                     | UI-04, UI-11                             |
+| 4.8      | Emitir una factura                    | CU-13                                     | UI-14.02, UI-33                          |
+| 4.9      | Consultar una factura y su PDF        | CU-16                                     | UI-14.02                                 |
+| 4.10     | Reenviar un envío fallido             | CU-17                                     | UI-02, COMP-02                           |
+| 4.11     | Registrar una incidencia o disputa    | CU-19, CU-23                              | MOD-05                                   |
+| 4.12     | Generar y exportar informes           | CU-25                                     | UI-04 o UI-14.02, MOD-04                 |
+| 4.13     | Registrar un empleado                 | CU-02                                     | UI-02, UI-05.2&nbsp;                     |
+| 4.14     | Desactivar un empleado                | CU-02.5                                   | UI-09.6, UI-10.06, UI-04-Especial&nbsp;  |
+| 4.15     | Asignar, quitar o delegar clientes    | CU-03, CU-03.5                            | UI-10.01, UI-11.01&nbsp;                 |
+| 4.16     | Registrar un cliente y su suscripción | CU-04, CU-08                              | UI-02 o UI-08, UI-05.1&nbsp;             |
+| 4.17     | Importar clientes desde CSV           | CU-06                                     | UI-02, UI-23&nbsp;                       |
+| 4.18     | Revisar el rango anual                | CU-09                                     | UI-02 o UI-10.01, UI-12&nbsp;            |
+| 4.19     | Aprobar o rechazar solicitudes        | CU-11                                     | UI-02, UI-13, UI-14.02&nbsp;             |
+| 4.20     | Rectificar una factura emitida        | CU-15                                     | UI-10.02, UI-11.Extra&nbsp;              |
+| 4.21     | Conciliar un cobro a mano             | CU-21                                     | UI-02, UI-17&nbsp;                       |
+| 4.22     | Gestionar datos personales            | CU-30                                     | UI-10.01, UI-04-Especial&nbsp;           |
+| 4.23     | Consultar el dashboard financiero     | CU-24                                     | UI-18, UI-10.11&nbsp;                    |
+| 4.24     | Supervisar el sistema                 | CU-28                                     | UI-19 (UI-19.01 a UI-19.03)&nbsp;        |
+| 4.25     | Configurar el sistema                 | CU-27                                     | UI-21.01 a UI-21.03, UI-22&nbsp;         |
+| 4.26     | Cerrar o reabrir un periodo           | CU-29                                     | UI-21.04, UI-10.13, UI-04-Especial&nbsp; |
 
 Quedan fuera del manual los casos de uso sin intervención del usuario: facturación recurrente (CU-14), recordatorios y avisos de impago (CU-18), conciliación automática (CU-20) y la consulta de la API (CU-31). El apartado 4.21 explica qué ocurre cuando la conciliación automática no puede resolver un cobro.
 
